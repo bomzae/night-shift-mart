@@ -98,9 +98,12 @@ func layout_checks() -> void:
 		var food := held_food(type)
 		var before: float = player.health.current_health
 		await physical_key(KEY_G)
-		check(is_instance_valid(food) and interaction.held_object == food and player.health.current_health == before, "full HP or nonfood input preserves product " + type)
-		interaction.drop_held()
-		food.queue_free()
+		if type == &"tv":
+			check(is_instance_valid(food) and interaction.held_object == food and player.health.current_health == before, "nonfood input preserves product")
+			interaction.drop_held()
+			food.queue_free()
+		else:
+			check(not is_instance_valid(food) and interaction.held_object == null and player.health.current_health == 100, "full HP legacy G consumes actual food " + type)
 		await frames(2)
 
 func run_checks() -> void:

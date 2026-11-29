@@ -4,6 +4,7 @@ extends Node3D
 @export var max_test_drunks: int = 2
 var drunks_removed: int = 0
 var broken_product_value: float = 0
+var broken_product_count: int = 0
 var _label: Label
 
 func _ready() -> void:
@@ -56,6 +57,7 @@ func spawn_drunk() -> DrunkCustomer:
 
 func _record_breakage(value: float) -> void:
 	broken_product_value += value
+	broken_product_count += 1
 	print("BROKEN PRODUCTS +$", value)
 	_update_label()
 

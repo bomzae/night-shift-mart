@@ -41,8 +41,7 @@ func _process(delta: float) -> void:
 	var values := day._stats()
 	for key in values: values[key] -= day.baseline.get(key,0)
 	sales = values.sales
-	losses = 0
-	for key in LOSS_KEYS: losses += values[key]
+	losses = total_losses(values)
 	sales_label.text = "SALES  $%.0f" % sales
 	losses_label.text = "LOSSES  $%.0f" % losses
 	delta_left = maxf(0,delta_left-delta)
@@ -68,3 +67,8 @@ func _process(delta: float) -> void:
 			delta_left = 1.6 # Latest batch replaces previous feedback; no unbounded money queue.
 	_previous = values.duplicate()
 	delta_label.visible = visible_now and delta_left>0
+
+static func total_losses(values: Dictionary) -> float:
+	var total := 0.0
+	for key in LOSS_KEYS: total += float(values.get(key,0))
+	return total

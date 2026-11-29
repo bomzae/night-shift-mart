@@ -18,6 +18,7 @@ extends Node3D
 var fires_created: int = 0
 var fires_extinguished: int = 0
 var fire_damage_value: float = 0
+var burned_product_count: int = 0
 var fires: Array[FireZone] = []
 var _heat: Dictionary = {}
 var _spread_heat: Dictionary = {}
@@ -118,6 +119,7 @@ func _physics_process(delta: float) -> void:
 			_destroy_feedback(body)
 			body.set_meta("broken", true)
 			fire_damage_value += body.price
+			burned_product_count += 1
 			body.queue_free()
 			_heat.erase(body)
 			_update_label()

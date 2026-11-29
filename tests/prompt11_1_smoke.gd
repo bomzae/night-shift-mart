@@ -86,7 +86,7 @@ func run_checks() -> void:
 	health.heal(200)
 	check(health.current_health == 100, "heal clamps max")
 	var food := held_food(&"bread")
-	check(not health.use_food(food) and not food.is_queued_for_deletion(), "full HP prevents food waste")
+	check(health.use_food(food) and food.is_queued_for_deletion() and health.current_health == 100, "full HP consumes food without exceeding max HP")
 	interaction.drop_held()
 	food.queue_free()
 	for type in [&"bread", &"milk", &"watermelon"]:

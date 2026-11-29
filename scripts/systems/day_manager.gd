@@ -43,6 +43,8 @@ var result: Dictionary = {}
 var clock_label: Label
 var result_panel: Control
 var result_label: Label
+var result_details: Label
+var result_events: Label
 var _ending_left: float = 0
 var _finalizing: bool = false
 var _next_event_hour: float = 2.0
@@ -215,9 +217,22 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		if not event.is_echo() and (event.is_action_pressed("interact") or (event is InputEventKey and event.pressed and event.physical_keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_E])):
 			confirm_result.call_deferred()
+	elif state == State.ACTIVE and event.is_action_pressed("debug_rewind_hour") and not event.is_echo():
+		rewind_hour()
+		get_viewport().set_input_as_handled()
 	elif state == State.ACTIVE and event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_J:
 		shift_elapsed_seconds = minf(shift_duration_seconds, shift_elapsed_seconds + shift_duration_seconds / 8.0)
 		get_viewport().set_input_as_handled()
+
+func rewind_hour() -> void:
+	if state != State.ACTIVE: return
+	var previous := elapsed_hours()
+	shift_elapsed_seconds = maxf(0,shift_elapsed_seconds-shift_duration_seconds/8.0)
+	var removed := previous-elapsed_hours()
+	# Preserve the AGE of already registered leases, including released ones.
+	# World state, schedule cursor, quotas and the real minimum spacing never rewind.
+	for slot in _event_slots.values(): slot.hour -= removed
+	_update_clock()
 
 func _physics_process(delta: float) -> void:
 	if state == State.ACTIVE:
@@ -383,6 +398,10 @@ func _stats() -> Dictionary:
 		"stolen": world.get_node("Thieves").stolen_goods_value, "fire": world.get_node("Fires").fire_damage_value,
 		"boss": world.get_node("Bosses").boss_product_loss_value, "broken": world.get_node("Drunks").broken_product_value,
 		"food": world.get_node("TeamLife").consumed_product_value, "served": paid_customers,
+		"sales_count": world.get_node("Customers").sold_product_count, "unpaid_count": world.get_node("Customers").unpaid_product_count,
+		"stolen_count": world.get_node("Thieves").stolen_product_count, "fire_count": world.get_node("Fires").burned_product_count,
+		"boss_count": world.get_node("Bosses").eaten_product_count, "broken_count": world.get_node("Drunks").broken_product_count,
+		"food_count": world.get_node("TeamLife").consumed_product_count,
 		"tourists": world.get_node("TouristBus").tourist_customers_served, "caught": world.get_node("Thieves").thieves_caught,
 		"children": world.get_node("LostFamilies").lost_children_found, "fires": world.get_node("Fires").fires_extinguished,
 		"defeated": world.get_node("Bosses").bosses_defeated, "returns": closing_returned_count, "return_value": closing_returned_value}
@@ -393,7 +412,8 @@ func _finish_day() -> void:
 	await get_tree().process_frame
 	result = _stats()
 	for key in result: result[key] -= baseline.get(key, 0)
-	result["net"] = result.sales - result.unpaid - result.stolen - result.fire - result.boss - result.broken - result.food
+	result["losses"] = EconomyHud.total_losses(result)
+	result["net"] = result.sales - result.losses
 	result["day"] = day_number
 	result["failed"] = failed
 	result["time"] = clock_text()
@@ -404,7 +424,14 @@ func _finish_day() -> void:
 		_player_modes[body.get_instance_id()] = body.process_mode
 		body.process_mode = Node.PROCESS_MODE_DISABLED
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	result_label.text = ("NIGHT %d %s\n%s\n\n" % [day_number, "FAILED" if failed else "COMPLETE", "ALL WORKERS DOWN" if failed else "06:00 — SHIFT CLOSED"]) + ("SALES  $%.0f\nLOSSES  Unpaid $%.0f / Stolen $%.0f\nFire $%.0f / Boss $%.0f / Broken $%.0f\nFood consumed $%.0f\nPROTOTYPE NET  $%.0f\n\nCUSTOMERS PAID  %d  (Tourists %d)\nThieves caught %d / Children found %d\nFires extinguished %d / Bosses defeated %d\nClosing returns %d items ($%.0f, no penalty)\n\n[E / ENTER]  NEXT DAY" % [result.sales, result.unpaid, result.stolen, result.fire, result.boss, result.broken, result.food, result.net, result.served, result.tourists, result.caught, result.children, result.fires, result.defeated, result.returns, result.return_value])
+	result_label.text = "NIGHT %d %s\n%s" % [day_number, "FAILED" if failed else "COMPLETE", "ALL WORKERS DOWN" if failed else "06:00 - SHIFT CLOSED"]
+	result_details.text = "TOTAL SALES  $%.2f\nCustomer purchases: %d items / %d customers\n\nTOTAL LOSSES  $%.2f\n" % [result.sales,result.sales_count,result.served,result.losses]
+	var titles := ["Unpaid products", "Stolen products", "Fire damage", "KING RAT", "Broken products", "Food consumed"]
+	for i in EconomyHud.LOSS_KEYS.size():
+		var key: String = EconomyHud.LOSS_KEYS[i]
+		result_details.text += "%s  $%.2f  (%d items)\n" % [titles[i],result[key],result[key+"_count"]]
+	result_details.text += "\nNET EARNINGS  $%.2f\nSales - Losses (prototype)" % result.net
+	result_events.text = "EVENTS / SERVICE\n\nCustomers served  %d\nTourists served  %d\nThieves caught  %d\nLost children found  %d\nFires extinguished  %d\nBosses defeated  %d\n\nClosing returns  %d items\n$%.2f returned (no penalty)\n\n[E / ENTER] NEXT DAY" % [result.served,result.tourists,result.caught,result.children,result.fires,result.defeated,result.returns,result.return_value]
 	result_panel.show()
 
 func _cleanup_runtime() -> void:
@@ -508,13 +535,24 @@ func _build_ui() -> void:
 	result_label = Label.new()
 	result_panel.add_child(result_label)
 	result_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	result_label.offset_left = -340
-	result_label.offset_right = 340
-	result_label.offset_top = -260
-	result_label.offset_bottom = 260
+	result_label.offset_left = -480
+	result_label.offset_right = 480
+	result_label.offset_top = -300
+	result_label.offset_bottom = -210
 	result_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	result_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	result_label.add_theme_font_size_override("font_size", 22)
+	result_label.add_theme_font_size_override("font_size", 26)
+	for index in range(2):
+		var label := Label.new()
+		result_panel.add_child(label)
+		label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+		label.offset_left = -470 if index == 0 else 100
+		label.offset_right = 70 if index == 0 else 470
+		label.offset_top = -180
+		label.offset_bottom = 295
+		label.add_theme_font_size_override("font_size", 20)
+		if index == 0: result_details = label
+		else: result_events = label
 	result_panel.hide()
 
 func _update_clock() -> void:

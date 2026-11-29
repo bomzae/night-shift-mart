@@ -147,6 +147,11 @@ crouch={
 ]
 }
 
+debug_rewind_hour={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":91)]
+}
+
 [layer_names]
 
 3d_physics/layer_1="World Player Physics"

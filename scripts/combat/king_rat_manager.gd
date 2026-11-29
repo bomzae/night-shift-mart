@@ -4,6 +4,7 @@ var last_spawn_failure: String = ""
 var boss: KingRat
 var bosses_defeated: int = 0
 var boss_product_loss_value: float = 0
+var eaten_product_count: int = 0
 var health_bar: ProgressBar
 var status: Label
 var boss_title: Label

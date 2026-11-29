@@ -19,7 +19,9 @@ var event_spawn_paused: bool = false:
 		spawning_enabled = value
 		if is_instance_valid(_spawn_label): _update_spawn_label()
 var sales: float = 0.0
+var sold_product_count: int = 0
 var unpaid_loss: float = 0.0
+var unpaid_product_count: int = 0
 var npc_recovery_abort_count: int = 0
 var npc_recovery_returned_count: int = 0
 var npc_recovery_returned_value: float = 0
@@ -213,6 +215,7 @@ func record_unpaid_basket(customer: BasicCustomer) -> void:
 	if not customer.picked_items.is_empty():
 		customer.unpaid = true
 		unpaid_loss += total
+		unpaid_product_count += customer.picked_items.size()
 		print("UNPAID LOSS -$%.2f" % total)
 	customer.picked_items.clear()
 
@@ -309,6 +312,7 @@ func finish(customer: BasicCustomer, paid: bool) -> bool:
 	transaction_count += 1
 	if paid:
 		sales += total
+		sold_product_count += customer.picked_items.size()
 		customer.picked_items.clear()
 		print("SALES +$%.2f" % total)
 		customer_paid.emit(customer)

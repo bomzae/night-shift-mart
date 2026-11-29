@@ -5,6 +5,7 @@ var players: Array[PlayerHealth] = []
 var day_failed_active: bool = false
 var current_day: int = 1
 var consumed_product_value: float = 0
+var consumed_product_count: int = 0
 var label: Label
 
 func _ready() -> void:

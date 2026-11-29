@@ -310,6 +310,7 @@ func finish_eating() -> bool:
 	food.set_meta("boss_eaten", true)
 	food.hide()
 	director.boss_product_loss_value += food.price
+	director.eaten_product_count += 1
 	food.queue_free() # Synchronous queued flag invalidates sale/theft/fire in this tick.
 	for shelf: StockShelf in director.get_parent().get_node("Shelves").get_children(): shelf.refresh_stock(0)
 	food = null

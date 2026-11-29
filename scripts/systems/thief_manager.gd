@@ -8,6 +8,7 @@ signal thief_entered(thief: ThiefCustomer)
 var thieves_caught: int = 0
 var last_spawn_failure: String = ""
 var stolen_goods_value: float = 0
+var stolen_product_count: int = 0
 var last_recovered: GrabbableBody
 var recovery_abort_count: int = 0
 var recovery_returned_value: float = 0
@@ -143,6 +144,7 @@ func finish_escape(thief: ThiefCustomer) -> void:
 	thief.resolved = true
 	if not thief.stolen_item.is_empty():
 		stolen_goods_value += thief.stolen_item.price
+		stolen_product_count += 1
 		thief.stolen_item.clear()
 	_update_label()
 	thief.queue_free()

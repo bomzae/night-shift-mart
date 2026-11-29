@@ -1,5 +1,88 @@
 # NIGHT SHIFT MART — 개발 메모
 
+## Prompt 13.8 — Drunk Contact / Detailed Result / Debug Rewind / Full-HP Food
+
+2026-11-29. 기준 HEAD `af01464` (`fix: prompt 13.7 improve drunk customer impact`), 시작 작업 트리 clean. Godot `D:\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64.exe`. 네 요청 범위 구현 및 자동 검증 완료, 모든 변경 uncommitted. Git commit/amend/reset/push 없음. 관련 bug-fix/gameplay-development/godot-testing Skill 적용. 사용자 수동 체감과 Foundation Readiness는 자동 PASS만으로 확정하지 않는다.
+
+### Drunk 원인과 수정
+
+- 다단 선반의 `_contact()`는 실제 Shelf contact normal을 버리고 `_disturb_product()`의 **Drunk → 상품 중심** 방향을 사용했다. CanShelf 정면 재현에서 local Z 이동은 -0.198/-0.201/-0.198m로 선반 안쪽이었다. 수정 후 같은 초기 조건에서 +0.284/+0.290/+0.494m로 충돌한 전면 쪽으로 움직였다. 실제 상품 직접 충돌은 기존 밀기 방향을 유지하고, 고정 선반 충격만 접촉점/법선으로 계산한다.
+- 다단 선반 충격량 2.5와 기존 파손 속도 조건을 유지한다. 단일 낮은 선반 전면/측면은 기존 local reaction, **후면은 13.7의 local +Z 전면 방향 강화**를 유지한다. TV 후면 시험은 수정 전후 모두 전면 +1.924m/바닥 낙하. TV/Microwave/회전된 low shelf의 실제 후면 낙하 회귀를 유지한다. 상품 질량·마찰·위치·선반 geometry를 변경하지 않는다.
+- 정면/후면/측면/모서리의 실제 접촉점과 normal, shelf front, impulse 배열을 `prompt13_8_drunk_probe`에서 비교한다. 다단 rear는 upper tier의 Back collider가 먼저 닿을 수 있어 같은 rack 위치의 실제 tier를 추적한다. 멀리 떨어진 상품이나 닿지 않은 선반에 임의 충격을 적용하지 않는다.
+- 선반별 접촉 episode를 latch한다. body/panel 재진입 또는 1초 일반 cooldown 만료만으로 다시 충격을 주지 않는다. 실제 선반에서 **0.75초 이상 떨어지고 원래 충돌 위치에서 0.6m 이상 이동**해야 다음 접촉을 허용한다. 삭제된 선반은 weak reference로 정리한다.
+- 기존 watchdog은 target 문자열 변경, `reset_wander_route()`, bump 중 `required=false`에서 측정 시간이 초기화됐다. 실제 위치가 고정돼도 방향/목표를 반복 변경하면 장기 정체를 놓칠 수 있었다. Drunk에만 **실제 horizontal displacement 0.4m / 5초** 측정을 추가했다. 이 측정은 target/route/bump 변경과 무관하다. Carry/Cart/Knockdown/Fire reaction/외부 push/공중 상태는 제외한다.
+- 짧은 회피 실패 후 기존 aisle 좌표와 swept .30m probe로 접근 가능한 가까운 waypoint를 찾고, 없으면 16방향의 1.3m 열린 구간을 검사한다. 선택한 이탈 방향을 1~4.5초 일반 velocity steering으로 유지한다. 목표/방향만 바꿔 반복하지 않는다. 열린 방향이 없으면 통과·순간이동 없이 이후 측정에서 다시 시도한다. 기존 .35초 bump/.6초 짧은 이탈/1.3초 cooldown/5초 shelf avoidance 및 ProductRecovery 유지.
+
+### 재현과 비교의 범위
+
+- 통제된 Main L-corner에 실제 StaticBody를 두고 route/target reset을 반복하는 조건: 수정 전 15초 이동 **0.065m**, 복구 없음. 수정 후 약5초에 실제 열린 aisle `(0, y, 15)` 선택, 15초 이동 **8.941m**, 최대 frame 이동 **0.0273m**, 플레이어 개입·position 보정 없음. Carry/Cart/Knockdown 우선권도 검사했다.
+- 이는 watchdog 초기화 결함을 고립한 **반복 decision 통제 재현**이다. 사용자가 플레이한 정확한 매대/모서리 좌표는 주어지지 않았으며, 기존 Can/TV 모서리 자연 이동 및 수정 전 seed137/237 각300초에서는 영구 정체가 재현되지 않았다. 사용자 수동 모서리 사례까지 해결됐다고 단정하지 않는다.
+- 실제 Main Starter Stock, 자연 경로 각300초 비교(상품 이동 >0.3m, 낙하 y<0.5m):
+
+| Seed | 단계 | Shelf contacts | 평균/최대 접촉초 | 이동/낙하 상품 | 최대 local 정체초 |
+|---|---|---:|---|---|---:|
+| 137 | 수정 전 | 45 | 0.388 / 0.450 | 28 / 18 | 1 |
+| 137 | 수정 후 | 60 | 0.383 / 0.517 | 46 / 33 | 1 |
+| 237 | 수정 전 | 50 | 0.383 / 0.917 | 15 / 12 | 0 |
+| 237 | 수정 후 | 67 | 0.394 / 0.533 | 57 / 42 | 0 |
+
+수정 후 양 seed 모두 MAIN/WEST_FRONT/WEST_REAR 3개 store zone 방문, 약433m 이동, 실제 rear 충격 유지. 방향 수정으로 상품이 통로로 더 많이 나오면서 자연 경로도 달라졌다. 낙하 수 보장/강제 파괴 없음, 해당 관찰의 파손 금액은 0. 낙하 증가가 적절한 체감인지는 수동 확인 대상이다. 이번 두 자연 실행에서 TV/Microwave 낙하가 반드시 발생한 것은 아니며, heavy rear 낙하는 실제 Starter Stock 통제 충돌로 별도 확인했다.
+
+### Day Result 경제 상세
+
+- Economy HUD의 기존 `LOSS_KEYS`(unpaid/stolen/fire/boss/broken/food)와 `EconomyHud.total_losses()`를 Result에서도 사용한다. Total Sales, Customer purchases 상품 수/결제 고객 수, Total Losses, 여섯 원인별 금액·상품 수, Net Earnings, 기존 Event/Service 및 무벌점 closing returns를 표시한다. 새로운 보상/운영비/영구 잔액 없음.
+- 수량은 **기존 금액 확정 지점**에서만 증가: Checkout 결제 basket, unpaid basket 기록, Thief 실제 탈출, Fire 실제 소각, Rat 실제 섭취, Drunk 실제 파손 signal, Player 실제 음식 소비. 기존 queue-free/meta/resolved/basket-clear 중복 방지 규칙 재사용. 단순 낙하와 Day 종료 반납은 손실이 아니다.
+- Day 시작 누적 baseline을 금액·수량 모두 저장한다. Result는 current−baseline으로 확정되고 다음 Day에는 새 baseline으로 0부터 표시한다. $0.25 단위의 실제 상품 가격도 보존하며 Result는 소수점 두 자리로 표시한다.
+- 1280×720에서 제목/경제/이벤트 세 영역이 분리된 중앙960px layout. 1920×1080은 기존 viewport stretch 사용. 창 실행 **1회** 안에서 두 해상도 렌더를 저장하고 직접 확인했다: `.godot/p138_result_1280.png`, `.godot/p138_result_1920.png`. OS focus/mouse를 pass 조건으로 사용하지 않았다.
+
+### Debug 시간 및 음식
+
+- Input Map/DayManager/Git history 조사에서 기존 기능은 `J` +1시간뿐이며 rewind 구현은 없었다. 신규 **`[` −1 game hour** (`debug_rewind_hour`). ACTIVE에서만 처리하고 22:00으로 clamp, 자정 경계와 Clock 즉시 갱신. Result/Ending에서는 무효.
+- 실제 World, HP, 상품, 경제, intro cursor, spawn quota, 최소 real spacing은 되돌리지 않는다. 기존 event lease의 기준 hour를 같은 양만큼 이동하여 **이미 경과한 75분 유예 나이**를 보존한다. 이미 released된 slot은 다시 block하지 않는다. 아직 시작되지 않은 이벤트의 시각 조건은 되돌린 Clock을 따른다.
+- Full HP 섭취 실패 원인은 `can_use_food()`의 HP 부족 조건과 `heal()` false를 소비 실패로 사용한 두 guard였다. Self food는 HP와 무관하게 허용하고, heal 자체의 max clamp/Downed 거부는 유지한다. `[F] EAT`, legacy G, 실제 상품 제거 및 실제 가격 Food Consumed를 한 번만 집계한다. E teammate revive 및 비식용 제한 유지.
+
+### 실패 및 재검사 이력
+
+1. 수정 전 `p138_before` 정면 impulse 방향 assertion 실패, 통제 corner baseline 2개 실패 보존. 수정 후 같은 조건 통과.
+2. 신규 Result 검사에서 수량 증가문 중복 삽입 발견(매출액은 정상). 중복 증가 제거 후 실제 Checkout 수량/Day delta 재검사 통과.
+3. 신규 ledger fixture에서 입구에 남은 테스트 Customer가 Drunk spawn을 막아 null 발생. 이전 검사가 끝난 Customer를 정리하고 실제 spawn 성공을 확인한 뒤 진행하도록 수정. FireManager를 untyped로 호출하며 `Array[RID]` 전달이 실패한 fixture도 실제 타입 지정으로 수정. 실패 로그 보존, assertion 삭제 없음.
+4. 다단 rear impulse 검사에서 base tier 이름만 찾던 fixture가 실제 먼저 충돌한 upper tier를 누락. 동일 rack 위치의 실제 Shelf를 추적하도록 수정하고 실제 contact/방향 assertions 유지.
+5. 기존 11.1/11.2/13.1의 ‘Full HP 음식 보존’ 검사는 새 명시 정책과 충돌하므로 **Full HP 실제 소비/최대HP/비식용 보존** 검사로 변경했다. 별도 신규 검사에서 F/G, 실제가격, 수량, 동일frame 재소비 금지, Result 반영을 검증한다.
+6. 긴 회귀의 순차 실행에서 완료된 3개 Day 결과는 유지하고, 미완료 13.6 Flow B 실행만 중단한 뒤 별도 복사본 b/c/d로 분산해 처음부터 재검사했다. 중단된 로그를 성공 집계하지 않았다. 독립 실행별 상태·로그를 분리했으며 Day duration/physics delta/assertion은 변경하지 않았다.
+
+### 최종 검증 기록
+
+**127개 headless script / 5,129 PASS / 최종 실패·오류·경고 0.** 이전 `p137_verified_results.csv`의 121개 script를 하나도 빠짐없이 재검사했고, 신규 6개/114 PASS를 더했다. 종료 코드 0뿐 아니라 completed marker, FAIL/SCRIPT ERROR/ERROR/WARNING 부재를 함께 검사했다. 최종 manifest: `.godot/p138_verified_results.csv`.
+
+| 검사 | 결과 |
+|---|---|
+| 일반 회귀 batch | `p138_regression_results.csv`: 108 scripts / 4,616 PASS |
+| 기존 장시간/관찰 추가 회귀 | `p138_long`, `p138_long_b/c/d`: 이전 16개 추가 script 전부 PASS |
+| 신규 모서리 / 충격 방향 / 접촉 episode | 5 / 31 / 6 PASS |
+| 신규 Full HP 음식 + Debug 시간 / Result / 실제 손실 기록 | 34 / 29 / 9 PASS |
+| 실제 기본 Day | 13.5 3개 + 13.6 A~D + 13.7 A/B = **9개**, 모두 Result/Day2 정상 |
+| Drunk 자연 이동 | seed136/236 각180초 + seed137/237 각300초, 장기 local 정체 없음 |
+| 원본 import / Main | import 성공, 원본 Main headless600 frames 오류·경고 0 |
+| 창 검증 | `visual13_8.gd` 사전 check-only 성공 → 창 **1회**, 두 해상도 실제 render 확인, 오류·경고 0 |
+| Git | HEAD `af01464` 유지, staged 변경 없음, 모든 수정 uncommitted, `git diff --check` 정상 |
+
+실행은 기존 `tests/run_headless.ps1`의 격리 복사본/가상 mouse capture 방식을 사용했다. 긴 Day만 runner를 메모리에서 읽어 `--quit-after 24000`을 `75000`으로 확장했으며 **기본 1,200초 Day와 Engine.time_scale=1은 그대로**다. 신규 명시 실행 목록: `prompt13_8_corner`, `prompt13_8_drunk_probe`, `prompt13_8_impact_episode`, `prompt13_8_food_time`, `prompt13_8_result`, `prompt13_8_ledger`. 최초 실패 로그는 `p138_before`, `p138_corner_before`, `p138_economy`, `p138_ledger`, `p138_more`에 보존했고, 최종 성공은 manifest의 각 log 경로로 확인한다. 마지막 `p138_key`는 실제 Input event dispatch로 `[`를 다시 검증한 결과다.
+
+기본 `shift_duration_seconds=1200`, `Engine.time_scale=1`, fixed physics60, 실제 Main 자동 scheduler:
+
+| Flow | Drunk | Lost Child | Thief 입장 / 실제 절도 알림 | KING RAT | Result |
+|---|---|---|---|---|---|
+| A: 둘 다 해결 | 23:00, 실제 Exit 운반 | 00:30, 실제 Drop 재회 | 02:06 / 02:20 | 04:00 | 06:00 → Day2 |
+| B: 둘 다 미해결 | 23:00, World 유지 | 00:30, 미재회 유지 | 02:00 / 02:14 | 04:00 | 06:00 → Day2 |
+
+A의 Thief 첫 spawn은 실제 spawn 조건으로 실패한 뒤 기존 retry가 성공했다. schedule 소비/가짜 알림 없이 재시도하고 절도 후에만 알렸다. B는 완료 함수/Debug event spawn/강제 actor 제거를 사용하지 않았다. Player HP만10000으로 두어 전원 Downed로 테스트가 조기 종료되지 않게 했다. A는 carry한 NPC를 실제 Exit/부모 근처에 통제 배치한 뒤 기존 Drop/trigger 경로로 해결했다. 두 Flow 모두 시간 skip/단축 duration 없이 수행했다.
+
+### 수동 확인 / Known TODO
+
+수동: 사용자가 보았던 실제 모서리에서 개입 없이 탈출하는지, 정면·후면·측면 상품 반응, 1단 rear heavy 낙하 체감, Result 금액/수량, `J`/`[` 자정 왕복 및 이벤트 중복 없음, HP100 음식 F, 기존 Shelf depth/Thief/Cart 전투.
+
+기존 11개 TODO 유지: NPC Knockdown Mesh/Collider mismatch; Cart Contact Repeated Damage; Monster/Character visual overlap; Extreme Cart overload; Simple waypoint limitations; KING RAT final contact sound/screen polish; Broom balance manual verification; Checkout PAY usability; Full 20-minute Day pacing; Delivery Auto Sort/logistics assistance; Drunk final animation/audio polish. 새로운 기능은 구현하지 않았다.
+
 ## Prompt 13.7 — Drunk Rear Impact / Thief Browsing / Shelf Depth
 
 2026-11-27. 기준 HEAD `fffee3e` (`fix: prompt 13.6 balancing drunk customer`), 시작 작업 트리 clean. Project `C:\Users\user\orca\workspaces\ProjectA\develop`, Godot `D:\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64.exe`. 세 요청 범위만 수정. Crouch, DayManager의 공통 75분 lease, KING RAT 전투 코드는 변경하지 않았다. Git commit/amend/reset/push 없음. 구현 및 자동 검증 완료. 사용자 조작감/수동 A~H 확인은 별도이며 Foundation Readiness를 자동 PASS만으로 확정하지 않는다.

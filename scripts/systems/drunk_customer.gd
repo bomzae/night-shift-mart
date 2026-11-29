@@ -38,6 +38,14 @@ var low_shelf_impacts: int = 0
 var rear_routes_selected: int = 0
 var rear_shelf_impacts: int = 0
 var last_shelf_impact: Dictionary = {}
+var local_still_time: float = 0
+var local_recovery_count: int = 0
+var _local_origin := Vector3.ZERO
+var _local_tracking: bool = false
+var _escape_remaining: float = 0
+var _escape_target := Vector3.ZERO
+var _jolted_shelves: Dictionary = {}
+
 
 func _ready() -> void:
 	super._ready()
@@ -49,6 +57,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	_update_impact_episodes(delta)
+	_observe_local_progress(delta)
 	_incoming_speed = Vector2(linear_velocity.x, linear_velocity.z).length()
 	bump_cooldown = maxf(0, bump_cooldown-delta)
 	for key in avoided_shelves.keys():
@@ -63,6 +73,14 @@ func _physics_process(delta: float) -> void:
 		_cancel_bump()
 		$Mood.text = "@_@"
 		reset_wander_route()
+		return
+	if _escape_remaining > 0:
+		_escape_remaining = maxf(0,_escape_remaining-delta)
+		var offset := _escape_target-global_position
+		offset.y = 0
+		if offset.length()<0.3: _escape_remaining = 0
+		else: wander_direction = offset.normalized()
+		if _escape_remaining == 0: _direction_wait = 0
 		return
 	if bump_remaining > 0:
 		bump_remaining = maxf(0,bump_remaining-delta)
@@ -157,6 +175,7 @@ func _free_motion(state: PhysicsDirectBodyState3D) -> void:
 		return
 	var wobble := 0.58 * (wet_wobble_multiplier if SlipState.wet(self) else 1.0)
 	var desired := wander_direction.rotated(Vector3.UP, sin(_phase * _wobble_frequency) * wobble + _wobble_bias) * wander_speed
+	if _escape_remaining > 0: desired = wander_direction * minf(wander_speed,1.5)
 	_motion_intent=desired
 	_update_shelf_contact(state, desired)
 	if bump_remaining > 0: desired = bump_direction * minf(wander_speed,1.5)
@@ -170,6 +189,7 @@ func _free_motion(state: PhysicsDirectBodyState3D) -> void:
 
 func _cancel_bump() -> void:
 	bump_remaining = 0
+	_escape_remaining = 0
 	shelf_contact_time = 0
 	_contact_wall = null
 
@@ -180,7 +200,7 @@ func begin_carry(controller: Node, player: PhysicsBody3D) -> bool:
 
 func _update_shelf_contact(state: PhysicsDirectBodyState3D, desired: Vector3) -> void:
 	# Only fixed horizontal geometry. Products/cart retain their own recovery.
-	if bump_remaining > 0 or bump_cooldown > 0 or wander_speed <= 0.1:
+	if _escape_remaining > 0 or bump_remaining > 0 or bump_cooldown > 0 or wander_speed <= 0.1:
 		shelf_contact_time = 0
 		return
 	var wall: Node = null
@@ -232,12 +252,61 @@ func _contact(body: Node) -> void:
 		_contact_wait = contact_cooldown
 		_disturb_product(body)
 	elif body.get_parent() is StockShelf:
+		var shelf: StockShelf = body.get_parent()
+		if _jolted_shelves.has(shelf.get_instance_id()): return
 		_contact_wait = contact_cooldown
-		if _jolt_low_shelf(body.get_parent(),body): return
-		# Jolt only nearby real goods; Shelf remains the sole stock authority.
-		for product in body.get_parent().zone.get_overlapping_bodies():
-			if product is GrabbableBody and product.global_position.distance_to(global_position) < 2.0:
-				_disturb_product(product)
+		_jolt_shelf(shelf,body)
+
+func _update_impact_episodes(delta: float) -> void:
+	var touching := {}
+	for body in get_colliding_bodies():
+		if body.get_parent() is StockShelf: touching[body.get_parent().get_instance_id()] = true
+	for id in _jolted_shelves.keys():
+		var episode: Dictionary = _jolted_shelves[id]
+		episode.away = 0.0 if touching.has(id) else float(episode.away)+delta
+		if not is_instance_valid(episode.shelf.get_ref()) or (episode.away>=0.75 and global_position.distance_to(episode.origin)>0.6):
+			_jolted_shelves.erase(id)
+
+func _observe_local_progress(delta: float) -> void:
+	# Independent of target identity, route resets and short bump steering.
+	var required := grounded and wander_speed>0.1 and external_push_time<=0 and not knockdown.active() and not fire_reaction.active() and not is_instance_valid(holder) and not supported_by_cart
+	if not required:
+		_local_tracking = false
+		local_still_time = 0
+		return
+	if not _local_tracking or Vector2(global_position.x-_local_origin.x,global_position.z-_local_origin.z).length()>=0.4:
+		_local_origin = global_position
+		_local_tracking = true
+		local_still_time = 0
+	local_still_time += delta
+	if local_still_time<5.0: return
+	local_still_time = 0
+	local_recovery_count += 1
+	if _planner == null:
+		_planner = RatAisleRoute.new(self)
+		_planner.shape.radius = 0.30
+	_planner.refresh_exclusions(true)
+	var exits: Array[Vector3] = []
+	for z in RatAisleRoute.Z:
+		for x in RatAisleRoute.X:
+			var point := Vector3(x,global_position.y,z)
+			if point.distance_to(global_position)>0.7 and point.distance_to(global_position)<6 and _planner.clear_segment(global_position,point): exits.append(point)
+	exits.sort_custom(func(a,b):return a.distance_squared_to(global_position)<b.distance_squared_to(global_position))
+	# A local open segment can connect a corner to an aisle on the next decision.
+	if exits.is_empty():
+		for index in range(16):
+			var direction := Vector3.FORWARD.rotated(Vector3.UP,index*TAU/16.0)
+			var point := global_position+direction*1.3
+			if _planner.clear_segment(global_position,point): exits.append(point)
+	if not exits.is_empty():
+		_cancel_bump()
+		reset_wander_route()
+		_escape_target = exits[0]
+		wander_target = _escape_target
+		wander_direction = (_escape_target-global_position).normalized()
+		_escape_remaining = clampf(global_position.distance_to(_escape_target)/1.5+0.4,1.0,4.5)
+		bump_cooldown = _escape_remaining+0.3
+	print("DRUNK LOCAL RECOVERY count=",local_recovery_count," pos=",global_position," exit=",_escape_target," open=",not exits.is_empty())
 
 static func single_low_deck(shelf: StockShelf) -> bool:
 	if shelf.tier_height>0: return false
@@ -247,6 +316,10 @@ static func single_low_deck(shelf: StockShelf) -> bool:
 
 func _jolt_low_shelf(shelf: StockShelf, collider: PhysicsBody3D) -> bool:
 	if not single_low_deck(shelf): return false
+	return _jolt_shelf(shelf,collider)
+
+func _jolt_shelf(shelf: StockShelf, collider: PhysicsBody3D) -> bool:
+	var low := single_low_deck(shelf)
 	if _incoming_speed<0.45: return true
 	var state := PhysicsServer3D.body_get_direct_state(get_rid())
 	for index in range(state.get_contact_count()):
@@ -256,7 +329,8 @@ func _jolt_low_shelf(shelf: StockShelf, collider: PhysicsBody3D) -> bool:
 		var point := state.get_contact_local_position(index)
 		var affected := 0
 		var front := shelf.global_basis.z.normalized()
-		var rear := shelf.to_local(point).z < -0.6 and normal.dot(front)<-0.7 and _motion_intent.dot(front)>0.1
+		var rear := low and shelf.to_local(point).z < -0.6 and normal.dot(front)<-0.7 and _motion_intent.dot(front)>0.1
+		_jolted_shelves[shelf.get_instance_id()] = {"shelf":weakref(shelf),"origin":global_position,"away":0.0}
 		var impulses:=[]
 		var impulse_size := product_push_impulse*clampf(low_shelf_impulse_multiplier,1.0,1.25)*clampf(_incoming_speed/maxf(0.1,wander_speed),0.4,1.0)
 		for product in shelf.zone.get_overlapping_bodies():
@@ -267,17 +341,21 @@ func _jolt_low_shelf(shelf: StockShelf, collider: PhysicsBody3D) -> bool:
 			var bounds: AABB=shape.shape.get_debug_mesh().get_aabb()
 			var local_point:=shape.to_local(point)
 			var closest:=Vector3(clampf(local_point.x,bounds.position.x,bounds.end.x),clampf(local_point.y,bounds.position.y,bounds.end.y),clampf(local_point.z,bounds.position.z,bounds.end.z))
-			if (shape.to_global(closest).distance_to(point)>1.2 if rear else product.global_position.distance_to(point)>1.25): continue
+			if (shape.to_global(closest).distance_to(point)>1.2 if rear else product.global_position.distance_to(point)>(1.25 if low else 2.0)): continue
 			var tangent := normal.cross(Vector3.UP)
 			if tangent.dot(product.global_position-point)<0: tangent=-tangent
 			var impulse := (normal*0.75+tangent*0.65+Vector3.UP*0.12).normalized()*impulse_size
+			if not low:
+				# Fixed shelf collision rebounds toward the struck face, not farther into it.
+				impulse = (normal+Vector3.UP*0.15).normalized()*product_push_impulse
 			if rear:
 				var strength:=minf(12.0*sqrt(product.mass),product.mass*4.8)*clampf(_incoming_speed/maxf(0.1,wander_speed),0.0,1.0)
 				impulse=(front+Vector3.UP*0.16).normalized()*strength
 			product.apply_impulse(impulse,Vector3.UP*0.025)
+			if not low: _break_on_impact(product)
 			impulses.append({"id":product.get_instance_id(),"mass":product.mass,"impulse":impulse})
 			affected+=1
-		low_shelf_impacts+=1
+		if low: low_shelf_impacts+=1
 		if rear: rear_shelf_impacts+=1
 		last_shelf_impact={"shelf":shelf.name,"point":point,"normal":normal,"speed":_incoming_speed,"impulse":impulses.reduce(func(value,item):return maxf(value,item.impulse.length()),0.0),"products":affected,"rear":rear,"impulses":impulses}
 		return true
@@ -289,7 +367,10 @@ func _disturb_product(product: GrabbableBody) -> void:
 	var direction := product.global_position - global_position
 	direction.y = 0.15
 	product.apply_central_impulse(direction.normalized() * product_push_impulse)
-	if _incoming_speed >= break_min_speed:
+	_break_on_impact(product)
+
+func _break_on_impact(product: GrabbableBody) -> void:
+	if _incoming_speed >= break_min_speed and not product.get_meta("broken",false):
 		product.set_meta("broken", true)
 		product_broken.emit(product.price)
 		product.queue_free()

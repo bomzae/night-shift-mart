@@ -85,7 +85,7 @@ func can_use_food(food: GrabbableBody, target: PlayerHealth = null) -> bool:
 		var query := PhysicsRayQueryParameters3D.create(interaction.camera.global_position, target.get_parent().global_position + Vector3.UP * 0.7, 1 | 64 | 128, [get_parent().get_rid(), food.get_rid(), target.get_parent().get_rid()])
 		if not get_parent().get_world_3d().direct_space_state.intersect_ray(query).is_empty(): return false
 		return true
-	return current_health < max_health
+	return true # Food may be consumed at full HP; healing still clamps to max_health.
 
 func use_food(food: GrabbableBody, target: PlayerHealth = null) -> bool:
 	if not can_use_food(food, target): return false
@@ -93,9 +93,10 @@ func use_food(food: GrabbableBody, target: PlayerHealth = null) -> bool:
 	var interaction := get_parent().get_node("Interaction")
 	if target != null and target != self:
 		if not target.revive(definition.heal_value * revive_multiplier): return false
-	elif not heal(definition.heal_value): return false
+	else: heal(definition.heal_value)
 	food.set_meta("consumed", true)
 	team.consumed_product_value += food.price
+	team.consumed_product_count += 1
 	interaction.drop_held()
 	food.hide()
 	food.queue_free()

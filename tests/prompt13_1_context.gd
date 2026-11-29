@@ -44,11 +44,9 @@ func run_checks() -> void:
 	check(player.health.current_health == 100 and not is_instance_valid(food), "legacy G compatibility still consumes food")
 	food = held_food(&"bread")
 	await frames(3)
-	check(not interaction.context_prompt.text.contains("EAT"), "full HP does not advertise an unavailable heal")
+	check(interaction.context_prompt.text.contains("[F] EAT"), "full HP advertises permitted consumption")
 	await press("use_tool")
-	check(is_instance_valid(food), "full HP F cannot waste food")
-	interaction.drop_held()
-	food.queue_free()
+	check(not is_instance_valid(food) and player.health.current_health == 100, "full HP F consumes food and respects maximum HP")
 	var extinguisher: FireExtinguisher = load("res://scenes/interactables/fire_extinguisher.tscn").instantiate()
 	mart.add_child(extinguisher)
 	extinguisher.position = player.position + Vector3.UP
