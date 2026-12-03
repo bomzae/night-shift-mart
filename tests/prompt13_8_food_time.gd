@@ -16,7 +16,7 @@ func run_checks() -> void:
 		var value := team.consumed_product_value
 		var count := team.consumed_product_count
 		await frames(3)
-		check(interaction.context_prompt.text.contains("[F] EAT"),"full HP advertises EAT " + type)
+		check(interaction.context_prompt.text.contains("[F] 먹기"),"full HP advertises EAT " + type)
 		await press("use_tool")
 		check(not is_instance_valid(food) and interaction.held_object == null,"F removes actual held food " + type)
 		check(player.health.current_health == 100,"food never exceeds maximum HP " + type)

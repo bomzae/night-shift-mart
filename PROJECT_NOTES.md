@@ -1,5 +1,75 @@
 # NIGHT SHIFT MART — 개발 메모
 
+## Prompt 13.9 — Debug Event Catch-up / Korean UI / Art Direction
+
+2026-12-03. 기준 HEAD `f05fcdc` (`chore: update the wording in the README`), Prompt 13.8 이후 사용자 수동 commit 반영. 시작 시 사용자 변경은 `project.godot`의 기존 `debug_rewind_hour` InputEventKey 직렬화 형식이며 그대로 보존했다. Godot `D:\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64.exe`. AGENTS.md 및 bug-fix/gameplay-development/godot-testing Skill 적용. Commit/amend/reset/push 없음.
+
+### 시간 이동 시 이벤트 누락 — 실제 재현과 원인
+
+- 기존 J는 ACTIVE의 `shift_elapsed_seconds`를 1 game hour 더하고 06:00으로 clamp했다. `[`는 1시간 빼고 22:00으로 clamp하며 기존 lease 나이와 World/경제 상태를 보존했다.
+- 원인은 입력 누락이 아니라 `_tick_introduction()`의 **04:00 이후 Boss 우선 분기**였다. 미발생 Drunk/Family/Thief를 `SKIPPED_LATE_WINDOW`로 소비하고, 05:30 이후는 새 시도 자체를 중단했다. 최소 12 real seconds 간격이 남아 있는 상태에서 J를 연속 누르면 Family/Thief 순서를 실행하기 전에 이 분기로 넘어갔다. 기존 spawn 실패 retry 또한 시계의 절대 hour에 묶여 있었다.
+- 실제 Main Starter Stock 131개, 기본1200초, 실제 J InputEvent로 수정 전 재현했다. 23:00 Drunk → 짧은 대기 → J 5회 → 04:05: **events=[drunk,boss]**, family/thief 모두 `SKIPPED_LATE_WINDOW`. 로그 `.godot/headless_p139_before_fast/.godot/baseline_fast_complete.log`의 2개 실패 assertion과 상태 trace를 보존했다. 처음부터 간격을 기다린 별도 재현에서는 Family까지 시작했으나 Thief가 생략됐다(`p139_before`).
+- 수정 후 같은 빠른 입력/배치/대기에서 **events=[drunk,family]**, Thief/Boss는 ELIGIBLE로 대기한다. Boss가 앞선 소개를 덮어쓰지 않는다. 비교 로그 `p139_final_targeted_prompt13_9_time_reproduce.log`.
+
+### 최종 시간 / 스케줄 정책
+
+- `J` +1시간, `[` −1시간 유지. 일차/상품/HP/경제/해결 기록/생성 횟수는 되돌리지 않는다. Result/Ending에서 시간 키로 영업을 재활성화하지 않는다.
+- Day1은 이미 통과한 예정 시각을 `_intro_due_hour`에 기억하고 **취객 → 미아 → 도둑 입장 → KING RAT** 순서로 미발생 항목을 처리한다. 되돌리기 후에도 이미 열린 등장 기회는 사라지지 않는다. 13.8 기록의 “미시작 이벤트는 되돌린 시각만 따른다”는 설명은 이 정책으로 대체한다.
+- 실제 생성 성공일 때만 cursor/quota를 소비한다. 실제 spawn validity, 기존 종류 제한, 첫 안내, 12 real seconds 최소 간격을 유지한다. 도둑은 **입장에 scheduler 등록**, 절도 성공에 알림이며 절도 시 유예를 다시 시작하지 않는다.
+- Drunk/Family/Thief는 각각 등장 후 **75 game minutes** 독점 유예. 시간 앞으로 이동은 game time 경과에 반영되고, 뒤로 이동은 이미 경과한 lease 나이를 보존한다. released slot은 재차 blocker가 되지 않는다. 자동 성공/재회/삭제/보상 없음. 이후 실제 해결 가능.
+- 사용자 선택: **디버그 종료 보류**. J를 사용한 Day1이 06:00에 도달했을 때 미발생 소개가 있으면 ACTIVE를 유지하고 시계는06:00에 고정한다. 별도 scheduler 초과 시간이 정상 delta로 흘러 새로 등장한 NPC도 온전한 유예를 받는다. Clock에 `디버그 · 남은 이벤트 진행 중` 표시. Boss 소개까지 완료하고 기존 12초 간격/배너가 끝나면 평소2초 ENDING → Result. 정상 시간만 진행한 Day, 실패 종료, 명시적 `end_day()`는 이 보류를 사용하지 않는다. Day2는 기존 자유 일정 유지, catch-up/초과 시간/예정 시각 기억 초기화.
+- 되돌리기는 retry 기준 hour도 함께 옮겨 남은 재시도 간격을 보존한다. 06:00에서 spawn 실패해도 scheduler 시간이 계속 흘러 재시도한다. spawn이 계속 실제로 불가능하거나 이벤트가 개발 설정으로 비활성화된 경우에는 가짜 성공 대신 보류를 유지한다.
+
+### 시간 조작 검증
+
+- `prompt13_9_time`: J/되돌리기, 자정·22:00 경계, due 기억, 실제 lease 나이, 최소 간격, 경제/HP/상품 유지, 재등장 금지, Result 입력 무효, Day2 reset.
+- `prompt13_9_catchup`: 실제 J 8회, 기본1200초/Engine.time_scale=1, 취객과 미아 모두 미해결 유지. Clock06:00에서 Family의75분=187.5 real seconds를 실제 physics frame으로 기다린 뒤 Thief 입장, 실제 절도/도주 lifecycle, Boss, Result,Day2. 완료 함수/강제 NPC 제거/가짜 성공 없음. fixture는 자동 일반 고객/배송만 분리하고 Player HP10000으로 조기 전멸을 방지했다.
+- `prompt13_9_retry`: 실제 StaticBody로 출입구를 막아06:00 도둑 spawn 실패 → blocker 제거 → 기존6 game minutes 재시도 대기 → 실제 입장. 빈 재고에서는 절도 손실 없이 도주 종료, Boss/Result 정상.
+- 기존 기본 Day 관찰9개(13.5×3,13.6 A~D,13.7 A/B)는 별도로 정상 시간 흐름을 검사한다. 기본1200초를 바꾸지 않으며 Player의 사건 해결 여부가 다른 fixture를 그대로 재사용한다.
+
+### 한글화 범위와 세계 디자인 경계
+
+- Result: 총매출, 고객 구매 상품/고객 수, 총손실, 미결제/도난/화재/KING RAT/파손/음식 소비 금액·수량, 순수익, 이벤트 해결/응대, 마감 회수, 다음 날. **집계 key·금액 계산·baseline·손실 발생 시점은 변경하지 않았다.**
+- Economy HUD/금액 delta, 일차·시계 안내/실패 안내, 이벤트 제목·행동 설명, 계산대/배송 안내, 주문·무기 내구도·파손, 체력/생존, 개발용 상태 통계를 한국어로 표시한다.
+- Context: `[E] 스캔/계산/상자 열기/먹여서 돕기`, `[LMB] 들기/배치/휘두르기/붙잡기`, `[F] 먹기/분사`, `[RMB] 던지기`. 동작 callable와 input action은 그대로다. 제품 조준 정보와 들고 있는 무기 이름만 `UiText`의 작은 표시용 매핑을 사용한다.
+- **영어 유지**: NIGHT SHIFT MART, KING RAT, 매장 EXIT/SCAN/PAY/DELIVERY 사인, 선반 카테고리, 실제 상품 라벨/패키지·브랜드·무기 상자 인쇄. 데이터 `display_name`/내부 enum/stat/로그/식별자는 유지한다. 무기 배송 상태처럼 동적으로 안내하는 문구와 카트 적재량 정보는 한국어이며 고정 디자인 이름은 유지한다. 기존 별도 메뉴를 새로 만들지 않았다.
+- `resources/ui/korean_theme.tres`: SystemFont `Malgun Gothic` → `Noto Sans CJK KR` → `Apple SD Gothic Neo` 및 시스템 fallback. 현 PC의 한글 glyph 지원/실제 렌더 확인. 상용 폰트 파일을 복사·배포하지 않았다. 다른 OS 배포 시 해당 시스템 폰트 유무는 별도 패키징 검수 대상이다.
+- 1280×720/1920×1080의 배너7종, Context,Clock/Economy/Delivery/HP, Result의 글리프·문자열 폭/높이·영역 분리를 자동 검사. 기존 상호작용·배송·무기 테스트는 영어 **표시 기대값만** 한국어로 갱신했고 실제 입력/집계 assertions는 유지했다.
+- 창 **1회** `visual13_9.gd`, 두 해상도의 HUD/Result 렌더 직접 확인: `.godot/p139_hud_1280.png`, `p139_hud_1920.png`, `p139_result_1280.png`, `p139_result_1920.png`. 실제 UI 글리프/잘림/주요 HUD간 겹침 없음. 세계 사인은 기존 크기·영어를 유지하므로 시선에 따라 투명한 HUD 뒤에 보일 수 있다. OS focus/mouse는 판정하지 않았다. 시각 fixture는 큐와 경제 값을 통제했으며 실제 결제/손실은 별도 회귀에서 검사한다.
+
+### 아트 방향
+
+`ART_DIRECTION.md`에 후보3개(둥근 로우폴리 장난감 / 비닐 피규어·클레이 / 종이 디오라마), 장단점, 추천 A, 캐릭터 역할별 실루엣/공통 리그, 활성18+legacy1 상품의 실제 size/kg/shape와 포장 제안, 승인 후 단계별 제작 계획을 기록했다. 도둑은 절도 전 일반 고객과 **같은 외형 풀**을 사용한다. 모든 세계 디자인 글자는 영어. 기존 Collider/질량/선반 접근성을 기준으로 검수한다. **문서 제안만 수행, 모델/텍스처/애니메이션 교체 없음.**
+
+### 실패·수정·재검사 이력
+
+1. 수정 전 빠른 J 재현에서 Family/Thief 생략2개 assertion 실패. 기존 경로에서 늦은 Boss 우선/생략 분기 확인 후 순서 보존으로 수정, 동일조건 통과.
+2. 새 재현 fixture를 빠른 J 조건으로 바꾸면서 사후 관찰도20frames로 줄어 최소12초 간격이 끝나기 전에 Family를 요구했다. 이 검사는 실패를 보존하고, **수정 전/후 모두** 사후800frames로 관찰해 비교했다. 간격 assertion은 삭제하지 않았다. catch-up fixture의 초 단위 기록도 실제 physics-frame 시각으로 정밀화하고12초 간격을 frame tolerance로 확인한다.
+3. 기존13.1 이벤트 검사가04:00 직후 Boss가 미발생 Thief를 건너뛰기를 기대했다. 새 요구와 충돌하므로 **먼저 Thief가 생성되고 Boss가 아직없음**을 추가 검증한 뒤 이전 Boss 안내/한번 생성 검사를 그대로 수행한다. closing/Day2/물리 assertions 약화 없음.
+4. 긴 회귀는 완료 결과를 유지하고 순차 runner의 대기 부모만 중단했다. 이미 실행 중인 Godot 검사는 끝까지 실행하고 종료 코드/로그를 회수했다. 나머지는 `p139_long_0/1/2` 독립 복사본에 분산했다. Day duration/time scale/검사 내용은 변경하지 않았다. 프로세스 ID 변경을 감지한 첫 분리 시도는 아무 프로세스도 종료하지 않고 재확인했다.
+
+### 최종 검증 기록
+
+**132개 고유 headless script / 5,441 PASS / 최종 실패·오류·경고 0.** Prompt 13.8의 127개 manifest 전체를 재검사했다. 그중 기존 `prompt13_1_events`에는 미발생 Thief 순서 검사 1개를 설계 정책에 맞춰 추가했고, 기존 동작 검사는 유지했다. 신규5개 script는 시간 경계 13, 실제 06:00 catch-up/미해결 lifecycle 11, 막힌 출입구 재시도 5, UI/한글 280, 수동 J 재현 회귀2 PASS다. 모든 최종 test 종료코드0, 완료 표식 존재, FAIL/SCRIPT ERROR/ERROR/WARNING 없음. 최종 CSV `.godot/p139_verified_results.csv`; 실행별 상세 CSV/log는 `.godot/p139_*results.csv`와 대응 `.log`.
+
+| 검사 | 결과 |
+|---|---|
+| Prompt 0~13.8 전체 회귀 | 127개 고유 script. 기존 성공 이력과 비교해 누락 없음. 수정된13.1 scheduler 검사 포함. |
+| 통상 회귀 | `p139_regression_results.csv`: 111 entries (fixture 성격 historic 이름의 반복 test 포함) / 4,663 PASS. |
+| 기본 Day / Drunk / 이벤트 관찰 | 16개 추가 기존 검사 PASS: 13.5 4개, 13.6 6개, 13.7 6개. 실제1200초 Day fixture, Seed 관찰 모두 포함. |
+| Catch-up / retry / 시간 되돌리기 | 신규3개 script: 29 PASS. 빠른 J 8회 중 미아·취객 미해결, 정상75분 lease, 도둑 지연 재시도, 보스, Result, Day2 포함. |
+| UI·한글·결과 / 역사적 동작 재현 | 신규 UI280 + J 순서 재현2 PASS. UI 검사에는 영문 상품 패키지와 선반 간판 유지도 포함. 기존 입력·화폐·결과·상호작용 regression도 위 full suite에 포함. |
+| post-localization focused rerun | KING RAT phase/held, 기존 checkout/delivery, economy HUD, Result와 시간 fixture 재검사 PASS. 같은 revision 기준 기존 tests 추가실행12개. |
+| Import / Main / rendering | Godot4.7.2 import 성공. 실제 Main이 포함된 단일 window smoke 1회, HUD/배너/Result를 1280×720 및1920×1080 렌더. 캡처와 headless 영역/글리프 검사 오류·잘림·주요 overlap 없음. |
+| 초기에 실패 후 재검사 | 수정 전 실제 J 재현은 의도된 2 assertion 실패. fixture 관찰 길이를 실제12초 간격과 맞춘 뒤 수정 전 동일 실패/수정 후 PASS. 초기 p139_ui 재현 기록도 13.9 전용 최종 재현으로 다시 검사 PASS. 줄어든 assertion/삭제된 행동검사 없음. |
+| Git | HEAD `f05fcdc`, staged 변경 없음, commit/amend/reset/push 없음. 시작 전 존재한 project.godot 사용자 rewind InputMap 직렬화 변경을 그대로 보존. `git diff --check` whitespace error 없음(Windows CRLF 안내만). |
+
+### 수동 확인 / Known TODO
+
+사용자 확인: J 연속 입력으로04:00/06:00을 넘긴 뒤 미아·도둑이 순서대로 나오는지, 두 이벤트 미해결+`[`/J 왕복, 06:00 보류 안내 후Result, 한국어 계산/배송/음식/무기 안내의 자연스러움, 두 해상도 실제 플레이의 가독성. 아트 후보는 사용자 승인 후에만 제작 단계로 넘어간다. 자동 PASS만으로 사용자 체감 또는 Foundation Readiness를 확정하지 않는다.
+
+기존11개 유지: NPC Knockdown Mesh/Collider mismatch; Cart Contact Repeated Damage; Monster/Character visual overlap; Extreme Cart overload; Simple waypoint limitations; KING RAT final contact sound/screen polish; Broom balance manual verification; Checkout PAY usability; Full20-minute Day pacing; Delivery Auto Sort/logistics assistance; Drunk final animation/audio polish. 새 Event/Boss/Weapon/경제/저장/아트 에셋은 추가하지 않았다.
+
 ## Prompt 13.8 — Drunk Contact / Detailed Result / Debug Rewind / Full-HP Food
 
 2026-11-29. 기준 HEAD `af01464` (`fix: prompt 13.7 improve drunk customer impact`), 시작 작업 트리 clean. Godot `D:\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64.exe`. 네 요청 범위 구현 및 자동 검증 완료, 모든 변경 uncommitted. Git commit/amend/reset/push 없음. 관련 bug-fix/gameplay-development/godot-testing Skill 적용. 사용자 수동 체감과 Foundation Readiness는 자동 PASS만으로 확정하지 않는다.

@@ -36,7 +36,7 @@ func run_checks() -> void:
 		check(weapon_body.durability == data.durability_max - 1, "successful hit durability")
 		check(rat.is_aggro and rat.aggro_target == player and rat.last_recoil_speed > 0, "melee attribution and existing recoil")
 		recoil.append(rat.last_recoil_speed)
-		check(interaction.weapon_info.visible and interaction.weapon_info.text.contains(data.display_name), "held weapon UI")
+		check(interaction.weapon_info.visible and interaction.weapon_info.text.contains(UiText.weapon(data.display_name)), "held weapon UI")
 		if data.damage >= rat.stagger_threshold: check(rat.state == KingRat.State.STAGGER, "hammer uses existing stagger")
 		await frames(90)
 		rat.position.x = 8
@@ -59,7 +59,7 @@ func run_checks() -> void:
 	await frames(35)
 	check(not is_instance_valid(weapon_body) and interaction.held_object == null, "last hit breaks and releases weapon")
 	check(rat.current_health == 278, "break still deals exactly one final hit")
-	check(interaction.weapon_info.visible and interaction.weapon_info.text.contains("BROKEN"), "break displays short held-item feedback")
+	check(interaction.weapon_info.visible and interaction.weapon_info.text.contains("파손"), "break displays short held-item feedback")
 	await weapon_setup(WEAPONS[0])
 	rat.position = Vector3(0, 0.01, 15)
 	await press("throw")

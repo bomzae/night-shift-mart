@@ -2,12 +2,12 @@ class_name EventBanner
 extends CanvasLayer
 ## Session-local introductions; queued messages never stop the simulation.
 const MESSAGES := {
-	&"drunk": ["DRUNK CUSTOMER", "취객을 직접 들거나 카트로 출구까지 옮기세요."],
-	&"family": ["LOST CHILD", "부모를 찾아 아이를 데려다 주세요."],
-	&"accident": ["SPILL", "대걸레를 움직여 바닥의 물기를 닦으세요."],
-	&"fire": ["FIRE", "소화기를 찾아 불을 끄세요."],
-	&"thief": ["THIEF", "상품을 훔쳐 달아나고 있습니다. 붙잡아 회수하세요."],
-	&"tourist": ["TOURIST BUS", "많은 손님이 한꺼번에 들어옵니다."],
+	&"drunk": ["취객", "취객을 직접 들거나 카트로 출구까지 옮기세요."],
+	&"family": ["미아", "부모를 찾아 아이를 데려다 주세요."],
+	&"accident": ["바닥에 물기", "대걸레를 움직여 바닥의 물기를 닦으세요."],
+	&"fire": ["화재", "소화기를 찾아 불을 끄세요."],
+	&"thief": ["도둑", "상품을 훔쳐 달아나고 있습니다. 붙잡아 회수하세요."],
+	&"tourist": ["관광버스", "많은 손님이 한꺼번에 들어옵니다."],
 	&"boss": ["KING RAT", "상품을 집어 던져 쥐를 공격하세요."]
 }
 var seen: Dictionary = {}

@@ -11,7 +11,7 @@ func _ready() -> void:
 	_label = Label.new()
 	canvas.add_child(_label)
 	_label.position = Vector2(24, 286)
-	_label.text = "[I] AUTO STOCK"
+	_label.text = "[I] 자동 진열"
 	if auto_stock_on_start: call_deferred("_stock_after_physics")
 
 func _stock_after_physics() -> void:
@@ -62,6 +62,6 @@ func top_up(fill_ratio: float = 1.0) -> int:
 			_pending.append({"body": weakref(product), "bounds": bounds, "frame": Engine.get_physics_frames()})
 			missing -= 1
 			last_added += 1
-	_label.text = "[I] AUTO STOCK +%d ITEMS" % last_added
+	_label.text = "[I] 자동 진열 +%d개" % last_added
 	print("AUTO STOCK COMPLETE: ", last_added, " products")
 	return last_added

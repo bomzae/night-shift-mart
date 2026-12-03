@@ -41,6 +41,12 @@ func run_checks() -> void:
 	banner.clear_pending()
 	day._intro_cooldown = 0
 	day._tick_timeline()
+	check(day.automatic_events == 3 and day.automatic_bosses == 0, "pending thief retains priority over late boss after 04:00")
+	await clear_specials()
+	banner.clear_pending()
+	day._intro_cooldown = 0
+	day.shift_elapsed_seconds += day.shift_duration_seconds * 0.02
+	day._tick_timeline()
 	check(day.automatic_bosses == 1 and banner.current == &"boss" and banner.title.modulate == Color.GOLD, "late boss introduced once after room is available")
 	check(banner.description.text.contains("상품"), "KING RAT introduction states product threat")
 	await frames(190)

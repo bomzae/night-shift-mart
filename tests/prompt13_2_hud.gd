@@ -16,7 +16,7 @@ func run_checks() -> void:
 	await frames(35)
 	await aim_action("pay")
 	await frames(2)
-	check(hud.sales==5 and hud.delta_label.text=="+$5 SALE" and hud.delta_label.visible,"real checkout sale updates summary and delta")
+	check(hud.sales==5 and hud.delta_label.text=="+$5 판매" and hud.delta_label.visible,"real checkout sale updates summary and delta")
 	manager.unpaid_loss += 3
 	mart.get_node("Thieves").stolen_goods_value += 4
 	mart.get_node("Fires").fire_damage_value += 5
@@ -24,16 +24,16 @@ func run_checks() -> void:
 	mart.get_node("Drunks").broken_product_value += 7
 	mart.get_node("TeamLife").consumed_product_value += 8
 	await frames(2)
-	check(hud.losses==33 and hud.delta_label.text=="-$33 LOSSES","all six Result loss categories including food and breakage aggregate once")
+	check(hud.losses==33 and hud.delta_label.text=="-$33 손실","all six Result loss categories including food and breakage aggregate once")
 	await frames(100)
 	check(not hud.delta_label.visible,"money delta auto hides")
 	mart.get_node("Thieves").stolen_goods_value += 45
 	await frames(2)
-	check(hud.delta_label.text=="-$45 STOLEN","single loss names its source")
+	check(hud.delta_label.text=="-$45 도난 상품","single loss names its source")
 	manager.sales += 25
 	mart.get_node("Fires").fire_damage_value += 10
 	await frames(2)
-	check(hud.delta_label.text=="+$25 SALE  /  -$10 FIRE","simultaneous money batch replaces safely without queue spam")
+	check(hud.delta_label.text=="+$25 판매  /  -$10 화재 피해","simultaneous money batch replaces safely without queue spam")
 	DayManager.notify_event(mart,&"drunk")
 	mart.get_node("Delivery/WeaponDelivery").order()
 	await frames(3)

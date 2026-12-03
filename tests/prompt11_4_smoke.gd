@@ -98,8 +98,8 @@ func run_checks() -> void:
 		item.freeze = true
 		interaction.camera.look_at(item.global_position)
 		await frames(3)
-		check(interaction.product_info.visible and interaction.product_info.text.contains(item.display_name) and interaction.product_info.text.contains("$%.0f" % item.price) and interaction.product_info.text.contains("%.1f kg" % item.weight), "actual aim UI exact data " + String(type))
-		check(interaction.product_info.text.contains("+15 HP") == (type == &"bread"), "food-only heal display " + String(type))
+		check(interaction.product_info.visible and interaction.product_info.text.contains(UiText.product(item.product_type, item.display_name)) and interaction.product_info.text.contains("$%.0f" % item.price) and interaction.product_info.text.contains("%.1f kg" % item.weight), "actual aim UI exact data " + String(type))
+		check(interaction.product_info.text.contains("체력 +15") == (type == &"bread"), "food-only heal display " + String(type))
 		if type == &"bread":
 			await frames(2)
 			root.get_texture().get_image().save_png("res://.godot/p114_aim.png")

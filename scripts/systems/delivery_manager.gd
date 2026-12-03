@@ -75,14 +75,14 @@ func update_delivery_display() -> void:
 				unloaded += 1
 		_status.modulate = Color.LIME_GREEN
 		_status.text = "DELIVERY  %ds\n%d / %d" % [ceili(maxf(0, _timer)), unloaded, delivered]
-		_hud.text = "↓ DELIVERY  %ds" % ceili(maxf(0, _timer))
+		_hud.text = "↓ 배송 · %d초" % ceili(maxf(0, _timer))
 	else:
 		_status.modulate = Color.GRAY
 		_status.text = "DELIVERY AWAY"
 		var seconds := ceili(maxf(0,_timer))
-		_hud.text = "NEXT DELIVERY %02d:%02d" % [seconds / 60,seconds % 60]
+		_hud.text = "다음 배송 %02d:%02d" % [seconds / 60,seconds % 60]
 		if summary_left > 0:
-			_hud.text = "DELIVERY LEFT\nUNLOADED: %d   RETURNED: %d" % [last_result.get("Unloaded",0),last_result.get("Left Behind",0)]
+			_hud.text = "배송 차량 출발\n하역: %d개   회수: %d개" % [last_result.get("Unloaded",0),last_result.get("Left Behind",0)]
 	_hud.modulate = Color.SALMON if summary_left > 0 and last_result.get("Left Behind",0) > 0 else Color.WHITE
 
 func _on_pallet(body: GrabbableBody) -> bool:

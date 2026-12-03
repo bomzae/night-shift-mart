@@ -10,6 +10,9 @@ var starter_stock_count: int = 0
 var _intro_step: int = 0
 var _intro_retry_hour: float = 1.0
 var _intro_cooldown: float = 0
+var _intro_due_hour: float = 0
+var _debug_catchup: bool = false
+var _closing_scheduler_hours: float = 0
 const INTRO_HOURS := {"drunk":1.0,"family":2.5,"thief":4.0,"boss":6.0}
 var intro_states: Dictionary = {}
 var _intro_actors: Dictionary = {}
@@ -93,7 +96,7 @@ func _prepare_first_day() -> void:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	starter_stock_count = world.get_node("AutoStock").top_up(world.initial_fill_ratio)
-	world.get_node("AutoStock")._label.text = "[I] AUTO STOCK"
+	world.get_node("AutoStock")._label.text = "[I] 자동 진열"
 	# Goods stay real RigidBodies; allow landing and shelf settlement before customers.
 	await get_tree().create_timer(1.0, false, true).timeout
 	start_day()
@@ -102,7 +105,7 @@ func _track_later(node: Node) -> void:
 	if node is RigidBody3D: _remember_home.call_deferred(node)
 	var kind := _lease_kind(node)
 	if not kind.is_empty():
-		var slot := {"body":weakref(node),"kind":kind,"hour":elapsed_hours(),"released":false}
+		var slot := {"body":weakref(node),"kind":kind,"hour":scheduler_hours(),"released":false}
 		_event_slots[node.get_instance_id()] = slot
 		if kind == "drunk": _drunk_slots[node.get_instance_id()] = slot
 
@@ -121,6 +124,11 @@ func elapsed_hours() -> float:
 func clock_text() -> String:
 	var minutes := 22 * 60 + int(floor(elapsed_hours() * 60.0 + 0.00001))
 	return "%02d:%02d" % [(minutes / 60) as int % 24, minutes % 60]
+
+func scheduler_hours() -> float:
+	# The visible clock stops at 06:00 during debug catch-up, but new actors
+	# still receive their full resolution window. No world state is rewound.
+	return elapsed_hours() + _closing_scheduler_hours
 
 func timeline_phase() -> String:
 	var hour := elapsed_hours()
@@ -141,6 +149,9 @@ func start_day() -> void:
 	_boss_retry_hour = 6.0
 	_event_cursor = 0
 	_intro_step = 0
+	_intro_due_hour = 0
+	_debug_catchup = false
+	_closing_scheduler_hours = 0
 	intro_states = {"drunk":"NOT_STARTED","family":"NOT_STARTED","thief":"NOT_STARTED","boss":"NOT_STARTED"}
 	_intro_actors.clear()
 	intro_last_event = ""
@@ -221,8 +232,16 @@ func _input(event: InputEvent) -> void:
 		rewind_hour()
 		get_viewport().set_input_as_handled()
 	elif state == State.ACTIVE and event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_J:
-		shift_elapsed_seconds = minf(shift_duration_seconds, shift_elapsed_seconds + shift_duration_seconds / 8.0)
+		advance_hour()
 		get_viewport().set_input_as_handled()
+
+func advance_hour() -> void:
+	if state != State.ACTIVE: return
+	shift_elapsed_seconds = minf(shift_duration_seconds, shift_elapsed_seconds + shift_duration_seconds / 8.0)
+	if day_number == 1 and timeline_enabled:
+		_debug_catchup = true
+		_intro_due_hour = maxf(_intro_due_hour, elapsed_hours())
+	_update_clock()
 
 func rewind_hour() -> void:
 	if state != State.ACTIVE: return
@@ -232,15 +251,21 @@ func rewind_hour() -> void:
 	# Preserve the AGE of already registered leases, including released ones.
 	# World state, schedule cursor, quotas and the real minimum spacing never rewind.
 	for slot in _event_slots.values(): slot.hour -= removed
+	_intro_retry_hour -= removed
 	_update_clock()
 
 func _physics_process(delta: float) -> void:
 	if state == State.ACTIVE:
 		_intro_cooldown = maxf(0, _intro_cooldown - delta)
+		if shift_elapsed_seconds >= shift_duration_seconds and _debug_catchup:
+			_closing_scheduler_hours += delta * 8.0 / maxf(0.1, shift_duration_seconds)
 		shift_elapsed_seconds = minf(shift_duration_seconds, shift_elapsed_seconds + delta)
 		_start_left = maxf(0, _start_left - delta)
 		if is_instance_valid(world.get_node("Bosses").boss): boss_spawned_today = true
-		if shift_elapsed_seconds >= shift_duration_seconds: end_day()
+		if shift_elapsed_seconds >= shift_duration_seconds:
+			if _debug_catchup and day_number == 1 and timeline_enabled and (_intro_step < 3 or not boss_spawned_today or _intro_cooldown > 0 or event_banner.busy()):
+				_tick_timeline()
+			else: end_day()
 		elif timeline_enabled: _tick_timeline()
 	elif state == State.ENDING:
 		_ending_left -= delta
@@ -294,7 +319,7 @@ func _lease_blocks(actor: Node) -> bool:
 	if slot.is_empty(): return true
 	if slot.released: return false
 	var grace: float = {"drunk":drunk_exclusive_hours,"family":family_exclusive_hours,"thief":thief_exclusive_hours}[slot.kind]
-	if elapsed_hours()-float(slot.hour) < grace: return true
+	if scheduler_hours()-float(slot.hour) < grace: return true
 	slot.released = true
 	event_slot_release_counts[slot.kind] = int(event_slot_release_counts.get(slot.kind,0))+1
 	if slot.kind == "drunk": drunk_slot_release_count += 1
@@ -315,13 +340,14 @@ func introduction_event_count() -> int:
 	return maxi(0,count)
 
 func _tick_introduction() -> void:
+	_intro_due_hour = maxf(_intro_due_hour, elapsed_hours())
 	_refresh_intro_states()
-	var hour := elapsed_hours()
-	if hour >= 7.5 or hour < _intro_retry_hour or _intro_cooldown > 0 or event_banner.busy(): return
+	var hour := scheduler_hours()
+	if hour < _intro_retry_hour or _intro_cooldown > 0 or event_banner.busy(): return
 	if introduction_event_count() > 0 or max_active_events <= 0: return
 	if is_instance_valid(world.get_node("Bosses").boss): return
-	# One automatic special event at a time. A late boss has priority over missed introductions.
-	if hour >= 6:
+	# Crossed schedule entries stay pending, in order, even after a debug rewind.
+	if _intro_step >= 3 and _intro_due_hour >= 6:
 		_intro_retry_hour = hour + 0.1
 		if not boss_spawned_today:
 			var spawned = world.get_node("Bosses").spawn_boss()
@@ -329,13 +355,10 @@ func _tick_introduction() -> void:
 			if spawned == null: return
 			boss_spawned_today = true
 			automatic_bosses += 1
-			for kind in ["drunk", "family", "thief"]:
-				if intro_states[kind] in ["NOT_STARTED", "ELIGIBLE", "FAILED_TO_SPAWN"]:
-					intro_states[kind] = "SKIPPED_LATE_WINDOW"
-					print("INTRO SKIPPED late window: ", kind)
+			_intro_cooldown = 12.0
 		return
 	var schedule := [[1.0, "Drunks", "spawn_drunk"], [2.5, "LostFamilies", "spawn_pair"], [4.0, "Thieves", "spawn_thief"]]
-	if _intro_step >= schedule.size() or hour < float(schedule[_intro_step][0]): return
+	if _intro_step >= schedule.size() or _intro_due_hour < float(schedule[_intro_step][0]): return
 	var event: Array = schedule[_intro_step]
 	_intro_retry_hour = hour + 0.1
 	var spawned = world.get_node(event[1]).call(event[2])
@@ -360,7 +383,7 @@ func _record_intro_attempt(kind: String, actor: Node, failure: String) -> void:
 func _refresh_intro_states() -> void:
 	for kind in INTRO_HOURS:
 		var status: String = intro_states.get(kind,"NOT_STARTED")
-		if status == "NOT_STARTED" and elapsed_hours() >= INTRO_HOURS[kind]: intro_states[kind] = "ELIGIBLE"
+		if status == "NOT_STARTED" and _intro_due_hour >= INTRO_HOURS[kind]: intro_states[kind] = "ELIGIBLE"
 		if status != "ACTIVE" or not _intro_actors.has(kind): continue
 		var actor: Node = _intro_actors[kind].get_ref()
 		var resolved := not is_instance_valid(actor) or actor.is_queued_for_deletion()
@@ -380,8 +403,8 @@ func introduction_status() -> Dictionary:
 		if not is_instance_valid(actor): continue
 		var blocks := _lease_blocks(actor)
 		if blocks: owners.append(slot.kind+":"+str(actor.get_instance_id()))
-		leases.append({"kind":slot.kind,"resolved":_goal_resolved(actor),"released":slot.released,"blocks":blocks,"age_hours":elapsed_hours()-float(slot.hour)})
-	var next: String = "boss" if elapsed_hours() >= 6 else (["drunk","family","thief"][_intro_step] if _intro_step < 3 else "boss")
+		leases.append({"kind":slot.kind,"resolved":_goal_resolved(actor),"released":slot.released,"blocks":blocks,"age_hours":scheduler_hours()-float(slot.hour)})
+	var next: String = ["drunk","family","thief"][_intro_step] if _intro_step < 3 else "boss"
 	var blocked := "ready"
 	if state != State.ACTIVE: blocked = "shift_inactive"
 	elif max_active_events <= 0: blocked = "events_disabled"
@@ -389,8 +412,8 @@ func introduction_status() -> Dictionary:
 	elif is_instance_valid(world.get_node("Bosses").boss): blocked = "boss_present"
 	elif _intro_cooldown > 0: blocked = "minimum_spacing"
 	elif event_banner.busy(): blocked = "notification"
-	elif elapsed_hours() < _intro_retry_hour: blocked = "retry_wait"
-	elif elapsed_hours() < INTRO_HOURS[next]: blocked = "before_schedule"
+	elif scheduler_hours() < _intro_retry_hour: blocked = "retry_wait"
+	elif _intro_due_hour < INTRO_HOURS[next]: blocked = "before_schedule"
 	return {"clock":clock_text(),"states":intro_states.duplicate(),"leases":leases,"attempts":intro_spawn_attempts.duplicate(),"owners":owners,"blocked":blocked,"next":next,"last_event":intro_last_event,"last_end":intro_last_end,"spacing":_intro_cooldown,"failure":intro_spawn_failure,"entities":active_event_count(),"exclusive":introduction_event_count(),"thief_eligible":elapsed_hours()>=4 and _intro_step==2,"boss_eligible":elapsed_hours()>=6 and not boss_spawned_today}
 
 func _stats() -> Dictionary:
@@ -424,14 +447,14 @@ func _finish_day() -> void:
 		_player_modes[body.get_instance_id()] = body.process_mode
 		body.process_mode = Node.PROCESS_MODE_DISABLED
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	result_label.text = "NIGHT %d %s\n%s" % [day_number, "FAILED" if failed else "COMPLETE", "ALL WORKERS DOWN" if failed else "06:00 - SHIFT CLOSED"]
-	result_details.text = "TOTAL SALES  $%.2f\nCustomer purchases: %d items / %d customers\n\nTOTAL LOSSES  $%.2f\n" % [result.sales,result.sales_count,result.served,result.losses]
-	var titles := ["Unpaid products", "Stolen products", "Fire damage", "KING RAT", "Broken products", "Food consumed"]
+	result_label.text = "%d일차 %s\n%s" % [day_number, "영업 실패" if failed else "영업 완료", "직원 전원 쓰러짐" if failed else "06:00 · 영업 종료"]
+	result_details.text = "총매출  $%.2f\n고객 구매: 상품 %d개 / 고객 %d명\n\n총손실  $%.2f\n" % [result.sales,result.sales_count,result.served,result.losses]
+	var titles := ["미결제 상품", "도난 상품", "화재 피해", "KING RAT", "상품 파손", "음식 소비"]
 	for i in EconomyHud.LOSS_KEYS.size():
 		var key: String = EconomyHud.LOSS_KEYS[i]
-		result_details.text += "%s  $%.2f  (%d items)\n" % [titles[i],result[key],result[key+"_count"]]
-	result_details.text += "\nNET EARNINGS  $%.2f\nSales - Losses (prototype)" % result.net
-	result_events.text = "EVENTS / SERVICE\n\nCustomers served  %d\nTourists served  %d\nThieves caught  %d\nLost children found  %d\nFires extinguished  %d\nBosses defeated  %d\n\nClosing returns  %d items\n$%.2f returned (no penalty)\n\n[E / ENTER] NEXT DAY" % [result.served,result.tourists,result.caught,result.children,result.fires,result.defeated,result.returns,result.return_value]
+		result_details.text += "%s  $%.2f  (%d개)\n" % [titles[i],result[key],result[key+"_count"]]
+	result_details.text += "\n순수익  $%.2f\n매출 - 손실 (프로토타입)" % result.net
+	result_events.text = "이벤트 / 고객 응대\n\n계산 완료 고객  %d명\n계산 완료 관광객  %d명\n체포한 도둑  %d명\n재회한 미아  %d명\n진압한 화재  %d건\n처치한 보스  %d마리\n\n마감 시 회수  %d개\n$%.2f 회수 (손실 없음)\n\n[E / ENTER] 다음 날" % [result.served,result.tourists,result.caught,result.children,result.fires,result.defeated,result.returns,result.return_value]
 	result_panel.show()
 
 func _cleanup_runtime() -> void:
@@ -557,8 +580,9 @@ func _build_ui() -> void:
 
 func _update_clock() -> void:
 	var notice := ""
-	if state == State.ENDING: notice = "DAY FAILED" if failed else "SHIFT CLOSED"
+	if state == State.ENDING: notice = "영업 실패" if failed else "영업 종료"
 	elif state == State.ACTIVE:
-		if _start_left > 0: notice = "SHIFT START"
-		elif elapsed_hours() >= 7: notice = "SHIFT ENDS SOON"
-	clock_label.text = "DAY %d  %s\n%s" % [day_number, clock_text(), notice]
+		if _start_left > 0: notice = "영업 시작"
+		elif _debug_catchup and elapsed_hours() >= 8: notice = "디버그 · 남은 이벤트 진행 중"
+		elif elapsed_hours() >= 7: notice = "곧 영업이 끝납니다"
+	clock_label.text = "%d일차  %s\n%s" % [day_number, clock_text(), notice]

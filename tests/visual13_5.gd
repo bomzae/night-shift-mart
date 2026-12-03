@@ -24,7 +24,7 @@ func run() -> void:
 	player.position = shelf.to_global(Vector3(0,0.01,1.45))
 	player._set_stance(true)
 	interaction.camera.look_at(body.global_position)
-	interaction.context_prompt.text = "[LMB] GRAB"
+	interaction.context_prompt.text = "[LMB] 들기"
 	interaction.context_prompt.show()
 	root.size = Vector2i(1280,720)
 	for tick in range(30): await physics_frame
@@ -34,7 +34,7 @@ func run() -> void:
 	shelf = mart.get_node("Shelves/InstantNoodlesShelf")
 	player.position = shelf.to_global(Vector3(0,0.01,1.6))
 	interaction.camera.look_at(shelf.to_global(Vector3(0,1.3,0.2)))
-	interaction.context_prompt.text = "[LMB] PLACE"
+	interaction.context_prompt.text = "[LMB] 배치"
 	for tick in range(30): await physics_frame
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("res://.godot/p135_shelf_visual.png")

@@ -220,7 +220,7 @@ func _physics_process(delta: float) -> void:
 			if body.sleeping: body.sleeping = false
 	_impact_wait = maxf(0.0, _impact_wait - delta)
 	_launch_remaining = maxf(0.0, _launch_remaining - delta)
-	$Label.text = "CART | load %.1f kg" % loaded_weight
+	$Label.text = "CART | 적재 %.1f kg" % loaded_weight
 
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:

@@ -45,10 +45,10 @@ func order() -> WeaponCrate:
 		crate.weapon = CATALOG[next_weapon]
 		add_child(crate)
 		crate.global_position = point
-		feedback.text = "DELIVERED: " + crate.weapon.display_name
-		order_info.text = "ORDERED\n" + crate.weapon.display_name
+		feedback.text = "배송 완료: " + UiText.weapon(crate.weapon.display_name)
+		order_info.text = "주문 완료\n" + UiText.weapon(crate.weapon.display_name)
 		order_left = 2.0
 		next_weapon = (next_weapon + 1) % CATALOG.size()
 		return crate
-	feedback.text = "CLEAR WEAPON DELIVERY SPACE"
+	feedback.text = "무기 배송 공간을 비워 주세요"
 	return null

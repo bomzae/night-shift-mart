@@ -69,4 +69,4 @@ func _update_ui() -> void:
 	if active:
 		health_bar.max_value = boss.max_health
 		health_bar.value = boss.current_health
-	status.text = "[R] KING RAT | DEFEATED %d" % bosses_defeated
+	status.text = "[R] KING RAT | 처치 %d" % bosses_defeated

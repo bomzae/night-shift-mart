@@ -470,7 +470,7 @@ func _physics_process(delta: float) -> void:
 	if telegraph_active:
 		mood.text = "!  -%.0f" % last_damage if _flash > 0 else "!"
 	elif _flash <= 0:
-		mood.text = "✓" if is_defeated else ("COMBAT_APPROACH" if state == State.PURSUIT else State.keys()[state])
+		mood.text = "✓" if is_defeated else UiText.RAT_STATES[State.keys()[state]]
 
 func _charge_hit(body: Node) -> void:
 	# A real charge collision transfers its existing impact to a rider on the

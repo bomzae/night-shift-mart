@@ -16,7 +16,7 @@ func run_checks() -> void:
 	for size in [Vector2i(1280,720),Vector2i(1920,1080)]:
 		root.size = size
 		await frames(3)
-		check(station._panel.visible and station._title.text.contains("SCAN"),"checkout job visible at "+str(size))
+		check(station._panel.visible and station._title.text.contains("스캔"),"checkout job visible at "+str(size))
 		for i in stats.size():
 			var rect := stats[i].get_global_rect()
 			check(stats[i].visible and not rect.intersects(station._panel.get_global_rect()),"event stats separated from checkout "+str(i))
@@ -29,7 +29,7 @@ func run_checks() -> void:
 	root.get_texture().get_image().save_png("res://.godot/p128_checkout.png")
 	check(not customer._pickup_marks.is_empty() and customer._pickup_marks[0].visible,"world purchase indicators preserved")
 	check(station._icons.visible and interaction.weapon_info != null,"purchase and held weapon UI retained")
-	check(mart.get_node("TeamLife").label.visible and mart.get_node("TeamLife").label.text.contains("HP"),"player HP HUD retained")
+	check(mart.get_node("TeamLife").label.visible and mart.get_node("TeamLife").label.text.contains("체력"),"player HP HUD retained")
 	var delivery: DeliveryManager = mart.get_node("Delivery")
 	delivery.delivery_interval = 17
 	delivery.truck_wait_time = 5
@@ -40,21 +40,21 @@ func run_checks() -> void:
 	delivery.shipment[0].global_position = delivery.global_position+Vector3(4,1,0)
 	delivery.depart()
 	check(delivery.last_result.Unloaded == 1 and delivery.last_result["Left Behind"] == count-1,"summary counts real unloaded and returned bodies")
-	check(delivery._hud.visible and delivery._hud.text.contains("RETURNED: %d" % (count-1)),"departure summary visible immediately")
+	check(delivery._hud.visible and delivery._hud.text.contains("회수: %d" % (count-1)),"departure summary visible immediately")
 	await frames(2)
 	check(not delivery._hud.get_global_rect().intersects(station._panel.get_global_rect()),"departure summary does not overlap checkout job")
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("res://.godot/p128_delivery_left.png")
 	delivery._physics_process(3.1)
-	check(delivery.summary_left == 0 and delivery._hud.text == "NEXT DELIVERY 00:09","summary timeout reveals actual manager countdown")
+	check(delivery.summary_left == 0 and delivery._hud.text == "다음 배송 00:09","summary timeout reveals actual manager countdown")
 	await frames(2)
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("res://.godot/p128_delivery_next.png")
 	delivery._physics_process(2)
-	check(delivery._hud.text == "NEXT DELIVERY 00:07","countdown decreases")
+	check(delivery._hud.text == "다음 배송 00:07","countdown decreases")
 	await frames(2)
 	delivery._physics_process(7)
-	check(delivery.truck_present and delivery.delivery_number == 2 and not delivery._hud.text.contains("NEXT"),"second arrival swaps back to active delivery")
+	check(delivery.truck_present and delivery.delivery_number == 2 and not delivery._hud.text.contains("다음 배송"),"second arrival swaps back to active delivery")
 	delivery.depart()
 	check(delivery.last_result.Delivered == delivery.last_result.Unloaded+delivery.last_result["Left Behind"],"second departure accounting preserved")
 	print("P128 UI DELIVERY complete failures=",failures)

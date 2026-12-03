@@ -55,4 +55,4 @@ func _on_cleaned() -> void:
 	_update_label()
 
 func _update_label() -> void:
-	_label.text = "[O] :O  | SPILLS %d / CLEANED %d" % [spills_created, spills_cleaned]
+	_label.text = "[O] 물기 %d / 청소 %d" % [spills_created, spills_cleaned]

@@ -42,8 +42,8 @@ func _process(delta: float) -> void:
 	for key in values: values[key] -= day.baseline.get(key,0)
 	sales = values.sales
 	losses = total_losses(values)
-	sales_label.text = "SALES  $%.0f" % sales
-	losses_label.text = "LOSSES  $%.0f" % losses
+	sales_label.text = "매출  $%.0f" % sales
+	losses_label.text = "손실  $%.0f" % losses
 	delta_left = maxf(0,delta_left-delta)
 	if _day_number != day.day_number or not visible_now:
 		_day_number = day.day_number
@@ -57,11 +57,11 @@ func _process(delta: float) -> void:
 			var change: float = values[key] - _previous[key]
 			if change>0:
 				loss_change += change
-				reasons.append(key.to_upper())
+				reasons.append(UiText.LOSSES[key])
 		if sale_change>0 or loss_change>0:
 			var parts: Array[String] = []
-			if sale_change>0: parts.append("+$%.0f SALE" % sale_change)
-			if loss_change>0: parts.append("-$%.0f %s" % [loss_change,reasons[0] if reasons.size()==1 else "LOSSES"])
+			if sale_change>0: parts.append("+$%.0f 판매" % sale_change)
+			if loss_change>0: parts.append("-$%.0f %s" % [loss_change,reasons[0] if reasons.size()==1 else "손실"])
 			delta_label.text = "  /  ".join(parts)
 			delta_label.modulate = Color.SALMON if loss_change>0 else Color.LIGHT_GREEN
 			delta_left = 1.6 # Latest batch replaces previous feedback; no unbounded money queue.

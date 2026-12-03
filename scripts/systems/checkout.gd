@@ -93,11 +93,11 @@ func use_station(action: String) -> bool:
 func _process(_delta: float) -> void:
 	var customer: BasicCustomer = manager.current_customer()
 	_panel.visible = in_operator_area() and customer != null
-	_money.text = "CHECKOUT READY" if customer != null else "CHECKOUT — WAITING"
+	_money.text = "계산 준비 완료" if customer != null else "계산대 · 손님 대기"
 	var ready_to_pay := customer != null and customer.scanned == customer.purchase_types.size() and customer.scan_wait <= 0
 	_pay_material.albedo_color = Color.LIME_GREEN if ready_to_pay else Color.DIM_GRAY
 	if customer != null:
-		_title.text = "SCAN %d / %d   $%.2f" % [customer.scanned, customer.purchase_types.size(), customer.purchase_total]
+		_title.text = "스캔 %d / %d   $%.2f" % [customer.scanned, customer.purchase_types.size(), customer.purchase_total]
 		_icons.customer = customer
 		_icons.queue_redraw()
-		_hint.text = "E → PAY" if ready_to_pay else "E → SCAN"
+		_hint.text = "[E] 계산" if ready_to_pay else "[E] 스캔"

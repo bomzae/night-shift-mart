@@ -84,7 +84,7 @@ func run_checks() -> void:
 	player.position = Vector3(8, 0.01, 10)
 	await press("debug_order_weapon")
 	var delivery = mart.get_node("Delivery/WeaponDelivery")
-	check(delivery.order_info.visible and delivery.order_info.text.contains("BASEBALL BAT"), "order selection visible briefly on HUD")
+	check(delivery.order_info.visible and delivery.order_info.text.contains("야구 방망이"), "order selection visible briefly on HUD")
 	await frames(130)
 	check(not delivery.order_info.visible, "order HUD expires")
 	quit(1 if failures else 0)

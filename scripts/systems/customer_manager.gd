@@ -61,8 +61,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _update_spawn_label() -> void:
-	_spawn_label.text = "[U] CUSTOMER SPAWN: " + ("ON" if spawning_enabled else "OFF")
-	if event_spawn_paused: _spawn_label.text += " (BUS PAUSE)"
+	_spawn_label.text = "[U] 손님 자동 등장: " + ("켜짐" if spawning_enabled else "꺼짐")
+	if event_spawn_paused: _spawn_label.text += " (관광객 응대 중)"
 
 func _physics_process(delta: float) -> void:
 	if not DayManager.allows_activity(self): return

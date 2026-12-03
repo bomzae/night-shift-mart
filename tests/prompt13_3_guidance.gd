@@ -23,7 +23,7 @@ func run_checks() -> void:
 	player.health.current_health=70
 	var food := held_food(&"bread")
 	await frames(3)
-	check(interaction.context_prompt.text.contains("[RMB] THROW") and interaction.context_prompt.text.split("\n").size()<=2,"held product shows Throw within existing two-line prompt")
+	check(interaction.context_prompt.text.contains("[RMB] 던지기") and interaction.context_prompt.text.split("\n").size()<=2,"held product shows Throw within existing two-line prompt")
 	interaction.drop_held()
 	food.queue_free()
 	day.end_day()

@@ -73,7 +73,7 @@ func run_checks() -> void:
 	for product in aimed:
 		interaction.camera.look_at(product.global_position)
 		await frames(2)
-		check(interaction.product_info.visible and interaction.product_info.text.contains(product.display_name), "live A to B aim target updates immediately")
+		check(interaction.product_info.visible and interaction.product_info.text.contains(UiText.product(product.product_type, product.display_name)), "live A to B aim target updates immediately")
 	interaction.camera.rotation.x = 1.2
 	await frames(2)
 	check(not interaction.product_info.visible, "empty sky hides product detail UI")

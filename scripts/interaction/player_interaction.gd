@@ -110,10 +110,10 @@ func _ready() -> void:
 func update_product_info(candidate: PhysicsBody3D, active: bool) -> void:
 	product_info.hide()
 	if not active or not candidate is GrabbableBody or candidate.product_type == &"": return
-	product_info.text = "%s\n$%.0f  |  %.1f kg" % [candidate.display_name, candidate.price, candidate.weight]
+	product_info.text = "%s\n$%.0f  |  %.1f kg" % [UiText.product(candidate.product_type, candidate.display_name), candidate.price, candidate.weight]
 	var data := ProductCatalog.find(candidate.product_type)
 	if data != null and data.is_food:
-		product_info.text += "\n+%.0f HP" % data.heal_value
+		product_info.text += "\n체력 +%.0f" % data.heal_value
 	product_info.show()
 
 
@@ -209,7 +209,7 @@ func _physics_process(delta: float) -> void:
 	weapon_notice = maxf(0, weapon_notice - delta)
 	weapon_info.visible = active and (held_object is WeaponBody or weapon_notice > 0)
 	if active and held_object is WeaponBody:
-		weapon_info.text = "%s  %d / %d" % [held_object.display_name, held_object.durability, held_object.weapon.durability_max]
+		weapon_info.text = "%s  내구도 %d / %d" % [UiText.weapon(held_object.display_name), held_object.durability, held_object.weapon.durability_max]
 		weapon_info.modulate = Color.GOLD if held_object.hit_feedback > 0 else (Color.SALMON if held_object.durability <= held_object.weapon.durability_max * 0.25 else Color.WHITE)
 	elif weapon_notice > 0:
 		weapon_info.text = weapon_notice_text

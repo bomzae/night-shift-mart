@@ -189,7 +189,7 @@ func spend_durability() -> bool:
 		if is_instance_valid(attacker): controller = attacker.get_node_or_null("Interaction")
 	if is_instance_valid(controller):
 		controller.weapon_notice = 1.0
-		controller.weapon_notice_text = "BROKEN: " + display_name
+		controller.weapon_notice_text = "파손: " + UiText.weapon(display_name)
 	if is_instance_valid(holder): holder.drop_held()
 	queue_free()
 	return true

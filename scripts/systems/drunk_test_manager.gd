@@ -73,4 +73,4 @@ func _remove_drunk(body: Node3D) -> void:
 	_update_label()
 
 func _update_label() -> void:
-	_label.text = "[K] ~_~  | REMOVED %d" % drunks_removed
+	_label.text = "[K] 취객 퇴장 %d명" % drunks_removed

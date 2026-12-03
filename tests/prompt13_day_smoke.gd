@@ -95,7 +95,7 @@ func run_checks() -> void:
 	check(day.state == DayManager.State.ENDING and day.failed and day.elapsed_hours() < 8, "all downed fails immediately before 06")
 	await frames(150)
 	check(day.state == DayManager.State.RESULT and day.day_number == 2 and player.health.current_health == 0, "failure waits at RESULT instead of direct reset")
-	check(day.result.failed and day.result_label.text.contains("ALL WORKERS DOWN"), "failure cause displayed")
+	check(day.result.failed and day.result_label.text.contains("직원 전원 쓰러짐"), "failure cause displayed")
 	var enter := InputEventKey.new()
 	enter.physical_keycode = KEY_ENTER
 	enter.pressed = true

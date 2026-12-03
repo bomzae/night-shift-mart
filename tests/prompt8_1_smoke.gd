@@ -8,7 +8,7 @@ func run_checks() -> void:
 	defaults.free()
 	manager.spawning_enabled = true
 	await press("toggle_customer_spawn")
-	check(not manager.spawning_enabled and manager._spawn_label.text.ends_with("OFF"), "U disables auto spawn with visible status")
+	check(not manager.spawning_enabled and manager._spawn_label.text.ends_with("꺼짐"), "U disables auto spawn with visible status")
 	manager._timer = 0.01
 	await frames(30)
 	check(manager.customers.is_empty(), "OFF prevents automatic customers")
@@ -159,7 +159,7 @@ func run_checks() -> void:
 	await frames(100)
 	check(not is_instance_valid(product) and fire_manager.fire_damage_value == 5, "threshold destroys product and records exact loss")
 	var economy: EconomyHud = mart.get_node("DayManager").economy_hud
-	check(economy.losses == 5 and economy.losses_label.visible and economy.delta_label.text == "-$5 FIRE" and economy.delta_label.visible, "exact fire loss visible in economy summary and delta")
+	check(economy.losses == 5 and economy.losses_label.visible and economy.delta_label.text == "-$5 화재 피해" and economy.delta_label.visible, "exact fire loss visible in economy summary and delta")
 	await frames(70)
 	check(fire_manager.fire_damage_value == 5, "loss cannot repeat after destruction")
 	print("Prompt 8.1 smoke checks completed; failures: ", failures)

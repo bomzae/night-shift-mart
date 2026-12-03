@@ -41,7 +41,7 @@ func run_checks() -> void:
 	await frames(140)
 	check(day.result.sales == price and day.result.sales_count == 1,"daily sales amount and quantity exclude baseline")
 	check(day.result.losses == losses and day.result.net == price-losses,"Result agrees with HUD exactly")
-	check(day.result_details.text.contains("Food consumed  $6.75  (6 items)") and day.result_details.text.contains("TOTAL LOSSES  $24.00"),"detailed amounts counts and total readable")
+	check(day.result_details.text.contains("음식 소비  $6.75  (6개)") and day.result_details.text.contains("총손실  $24.00"),"detailed amounts counts and total readable")
 	for size in [Vector2i(1280,720),Vector2i(1920,1080)]:
 		root.size = size
 		await frames(3)

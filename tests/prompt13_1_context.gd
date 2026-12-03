@@ -12,7 +12,7 @@ func run_checks() -> void:
 	await place(item, player.position + Vector3(0,1.2,-1.5))
 	item.freeze = true
 	await aim(item.global_position)
-	check(interaction.context_prompt.text == "[LMB] GRAB" and interaction.product_info.text.contains("HP"), "crosshair bread shows product details and Grab action")
+	check(interaction.context_prompt.text == "[LMB] 들기" and interaction.product_info.text.contains("체력"), "crosshair bread shows product details and Grab action")
 	check(not interaction.context_prompt.get_global_rect().intersects(interaction.product_info.get_global_rect()), "product detail and action rectangles are separate")
 	item.queue_free()
 	await frames(3)
@@ -22,14 +22,14 @@ func run_checks() -> void:
 	player.health.current_health = 60
 	var food := held_food(&"milk")
 	await frames(3)
-	check(interaction.context_prompt.text == "[F] EAT\n[RMB] THROW" and interaction.product_info.text.contains("HP"), "held food displays contextual F Eat, Throw and heal value")
+	check(interaction.context_prompt.text == "[F] 먹기\n[RMB] 던지기" and interaction.product_info.text.contains("체력"), "held food displays contextual F Eat, Throw and heal value")
 	await press("use_tool")
 	check(player.health.current_health == 80 and not is_instance_valid(food), "F consumes actual milk and self heals once")
 	food = held_food(&"bread")
 	var dummy := dummy_at(player.position + Vector3(0,0,-1.5))
 	dummy.health.enter_downed()
 	await aim(dummy.position + Vector3.UP * 0.7)
-	check(interaction.context_prompt.text.contains("[E] FEED") and interaction.context_prompt.text.split("\n").size() <= 2, "downed teammate food prompt prioritizes Feed with at most two actions")
+	check(interaction.context_prompt.text.contains("[E] 먹여서 돕기") and interaction.context_prompt.text.split("\n").size() <= 2, "downed teammate food prompt prioritizes Feed with at most two actions")
 	await press("interact")
 	check(not dummy.health.is_downed and dummy.health.current_health == 30 and player.health.current_health == 80, "E feeds teammate without self eating or duplicate interaction")
 	food = held_food(&"bread")
@@ -44,7 +44,7 @@ func run_checks() -> void:
 	check(player.health.current_health == 100 and not is_instance_valid(food), "legacy G compatibility still consumes food")
 	food = held_food(&"bread")
 	await frames(3)
-	check(interaction.context_prompt.text.contains("[F] EAT"), "full HP advertises permitted consumption")
+	check(interaction.context_prompt.text.contains("[F] 먹기"), "full HP advertises permitted consumption")
 	await press("use_tool")
 	check(not is_instance_valid(food) and player.health.current_health == 100, "full HP F consumes food and respects maximum HP")
 	var extinguisher: FireExtinguisher = load("res://scenes/interactables/fire_extinguisher.tscn").instantiate()
@@ -53,7 +53,7 @@ func run_checks() -> void:
 	extinguisher.begin_carry(interaction, player)
 	interaction.held_object = extinguisher
 	await frames(3)
-	check(interaction.context_prompt.text == "[F] SPRAY", "held extinguisher displays F Spray")
+	check(interaction.context_prompt.text == "[F] 분사", "held extinguisher displays F Spray")
 	var capacity := extinguisher.capacity
 	Input.action_press("use_tool")
 	await frames(10)
@@ -66,7 +66,7 @@ func run_checks() -> void:
 	mart.add_child(crate)
 	crate.position = player.position + Vector3(0,0.3,-1.6)
 	await aim(crate.position)
-	check(interaction.context_prompt.text == "[E] OPEN CRATE", "aimed crate displays E Open")
+	check(interaction.context_prompt.text == "[E] 상자 열기", "aimed crate displays E Open")
 	await press("interact")
 	check(not is_instance_valid(crate), "E still opens physical weapon crate")
 	var weapon: WeaponBody
@@ -75,7 +75,7 @@ func run_checks() -> void:
 	check(weapon != null and weapon.begin_carry(interaction, player), "opened weapon remains physically grabbable")
 	interaction.held_object = weapon
 	await aim(player.position + Vector3(0,1.5,-5))
-	check(interaction.context_prompt.text == "[LMB] SWING", "held weapon advertises LMB Swing")
+	check(interaction.context_prompt.text == "[LMB] 휘두르기", "held weapon advertises LMB Swing")
 	await press("grab")
 	check(weapon.swinging(), "LMB still starts real weapon swing")
 	await frames(90)
@@ -87,7 +87,7 @@ func run_checks() -> void:
 	var customer := manager.spawn_customer([&"can"])
 	await wait_checkout(customer)
 	await aim(station.get_node("Scanner").global_position)
-	check(interaction.context_prompt.text.contains("[E] SCAN"), "checkout Scanner displays E Scan")
+	check(interaction.context_prompt.text.contains("[E] 스캔"), "checkout Scanner displays E Scan")
 	var echo := InputEventKey.new()
 	echo.physical_keycode = KEY_E
 	echo.pressed = true
@@ -98,10 +98,10 @@ func run_checks() -> void:
 	await press("interact")
 	await frames(35)
 	await aim(station.get_node("Payment").global_position)
-	check(interaction.context_prompt.text.contains("[E] PAY"), "checkout Payment displays E Pay after scan")
+	check(interaction.context_prompt.text.contains("[E] 계산"), "checkout Payment displays E Pay after scan")
 	await press("interact")
 	check(customer.resolved and manager.sales > 0, "context E pays once through existing checkout")
-	check(not interaction.context_prompt.text.contains("PAY"), "completed customer removes stale Pay prompt")
+	check(not interaction.context_prompt.text.contains("계산"), "completed customer removes stale Pay prompt")
 	player.health.current_health = 80
 	held_food(&"bread")
 	DayManager.notify_event(mart, &"family")

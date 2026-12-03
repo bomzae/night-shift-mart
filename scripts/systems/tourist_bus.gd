@@ -152,7 +152,7 @@ func _on_customer_paid(customer: BasicCustomer) -> void:
 	_update_label()
 
 func _update_label() -> void:
-	_label.text = "[B] BUS: %s | %d/%d | ACTIVE %d\nARRIVED %d / SERVED %d" % [State.keys()[state], spawned_count, _target_count, spawned_count - completed_count(), tourist_buses_arrived, tourist_customers_served]
+	_label.text = "[B] 관광버스 %s | %d/%d | 손님 %d\n도착 %d / 응대 %d" % [["대기", "도착 중", "하차 중", "쇼핑 중", "출발 중"][state], spawned_count, _target_count, spawned_count - completed_count(), tourist_buses_arrived, tourist_customers_served]
 
 func _exit_tree() -> void:
 	if is_instance_valid(manager): manager.event_spawn_paused = false

@@ -115,7 +115,7 @@ func _physics_process(delta: float) -> void:
 			pairs.erase(pair)
 
 func _update_label() -> void:
-	_label.text = "[L] ?  | FOUND %d" % lost_children_found
+	_label.text = "[L] 미아 재회 %d명" % lost_children_found
 
 func _live_body(body: Variant) -> bool:
 	return is_instance_valid(body) and body is PhysicsBody3D and body.is_inside_tree() and body.is_node_ready() and not body.is_queued_for_deletion()

@@ -40,7 +40,7 @@ func check_failure() -> void:
 
 func _physics_process(_delta: float) -> void:
 	var hp := players[0] if not players.is_empty() and is_instance_valid(players[0]) else null
-	label.text = "DAY FAILED" if day_failed_active else "HP %.0f / %.0f | ALIVE %d" % [hp.current_health if hp != null else 0, hp.max_health if hp != null else 100, alive_count()]
+	label.text = "영업 실패" if day_failed_active else "체력 %.0f / %.0f | 생존 %d명" % [hp.current_health if hp != null else 0, hp.max_health if hp != null else 100, alive_count()]
 
 func next_day() -> void:
 	var day := get_parent().get_node_or_null("DayManager")

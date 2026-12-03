@@ -154,4 +154,4 @@ func escape_position() -> Vector3:
 	return Vector3(entrance.x, 0.01, entrance.z + 1.75)
 
 func _update_label() -> void:
-	_label.text = "[T] CAUGHT %d" % thieves_caught
+	_label.text = "[T] 도둑 체포 %d명" % thieves_caught

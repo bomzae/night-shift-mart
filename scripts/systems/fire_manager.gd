@@ -164,4 +164,4 @@ func _destroy_feedback(body: GrabbableBody) -> void:
 	tween.parallel().tween_property(mark, "modulate:a", 0.0, 0.65)
 	tween.tween_callback(mark.queue_free)
 func _update_label() -> void:
-	_label.text = "[P] FIRE %d / OUT %d" % [fires_created, fires_extinguished]
+	_label.text = "[P] 화재 %d / 진화 %d" % [fires_created, fires_extinguished]
