@@ -36,7 +36,18 @@ static func parse_input_event(event: InputEvent) -> void:
 '@,$utf8)
 $importLog = Join-Path $projectRoot ".godot/${Tag}_headless_import.log"
 $p = Start-Process $godot -ArgumentList @('--headless','--path',$copyRoot,'--editor','--import','--quit','--log-file',$importLog) -WindowStyle Hidden -PassThru -Wait
-if ($p.ExitCode -ne 0 -or (Select-String -Path $importLog -Pattern 'SCRIPT ERROR|^ERROR:')) { throw 'Headless copy import failed' }
+if ($p.ExitCode -ne 0 -or (Select-String -Path $importLog -Pattern 'SCRIPT ERROR|^ERROR:')) {
+    $importText = [IO.File]::ReadAllText($importLog)
+    if ($importText -notmatch "Cannot open file 'res://\.godot/imported/.*fontdata" -or $importText -match 'SCRIPT ERROR') { throw 'Headless copy import failed' }
+    # Newly added bundled fonts are imported after the project Theme is first loaded.
+    # Prime the isolated import cache, then require a clean subsequent import.
+    for ($attempt = 1; $attempt -le 2; $attempt++) {
+        $retryLog = Join-Path $projectRoot ".godot/${Tag}_headless_import_retry${attempt}.log"
+        $p = Start-Process $godot -ArgumentList @('--headless','--path',$copyRoot,'--editor','--import','--quit','--log-file',$retryLog) -WindowStyle Hidden -PassThru -Wait
+        if ($p.ExitCode -eq 0 -and -not (Select-String -Path $retryLog -Pattern 'SCRIPT ERROR|^ERROR:|^WARNING:')) { break }
+        if ($attempt -eq 2) { throw 'Headless copy import retries failed' }
+    }
+}
 if ($Tests.Count -eq 0) {
     $Tests = @(Get-ChildItem (Join-Path $projectRoot 'tests/prompt*.gd') | Where-Object { $_.BaseName -notmatch 'probe|measure|reproduce|observation' } | ForEach-Object BaseName)
     # These are established regression fixtures despite their historical names.

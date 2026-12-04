@@ -12,6 +12,13 @@ func run_checks() -> void:
 	await starter_main()
 	var day: DayManager = mart.get_node("DayManager")
 	var font := day.clock_label.get_theme_font("font")
+	var title_font := day.result_label.get_theme_font("font")
+	var banner_title_font := day.event_banner.title.get_theme_font("font")
+	var checkout_title: Label = mart.get_node("Customers").checkout._title
+	check(font.resource_path.ends_with("Pretendard-SemiBold.otf"),"HUD uses bundled Pretendard SemiBold")
+	check(title_font.resource_path.ends_with("Cafe24Ssurround-v2.0.ttf") and banner_title_font.resource_path.ends_with("Cafe24Ssurround-v2.0.ttf"),"Result and event headings use bundled Cafe24 Ssurround")
+	check(checkout_title.get_theme_font("font").resource_path.ends_with("Cafe24Ssurround-v2.0.ttf"),"Checkout heading uses bundled Cafe24 Ssurround")
+	check(ResourceLoader.load("res://resources/ui/korean_theme.tres") is Theme,"global Korean Theme loads without OS-installed fonts")
 	for glyph in "총매출손실순수익미결제도난화재파손음식소비배치먹기":
 		check(font.has_char(glyph.unicode_at(0)),"configured font supports Korean glyph " + glyph)
 	check(ProductCatalog.ids().size() == 18 and ProductCatalog.DEFINITIONS.size() == 19,"18 live products and legacy catalog preserved")
@@ -48,5 +55,5 @@ func run_checks() -> void:
 		await frames(3)
 		for label in [day.result_label,day.result_details,day.result_events]: fits(label,size)
 		check(not day.result_details.get_global_rect().intersects(day.result_events.get_global_rect()),"Korean Result columns separate " + str(size))
-	print("Prompt 13.9 UI completed; failures: ",failures)
+	print("Prompt 13.10 UI fonts and Korean layouts completed; failures: ",failures)
 	quit(1 if failures else 0)

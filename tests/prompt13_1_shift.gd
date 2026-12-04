@@ -18,7 +18,6 @@ func run_checks() -> void:
 	day.event_started.connect(func(type: StringName):
 		if type!=&"thief": starts.append(type))
 	mart.get_node("Thieves").thief_entered.connect(func(_actor): starts.append(&"thief"))
-	var event_age := 0.0
 	var observed_customers := 0
 	var observed_delivery := false
 	var overlap := false
@@ -27,18 +26,12 @@ func run_checks() -> void:
 		observed_customers = maxi(observed_customers, manager.customers.size())
 		observed_delivery = observed_delivery or mart.get_node("Delivery").truck_present
 		overlap = overlap or day.active_event_count() > 1
-		if day.active_event_count() > 0:
-			event_age += 1.0 / 60.0
-			if event_age >= 4:
-				# Fixture simulates resolving each introduction; never bypasses pacing gates.
-				await clear_specials()
-				event_age = 0
 		if tick % 900 == 0:
 			print("INTRO SHIFT clock=", day.clock_text(), " events=", starts, " customers=", manager.customers.size())
 	check(day.starter_stock_count == 131, "real Day 1 supplies starter before automatic shift")
 	check(observed_customers > 0 and observed_delivery, "Day 1 customers and delivery operate with starter inventory")
 	check(starts == [&"drunk", &"family", &"thief", &"boss"], "60-second Day 1 introduces events in order then late boss")
-	check(not overlap and day.automatic_bosses == 1, "Day 1 automatic introductions do not overlap or duplicate boss")
+	check(overlap and day.automatic_bosses == 1, "Day 1 scheduled events can overlap without duplicating Boss")
 	await frames(150)
 	check(day.state == DayManager.State.RESULT and not day.failed and day.clock_text() == "06:00", "Day 1 reaches normal 06:00 result")
 	day.confirm_result()

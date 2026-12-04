@@ -49,7 +49,33 @@ func spawn_thief() -> ThiefCustomer:
 	query.shape = bounds
 	query.transform.origin = at + Vector3.UP * 0.85
 	last_spawn_failure = "entrance_blocked"
-	if not get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty(): return null
+	var space := get_world_3d().direct_space_state
+	query.transform.origin = at + Vector3.UP * 0.85
+	var hits := space.intersect_shape(query, 8)
+	if not hits.is_empty():
+		# If a moving actor happens to occupy the doorway at the scheduled time,
+		# use another point along the same entrance instead of consuming the event.
+		# Static geometry still fails normally and follows the manager retry policy.
+		var dynamic_occupancy := true
+		for hit in hits:
+			var collider: Object = hit.get("collider")
+			if not collider is PhysicsBody3D or collider is StaticBody3D:
+				dynamic_occupancy = false
+				break
+		if not dynamic_occupancy: return null
+		var entrance: Node3D = get_parent().get_node("Entrance")
+		var side := entrance.global_basis.x
+		side.y = 0
+		side = side.normalized()
+		var found_clear_entry := false
+		for offset in [0.75, -0.75, 1.5, -1.5]:
+			var candidate: Vector3 = at + side * offset
+			query.transform.origin = candidate + Vector3.UP * 0.85
+			if space.intersect_shape(query, 1).is_empty():
+				at = candidate
+				found_clear_entry = true
+				break
+		if not found_clear_entry: return null
 	var thief: ThiefCustomer = preload("res://scenes/interactables/thief_customer.tscn").instantiate()
 	thief.manager = customers
 	thief.theft_manager = self

@@ -1,5 +1,42 @@
 # NIGHT SHIFT MART — 개발 메모
 
+## Prompt 13.10 — 동시 Event 진행 / UI 폰트
+
+2026-12-03. 기준 HEAD `4bb039a` (Prompt 13.9 사용자 수동 커밋). 작업 중 commit/amend/reset/push 없음. 사용자 결정에 따라 J로 06:00까지 건너뛰어도 영업 종료는 보류하지 않는다. ART_DIRECTION.md A안(둥근 로우폴리 장난감 스타일) 선택을 확정 상태로 반영했다. 관련 Skill: gameplay-development, bug-fix, godot-testing.
+
+### Day 1 일정과 마감
+
+- 이전 스케줄은 공통 이벤트 slot, 미해결 actor 상태, 최소 12초 간격 및 배너 busy 상태가 다음 자동 이벤트 시점을 미루거나 06:00 종료를 지연시킬 수 있었다. 이는 Player가 해결할 때까지 사건을 순차 대기시키는 정책이었다.
+- 13.10에서 Day 1의 `23:00 Drunk → 00:30 Lost Child → 02:00 Thief 입장 → 04:00 KING RAT` 예정 시각을 서로 독립적으로 평가한다. 이미 등장했거나 해결된 항목은 건너뛰고, 각 항목 자체의 spawn 조건만 확인한다. 한 이벤트의 미해결 상태와 알림 재생이 다른 이벤트 생성에 영향을 주지 않는다. 75 game-minute exclusive lease와 공통 이벤트 간격/slot 차단을 제거했다.
+- J는 한 시간 증가 직후 그 시간까지 due된 미발생 항목을 순서대로 즉시 검사한다. 한 항목의 실제 spawn 실패는 해당 항목의 0.1 game-hour 재시도만 갖는다. 성공한 actor의 state와 하루 등장 횟수는 `[ ` 되감기 후에도 유지되므로 중복 생성되지 않는다. 되감기는 World·HP·상품·경제 또는 기록된 spawn 시각을 되돌리지 않는다.
+- 실제 Thief spawn은 door collision 검사를 유지한다. 문 중심을 움직이는 PhysicsBody가 점유하면 같은 Entrance의 옆 빈 지점을 검사해 진입하고, StaticBody/월드 폐색 또는 대체 위치까지 막힌 경우에만 기존 재시도를 한다. 입장 시 `thief_entered`, 실제 상품을 집어 든 시점에만 THIEF 배너가 발생한다.
+- `ENDING`은 06:00 즉시 시작하고, 미해결·미생성 사건을 기다리지 않는다. 배너 pending queue를 종료 시 지우지 않아 이미 생성된 안내가 덮어써지지 않고 차례로 노출된다. 2초 정리 후 Result, 이후 다음 날은 기존 입력으로 시작한다. Day2 자유 일정과 각 Event manager의 spawn 제한·성공/손실 집계·retry는 유지한다.
+
+### 동시 Event / 시간 검증
+
+- `prompt13_1_events`: 기존 Drunk 미해결 상태에서 Family, Thief 입장, Boss가 예정 시각별 생성되는지, 배너가 순서대로 queue되는지, Thief 정체 알림이 상품 절도까지 보류되는지, 되감기 후 중복 없는지, 06:00 종료/Result/Day2를 검증했다.
+- `prompt13_9_catchup`, `prompt13_9_time`, `prompt13_9_time_reproduce`: Main 1,200초 Day에서 실제 J InputEvent, 연속 시간 건너뛰기, 되감기/재진행, 경제·HP·상품 유지, 한 번/일 생성 플래그, 마감, Result 및 Day2를 확인했다. 테스트는 플레이어를 일반 영업 위치에 두어 Entrance가 실제로 개방된 상황을 사용한다.
+- 별도 검증에서 처음에는 Starter Main fixture의 Player가 출입구를 점유하여 Thief의 기존 collision gate가 `entrance_blocked`를 반환했고, 연속 J 동안 같은 위치를 반복 검사했다. 이 상태는 regression으로 기록했다. 움직이는 물리 actor가 출입구를 점유할 때 같은 문 좌우 대체 위치를 탐색하도록 보완했다. StaticBody로 문 전체를 막은 재시도 검사는 `prompt13_9_retry`에서 유지한다.
+- `prompt13_4_events`, `prompt13_4_slots`, `prompt13_5_scheduler`, `prompt13_6_event_leases`, `prompt13_8_food_time`: 이전 lease/12초 spacing assertion은 더 이상 설계 계약이 아니므로 “unresolved actor가 다른 예정 이벤트를 막지 않음, 실제 완료는 여전히 실제 gameplay에서만 기록됨”으로 대체했다. 단순히 assertion을 삭제하지 않고 독립 생성/actor lifecycle을 대체 검증한다.
+- 기본 1,200초 mapping은 유지했다. 06:00 시점에 미해결·미생성 이벤트가 있어도 즉시 종료한다. 미생성 항목의 실제 spawn 조건이 만족되지 않으면 그 항목만 실패 기록/재시도하며 마감은 보류하지 않는다.
+
+### 번들 폰트 및 UI
+
+- Global Theme `resources/ui/korean_theme.tres`: 기본 HUD/body Pretendard Medium, 강조/요약 Pretendard SemiBold, label bold Pretendard Bold, 주요 Button Cafe24 Ssurround를 설정했다. Event / Result / Checkout 제목도 Cafe24 Ssurround, Event 설명·HUD·ContextPrompt는 Pretendard 계열을 직접 사용한다. OS 설치 폰트 의존성 없음.
+- 필요한 정적 OTF 3종과 Cafe24 TTF만 `assets/fonts/`에 포함했다. Cafe24 공식 배포본의 `Cafe24-License-Ssurround.pdf`, Pretendard v1.3.9의 OFL 1.1 텍스트도 함께 둔다. 출처/적용 폰트는 `assets/fonts/README.md` 참조.
+- 상품 이름/패키지, 매장 카테고리/사인 및 세계 내부 그래픽은 영어 유지. 선택된 A안은 아트 방향 문서에 반영했으며, 캐릭터·상품 모델 교체나 제작은 진행하지 않았다.
+- `prompt13_9_ui`가 Pretendard/Cafe24 리소스 경로, 한글 글리프, 한국어 경제/Event/Context/Result UI의 Rect·줄 너비·높이 및 1280×720/1920×1080 overlap을 검사한다. 두 해상도 HUD/Result 창 smoke도 각각 캡처해 가독성을 확인했다.
+- 새 폰트가 추가된 isolated test copy의 첫 import는 Theme가 생성 전 `.godot/imported/*.fontdata`를 먼저 요청하는 Godot 초기 scan 순서 문제를 드러냈다. `tests/run_headless.ps1`은 이 특정 첫 scan 오류에 한해 import를 한 번 재시도하고, 두 번째 import는 warning/error 없이 끝나야 통과한다. script compile 및 지속 오류는 재시도로 숨기지 않는다.
+
+### 알려진 상태와 수동 확인
+
+- 최종 targeted regression: 35개 테스트 스크립트, 1,322 assertions PASS, 최종 실행에서 Main/test 오류·경고 0. 그룹별: Prompt 12 전투·경제 핵심 11개/285 assertions, Prompt 13 gameplay 13.x 회귀 623 assertions, 동시 Event·catch-up·retry·시간·UI·폰트 검증 414 assertions. 개별 결과는 `.godot/p1310_gameplay_reg_results.csv`, `.godot/p1310_shift_final2_results.csv`와 `.godot/p1310_*` 로그에 있다.
+- Main headless smoke 600 frames PASS (`.godot/p1310_main_smoke.log`): Starter Stock 131개, 첫 Delivery 도착, 오류/경고 없음. Window smoke는 1회 실행했고 1280×720 및 1920×1080 HUD/Result 캡처를 검사했다 (`.godot/p139_hud_1280.png`, `.godot/p139_hud_1920.png`, `.godot/p139_result_1280.png`, `.godot/p139_result_1920.png`). Cafe24 제목과 Pretendard 한글/숫자가 읽히며 화면 크기별 잘림이나 주요 패널 겹침을 발견하지 못했다.
+- 재검사 이력: 첫 isolated font import에서 Godot의 fontdata 생성/Theme scan 순서로 한 차례 import 실패가 발생해 runner의 제한된 재시도를 적용했고 이후 clean import 통과. 코드 정리 중 `removed` 변수 compile 오류를 복구한 뒤 clean import 및 Main smoke 통과. 이전 순차 Event 정책을 가정하던 scheduler/shift assertion은 새 독립 예정 시각 정책에 맞춰 unresolved actor 비차단, 실제 lifecycle 보존, 즉시 catch-up을 검증하도록 대체했다. `prompt13_1_shift`는 stale `clear_specials()` helper 의존을 제거하고 실제 겹치는 Event 흐름으로 바꾼 뒤 통과했다. 전체 legacy runner는 첫 7개 스크립트(prompt0, 10.x, 11.x) 통과 후 수동 중단했으므로, 이번 변경본의 전체 manifest 재실행은 완료하지 않았다. Prompt 13.9에서 기록된 전체 기준선 132 scripts / 5,441 assertions PASS는 역사적 기준선으로만 보존한다.
+- `git diff --check`는 통과했다. 출력된 것은 Windows checkout의 LF→CRLF 변환 안내뿐이며 whitespace 오류는 없다. 작업 파일은 미커밋 상태다.
+- 사용자 수동 확인: J를 빠르게 눌러 23:00/00:30/02:00/04:00을 건너뛰어도 미해결 사건이 누적되고, 안내 배너가 순서대로 표시되는지 확인한다. Thief 입장·실제 절도 알림 차이, 06:00 즉시 Result/Day2, 한글 제목/숫자 가독성을 실제 창에서 확인한다.
+- 기존 Known TODO는 유지한다: NPC Knockdown collider, Cart 반복 접촉 피해, Monster/Character 겹침, Cart overload, waypoint 한계, KING RAT contact feedback, Broom 수동 밸런스, Checkout PAY usability, 20분 Day pacing, Delivery 자동 분류/진열, Drunk 최종 animation/audio.
+
 ## Prompt 13.9 — Debug Event Catch-up / Korean UI / Art Direction
 
 2026-12-03. 기준 HEAD `f05fcdc` (`chore: update the wording in the README`), Prompt 13.8 이후 사용자 수동 commit 반영. 시작 시 사용자 변경은 `project.godot`의 기존 `debug_rewind_hour` InputEventKey 직렬화 형식이며 그대로 보존했다. Godot `D:\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64.exe`. AGENTS.md 및 bug-fix/gameplay-development/godot-testing Skill 적용. Commit/amend/reset/push 없음.

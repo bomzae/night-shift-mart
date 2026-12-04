@@ -11,7 +11,7 @@ func observe_day(parked: bool) -> void:
 	var times: Array[float] = []
 	var parked_once := false
 	var supported := false
-	var released_alive := false
+	var unresolved_alive := false
 	var drunk: DrunkCustomer
 	# Scheduler tests count entry; the theft banner is checked separately in 13.7.
 	day.event_started.connect(func(kind):
@@ -37,8 +37,7 @@ func observe_day(parked: bool) -> void:
 				drunk.begin_carry(interaction,player)
 				drunk.end_carry()
 			supported = supported or drunk.supported_by_cart
-			if day.drunk_slot_release_count > 0:
-				released_alive = true
+			if stamps.has(&"family") and not drunk.get_meta("removed", false): unresolved_alive = true
 		# Only the drunk remains unresolved. Resolve each subsequent family normally.
 		var families = mart.get_node("LostFamilies")
 		for pair in families.pairs:
@@ -49,12 +48,13 @@ func observe_day(parked: bool) -> void:
 	check(stamps.has(&"drunk") and stamps.has(&"family") and stamps.has(&"thief") and stamps.has(&"boss"),"unresolved drunk does not suppress day introductions")
 	check(mart.get_node("Drunks").drunks_removed == 0,"slot expiry is not drunk completion")
 	check(day.state == DayManager.State.RESULT,"unresolved drunk day reaches result")
-	check(released_alive,"unresolved actor survives scheduler release")
+	check(unresolved_alive,"unresolved drunk survives while later events run")
 	if parked: check(supported,"parked case actually rests on physical cart")
-	for i in range(1,times.size()):
-		check(times[i]-times[i-1] >= 12,"automatic introductions retain minimum real spacing")
+	var expected := [15.0, 37.5, 60.0, 90.0]
+	if times.size() == expected.size():
+		for i in range(times.size()): check(absf(times[i]-expected[i]) <= 0.1,"scheduled event is not delayed by another event: "+str(i))
 	day.confirm_result()
-	check(day.day_number == 2 and day._drunk_slots.is_empty() and day.drunk_slot_release_count == 0,"next day clears only runtime scheduling leases")
+	check(day.day_number == 2 and day._drunk_slots.is_empty(),"next day clears event actor diagnostics")
 
 func run_checks() -> void:
 	await observe_day(false)

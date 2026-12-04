@@ -14,17 +14,17 @@ func key(code: int) -> void:
 func run_checks() -> void:
 	await starter_main()
 	var day: DayManager=mart.get_node("DayManager")
+	player.global_position = Vector3(0, 0.01, 20)
 	day.timeline_enabled=true
 	var events:=[]
 	mart.get_node("Thieves").thief_entered.connect(func(_actor):events.append("thief"))
 	day.event_started.connect(func(kind):
 		if kind!=&"thief":events.append(String(kind)))
-	await key(KEY_J)
+	for _hour in range(8): await key(KEY_J)
 	await frames(20)
 	print("TIME139 BEFORE ",JSON.stringify(day.introduction_status()))
-	for tick in range(5): await key(KEY_J)
 	await frames(800)
 	print("TIME139 AFTER ",JSON.stringify(day.introduction_status())," events=",events)
-	check(events.size()>=2 and events[0]=="drunk" and events[1]=="family","J crossing 04:00 preserves next pending family before boss")
-	check(day.intro_states.family!="SKIPPED_LATE_WINDOW" and day.intro_states.thief!="SKIPPED_LATE_WINDOW","late debug time does not discard pending introductions")
+	check(events==["drunk","family","thief","boss"],"J time skips dispatch each newly due event in schedule order")
+	check(day.intro_spawn_attempts.size()==4 and day.state==DayManager.State.RESULT,"fast debug catch-up closes immediately without a deferred event queue")
 	quit(1 if failures else 0)

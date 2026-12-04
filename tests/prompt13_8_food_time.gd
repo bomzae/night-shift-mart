@@ -34,10 +34,13 @@ func run_checks() -> void:
 	food.queue_free()
 	await frames(2)
 	day.shift_elapsed_seconds = 300 # Midnight.
+	day.timeline_enabled = true
 	var drunk: DrunkCustomer = mart.get_node("Drunks").spawn_drunk()
+	day.intro_states.drunk = "ACTIVE"
+	day._intro_actors.drunk = weakref(drunk)
 	check(drunk != null,"register real unresolved event")
 	day.shift_elapsed_seconds = 375
-	var age: float = day.elapsed_hours()-day._event_slots[drunk.get_instance_id()].hour
+	var spawn_hour: float = day._event_slots[drunk.get_instance_id()].hour
 	var totals := day._stats()
 	var product_count := mart.get_node("Products").get_child_count()
 	var hp: float = player.health.current_health
@@ -51,13 +54,16 @@ func run_checks() -> void:
 	release.physical_keycode = KEY_BRACKETLEFT
 	Input.parse_input_event(release)
 	check(day.clock_text() == "23:30" and day.clock_label.text.contains("23:30"),"one hour rewind crosses midnight and updates HUD")
-	check(is_equal_approx(day.elapsed_hours()-day._event_slots[drunk.get_instance_id()].hour,age),"rewind preserves elapsed exclusive grace")
+	check(is_equal_approx(day._event_slots[drunk.get_instance_id()].hour,spawn_hour),"rewind preserves event spawn history")
 	check(day._stats() == totals and hp == player.health.current_health and product_count == mart.get_node("Products").get_child_count(),"rewind preserves economy HP and products")
-	check(day._lease_blocks(drunk),"unresolved actor still gets remaining resolution window")
-	day.shift_elapsed_seconds += 112.5 # Remaining 45 game minutes.
-	check(not day._lease_blocks(drunk) and not drunk.get_meta("removed",false),"75 minute lease releases without fake completion")
+	check(day.introduction_event_count() == 1 and not drunk.get_meta("removed",false),"unresolved actor remains without an exclusive scheduler lease")
+	day.shift_elapsed_seconds = 600
+	day._tick_introduction()
+	check(day.intro_states.family == "ACTIVE" and day.intro_states.thief == "ACTIVE","later scheduled events are not blocked by unresolved Drunk")
 	day.rewind_hour()
-	check(not day._lease_blocks(drunk),"released lease never re-blocks after rewind")
+	day.shift_elapsed_seconds = 600
+	day._tick_introduction()
+	check(day.intro_states.family == "ACTIVE" and day.intro_states.thief == "ACTIVE","replay after rewind does not duplicate prior events")
 	day._intro_step = 3
 	day.boss_spawned_today = true
 	for repeat in range(6): day.rewind_hour()

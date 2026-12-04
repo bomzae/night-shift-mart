@@ -56,7 +56,7 @@ func run_checks() -> void:
 			var families := []
 			for pair in mart.get_node("LostFamilies").pairs:
 				families.append({"reunited":pair.child.reunited,"parent":pair.parent.position,"state":pair.parent.state,"waypoints":pair.parent.waypoints,"exit":pair.parent.exit_arrived})
-			var report := {"time":day.clock_text(),"active":day.active_event_count(),"exclusive":day.introduction_event_count(),"step":day._intro_step,"retry":day._intro_retry_hour,"spacing":day._intro_cooldown,"drunks":day._drunk_slots.size(),"families":families,"boss":is_instance_valid(mart.get_node("Bosses").boss),"banner":day.event_banner.current}
+			var report := {"time":day.clock_text(),"active":day.active_event_count(),"tracked":day.introduction_event_count(),"step":day._intro_step,"retry":day._intro_retry_hours,"drunks":day._drunk_slots.size(),"families":families,"boss":is_instance_valid(mart.get_node("Bosses").boss),"banner":day.event_banner.current}
 			if day.has_method("introduction_status"): report["scheduler"] = day.introduction_status()
 			print("DAY135 STATE ",JSON.stringify(report))
 		if day.state == DayManager.State.RESULT:
@@ -65,7 +65,7 @@ func run_checks() -> void:
 	check(day.shift_duration_seconds == 1200 and Engine.time_scale == 1,"default twenty-minute clock and real scheduler delta unchanged")
 	check((drunk_done or flow_name() == "late_drunk") and family_done,"real delivery/drop resolves selected introductory goals")
 	if flow_name() == "late_drunk":
-		check(day.drunk_slot_release_count == 1 and mart.get_node("Drunks").drunks_removed == 0,"unresolved drunk lease releases once without fake completion")
+		check(day.introduction_event_count() >= 1 and mart.get_node("Drunks").drunks_removed == 0,"unresolved drunk remains tracked without fake completion")
 	check(stamps.has(&"thief") and stamps.has(&"boss"),"normal Main reaches thief and boss after family")
 	check(day.state == DayManager.State.RESULT and not day.failed,"full default shift reaches normal result")
 	day.confirm_result()

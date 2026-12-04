@@ -1,6 +1,7 @@
 class_name EconomyHud
 extends CanvasLayer
 ## Daily read-only summary of the same cumulative managers used by Day Result.
+const STRONG_FONT: Font = preload("res://assets/fonts/Pretendard-SemiBold.otf")
 const LOSS_KEYS := ["unpaid", "stolen", "fire", "boss", "broken", "food"]
 var day: DayManager
 var sales_label: Label
@@ -24,6 +25,7 @@ func _ready() -> void:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		label.add_theme_font_size_override("font_size",18 if row<2 else 15)
+		label.add_theme_font_override("font",STRONG_FONT if row < 2 else preload("res://assets/fonts/Pretendard-Medium.otf"))
 		label.add_theme_color_override("font_shadow_color",Color.BLACK)
 		label.add_theme_constant_override("shadow_offset_x",1)
 		label.add_theme_constant_override("shadow_offset_y",1)

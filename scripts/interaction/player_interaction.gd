@@ -2,6 +2,7 @@ extends Node
 ## Input/selection and tuning; the object owns physical carry and impact behavior.
 
 @export_range(0.5, 5.0) var grab_distance: float = 2.8
+const STRONG_FONT: Font = preload("res://assets/fonts/Pretendard-SemiBold.otf")
 @export_range(0.8, 3.0) var hold_distance: float = 1.7
 @export var hold_strength: float = 12.0
 @export var max_carry_speed: float = 8.0
@@ -89,6 +90,7 @@ func _ready() -> void:
 	context_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	context_prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	context_prompt.add_theme_font_size_override("font_size", 18)
+	context_prompt.add_theme_font_override("font", STRONG_FONT)
 	context_prompt.add_theme_color_override("font_shadow_color", Color.BLACK)
 	context_prompt.add_theme_constant_override("shadow_offset_x", 1)
 	context_prompt.add_theme_constant_override("shadow_offset_y", 1)

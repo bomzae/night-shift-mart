@@ -1,6 +1,8 @@
 class_name EventBanner
 extends CanvasLayer
 ## Session-local introductions; queued messages never stop the simulation.
+const TITLE_FONT: Font = preload("res://assets/fonts/Cafe24Ssurround-v2.0.ttf")
+const BODY_FONT: Font = preload("res://assets/fonts/Pretendard-Medium.otf")
 const MESSAGES := {
 	&"drunk": ["취객", "취객을 직접 들거나 카트로 출구까지 옮기세요."],
 	&"family": ["미아", "부모를 찾아 아이를 데려다 주세요."],
@@ -36,6 +38,7 @@ func _ready() -> void:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		label.add_theme_font_size_override("font_size", 20 if item == 0 else 16)
+		label.add_theme_font_override("font", TITLE_FONT if item == 0 else BODY_FONT)
 		rows.add_child(label)
 		if item == 0: title = label
 		else: description = label

@@ -1,4 +1,5 @@
 extends Node3D
+const TITLE_FONT: Font = preload("res://assets/fonts/Cafe24Ssurround-v2.0.ttf")
 @export var interact_distance: float = 2.8
 @export var scan_interval: float = 0.5
 var manager: Node
@@ -30,6 +31,7 @@ func _ready() -> void:
 	_panel.add_child(rows)
 	_title = Label.new()
 	_title.add_theme_font_size_override("font_size", 22)
+	_title.add_theme_font_override("font", TITLE_FONT)
 	rows.add_child(_title)
 	_icons = Control.new()
 	_icons.set_script(preload("res://scripts/systems/purchase_icons.gd"))
