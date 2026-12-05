@@ -104,10 +104,10 @@ func run_checks() -> void:
 	check(not manager.pickup_from_shelf(buyer, shelf, &"can") and buyer.picked_items.size() == 1 and manager.unpaid_loss == 0, "repeated pickup cannot duplicate units or settle basket")
 	melon.begin_carry(interaction, player)
 	shelf = stage_pickup(buyer, &"watermelon")
-	check(not manager.pickup_from_shelf(buyer, shelf, &"watermelon") and manager.unpaid_loss == 5 and buyer.picked_items.is_empty(), "later shortage charges only already-picked basket")
+	check(not manager.pickup_from_shelf(buyer, shelf, &"watermelon") and manager.unpaid_loss == 0 and buyer.picked_items.size() == 1 and not buyer.resolved and buyer.purchase_types == [&"can"], "later shelf shortage preserves picked basket for partial checkout without unpaid loss")
 	check(is_instance_valid(melon) and not melon.is_queued_for_deletion(), "unpicked future stock survives aborted shopping")
 	manager.out_of_stock(buyer)
-	check(manager.unpaid_loss == 5, "partial out-of-stock loss is recorded once")
+	check(manager.unpaid_loss == 0 and buyer.picked_items.size() == 1 and not buyer.resolved, "repeated out-of-stock handling neither charges loss nor discards basket")
 	melon.end_carry()
 
 	await setup_mart()

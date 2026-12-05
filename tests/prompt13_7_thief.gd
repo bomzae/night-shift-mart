@@ -6,7 +6,9 @@ func run_checks() -> void:
 	var day: DayManager=mart.get_node("DayManager")
 	var events:=[]
 	day.event_started.connect(func(kind):
-		if kind==&"thief": events.append(day.shift_elapsed_seconds))
+		if kind==&"thief":
+			events.append(day.shift_elapsed_seconds)
+			print("THIEF ALERT enqueue current=",day.event_banner.current," pending=",day.event_banner.pending))
 	await press("debug_spawn_thief")
 	var thief: ThiefCustomer=thieves.get_children().filter(func(n):return n is ThiefCustomer)[0]
 	var lease_hour: float=day._event_slots[thief.get_instance_id()].hour
@@ -14,15 +16,22 @@ func run_checks() -> void:
 	check(thief._mesh.material_override.albedo_color==Color(0.65,0.75,0.85) and thief._mood.text==":)","entry appearance matches ordinary customer")
 	var browsing:=false
 	var pre_theft_loss:=false
+	var theft_banner_displayed:=false
 	for tick in range(6000):
 		await frames(1)
+		if day.event_banner.current==&"thief": theft_banner_displayed=true
 		if not is_instance_valid(thief): break
 		if thief.theft_state==ThiefCustomer.TheftState.BROWSING:
 			browsing=true
 			pre_theft_loss=pre_theft_loss or not events.is_empty() or thieves.stolen_goods_value>0
 		if thief.capturable(): break
+	for tick in range(180):
+		if day.event_banner.current==&"thief": theft_banner_displayed=true
+		if theft_banner_displayed: break
+		await frames(1)
 	check(browsing and not pre_theft_loss,"real internal browsing is silent with no early loss")
 	check(is_instance_valid(thief) and thief.capturable() and thief.browsing_visits==1 and events.size()==1,"actual pickup alone announces theft and begins escape")
+	check(day.event_banner.seen.has(&"thief") and theft_banner_displayed,"successful theft reaches and displays the real Event banner")
 	if is_instance_valid(thief):
 		check(day._event_slots[thief.get_instance_id()].hour==lease_hour,"theft never renews entry scheduling lease")
 		var price: float=thief.stolen_item.price

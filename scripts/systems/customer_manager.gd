@@ -256,6 +256,41 @@ func repair_reservations(customer: BasicCustomer) -> void:
 				if shelf.has_stock(product): _claims[product.get_instance_id()] = customer
 	for shelf in get_parent().get_node("Shelves").get_children(): shelf.prune_shopping_points()
 
+func repair_missing_goods(customer: BasicCustomer) -> bool:
+	if customer.resolved: return false
+	var needed: Dictionary = {}
+	for type in customer.purchase_types: needed[type] = int(needed.get(type, 0)) + 1
+	for item in customer.picked_items:
+		var type: StringName = item.product_type
+		needed[type] = maxi(0, int(needed.get(type, 0)) - 1)
+	var kept: Array[GrabbableBody] = []
+	for body in customer.goods:
+		var usable: bool = is_instance_valid(body) and not body.is_queued_for_deletion() and int(needed.get(body.product_type, 0)) > 0 and _claims.get(body.get_instance_id()) == customer
+		if usable:
+			for shelf in get_parent().get_node("Shelves").get_children():
+				if shelf.has_stock(body): usable = true; break
+				usable = false
+		if usable:
+			kept.append(body)
+			needed[body.product_type] = int(needed[body.product_type]) - 1
+		else:
+			if is_instance_valid(body) and _claims.get(body.get_instance_id()) == customer:
+				_claims.erase(body.get_instance_id())
+	customer.goods = kept
+	for type in needed:
+		for _index in range(int(needed[type])):
+			var replacement: GrabbableBody
+			for candidate in available_goods():
+				if candidate.product_type == type:
+					replacement = candidate
+					break
+			if replacement == null: continue
+			customer.goods.append(replacement)
+			_claims[replacement.get_instance_id()] = customer
+	customer.purchase_total = basket_total(customer)
+	for body in customer.goods: customer.purchase_total += body.price
+	return valid_goods(customer)
+
 func abort_shopping_path(customer: BasicCustomer, reason: String = "path_exhausted") -> void:
 	if customer.resolved: return
 	var loss_before := unpaid_loss
@@ -289,11 +324,31 @@ func abort_shopping_path(customer: BasicCustomer, reason: String = "path_exhaust
 func out_of_stock(customer: BasicCustomer) -> void:
 	if customer.resolved:
 		return
-	customer.resolved = true
-	# If a later shelf runs out, only already-picked units leave unpaid.
-	record_unpaid_basket(customer)
+	# A shelf target becoming unavailable is not an unpaid departure. First
+	# reassign the missing requested unit to another live shelf, then settle the
+	# physical basket already picked if no replacement exists.
+	if repair_missing_goods(customer): return
+	var picked := customer.picked_items.duplicate(true)
 	release_claims(customer)
-	customer.disappoint()
+	customer.goods.clear()
+	customer.release_shopping_points()
+	customer.shopping_shelf = null
+	customer.shopping_point_index = -1
+	customer._occupancy_wait = 0
+	customer.scanned = 0
+	customer.scan_wait = 0
+	customer.purchase_types.clear()
+	for item in picked: customer.purchase_types.append(item.product_type)
+	customer.purchase_total = basket_total(customer)
+	customer.shopping_types = customer.visited_types.duplicate()
+	customer.unpaid = false
+	if picked.is_empty():
+		customer.resolved = true
+		customer.disappoint()
+		return
+	customer._heading_queue = false
+	customer.waypoints.clear()
+	customer.state = BasicCustomer.State.STORE
 
 func finish(customer: BasicCustomer, paid: bool) -> bool:
 	if customer.resolved:

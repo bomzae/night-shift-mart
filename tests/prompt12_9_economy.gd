@@ -58,7 +58,8 @@ func run_checks() -> void:
 	customer.goods[0].queue_free()
 	await frames(2)
 	customer._physics_process(0.1)
-	check(customer.resolved and manager.unpaid_loss == 45 and manager.npc_recovery_abort_count == 0,"actual unavailable stock keeps existing out-of-stock contract")
+	check(not customer.resolved and manager.unpaid_loss == 0 and manager.npc_recovery_abort_count == 0,"unavailable next target does not record picked basket as unpaid")
+	check(manager.valid_goods(customer) and customer.purchase_types == [&"rice_bag",&"milk"] and customer.goods.size() == 1 and customer.goods[0].product_type == &"milk","unavailable target reassigns to another live shelf item")
 
 	await setup_mart()
 	await stock("can")

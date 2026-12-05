@@ -29,9 +29,13 @@ func run_checks() -> void:
 		print("DAY135 EVENT ",kind," time=",day.clock_text()," seconds=",day.shift_elapsed_seconds))
 	var drunk_done := false
 	var family_done := false
+	var unresolved_drunk_observed := false
 	var previous_gate := ""
 	for tick in range(72300):
 		await frames(1)
+		if flow_name() == "late_drunk" and not unresolved_drunk_observed and day.shift_elapsed_seconds >= 1050 and day.state == DayManager.State.ACTIVE:
+			unresolved_drunk_observed = mart.get_node("Drunks").get_children().any(func(n): return n is DrunkCustomer) and mart.get_node("Drunks").drunks_removed == 0 and day.intro_states.drunk == "ACTIVE"
+			check(unresolved_drunk_observed, "late Drunk remains active without fake completion before Day cleanup")
 		if flow_name() != "late_drunk" and starts.has(&"drunk") and not drunk_done and day.shift_elapsed_seconds > starts[&"drunk"] + 30:
 			for body in mart.get_node("Drunks").get_children():
 				if body is DrunkCustomer:
@@ -65,7 +69,7 @@ func run_checks() -> void:
 	check(day.shift_duration_seconds == 1200 and Engine.time_scale == 1,"default twenty-minute clock and real scheduler delta unchanged")
 	check((drunk_done or flow_name() == "late_drunk") and family_done,"real delivery/drop resolves selected introductory goals")
 	if flow_name() == "late_drunk":
-		check(day.introduction_event_count() >= 1 and mart.get_node("Drunks").drunks_removed == 0,"unresolved drunk remains tracked without fake completion")
+		check(unresolved_drunk_observed and mart.get_node("Drunks").drunks_removed == 0,"unresolved Drunk was observed before normal 06:00 actor cleanup")
 	check(stamps.has(&"thief") and stamps.has(&"boss"),"normal Main reaches thief and boss after family")
 	check(day.state == DayManager.State.RESULT and not day.failed,"full default shift reaches normal result")
 	day.confirm_result()

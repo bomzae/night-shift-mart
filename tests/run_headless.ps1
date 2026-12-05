@@ -56,9 +56,13 @@ if ($Tests.Count -eq 0) {
 $results = @()
 foreach ($test in $Tests) {
     $log = Join-Path $projectRoot ".godot/${Tag}_${test}.log"
-    $p = Start-Process $godot -ArgumentList @('--headless','--path',$copyRoot,'--fixed-fps','60','--script',"res://tests/$test.gd",'--quit-after','24000','--log-file',$log) -WindowStyle Hidden -PassThru -Wait
+    $quitAfterFrames = if ($test -match '_observation$') { 90000 } else { 24000 }
+    $p = Start-Process $godot -ArgumentList @('--headless','--path',$copyRoot,'--fixed-fps','60','--script',"res://tests/$test.gd",'--quit-after',[string]$quitAfterFrames,'--log-file',$log) -WindowStyle Hidden -PassThru -Wait
     $lines = Get-Content $log
-    $results += [pscustomobject]@{script=$test;exit=$p.ExitCode;pass=@($lines | Select-String '^PASS:').Count;errors=@($lines | Select-String 'SCRIPT ERROR|^ERROR:|^WARNING:|FAIL:').Count;completed=[bool]($lines -match 'completed|failures:');log=$log}
+    $errorCount = @($lines | Select-String 'SCRIPT ERROR|^ERROR:|^WARNING:|FAIL:').Count
+    $completed = [bool]($lines -match 'completed|failures:')
+    $results += [pscustomobject]@{script=$test;exit=$p.ExitCode;pass=@($lines | Select-String '^PASS:').Count;errors=$errorCount;completed=$completed;log=$log}
     $results | Export-Csv (Join-Path $projectRoot ".godot/${Tag}_results.csv") -NoTypeInformation
     $results[-1] | ConvertTo-Json -Compress
+    if ($p.ExitCode -ne 0 -or $errorCount -gt 0 -or -not $completed) { throw "Headless test failed or ended before completion: $test (exit=$($p.ExitCode), errors=$errorCount, completed=$completed)" }
 }

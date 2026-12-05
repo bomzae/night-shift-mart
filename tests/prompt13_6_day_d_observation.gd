@@ -30,6 +30,7 @@ func run_checks() -> void:
 	var drunk_done := false
 	var family_done := false
 	var unresolved_checked := false
+	var unresolved_drunk_observed := false
 	var previous_gate := ""
 	for tick in range(72300):
 		await frames(1)
@@ -39,7 +40,8 @@ func run_checks() -> void:
 				var pairs: Array=mart.get_node("LostFamilies").pairs
 				check(pairs.size()==1 and not pairs[0].child.reunited and mart.get_node("LostFamilies").lost_children_found==0,"unresolved family stays alive without fake reunion at 05:00")
 			if flow_name() in ["B","D","E"]:
-				check(mart.get_node("Drunks").get_children().any(func(n):return n is DrunkCustomer) and mart.get_node("Drunks").drunks_removed==0,"unresolved drunk stays alive without fake exit at 05:00")
+				unresolved_drunk_observed = mart.get_node("Drunks").get_children().any(func(n):return n is DrunkCustomer) and mart.get_node("Drunks").drunks_removed==0
+				check(unresolved_drunk_observed,"unresolved drunk stays alive without fake exit at 05:00")
 		if flow_name() not in ["B","D","E"] and starts.has(&"drunk") and not drunk_done and day.shift_elapsed_seconds > starts[&"drunk"] + 30:
 			for body in mart.get_node("Drunks").get_children():
 				if body is DrunkCustomer:
@@ -74,7 +76,7 @@ func run_checks() -> void:
 	check(unresolved_checked and stamps.has(&"drunk") and stamps.has(&"family"),"real scheduled introductions and late-world state observed")
 	check((drunk_done or flow_name() in ["B","D","E"]) and (family_done or flow_name() in ["C","D","E"]),"real delivery/drop resolves selected introductory goals")
 	if flow_name() in ["B","D","E"]:
-		check(day.introduction_event_count() >= 1 and mart.get_node("Drunks").drunks_removed == 0,"unresolved drunk remains tracked without fake completion")
+		check(unresolved_drunk_observed and mart.get_node("Drunks").drunks_removed == 0,"unresolved drunk was observed before normal Day cleanup without fake completion")
 	check(stamps.has(&"thief") and stamps.has(&"boss"),"normal Main reaches thief and boss after family")
 	check(day.state == DayManager.State.RESULT and not day.failed,"full default shift reaches normal result")
 	day.confirm_result()

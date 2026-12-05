@@ -117,7 +117,7 @@ func run_checks() -> void:
 	await frames(10)
 	check(not manager.spawning_enabled and buses.spawned_count == 1, "U OFF still permits bus passengers")
 	var empty := buses.passengers[0]
-	check(empty.get_script() == preload("res://scripts/systems/basic_customer.gd") and not empty.purchase_types.is_empty(), "passenger is unchanged BasicCustomer with purchase list")
+	check(empty is BasicCustomer and empty.resolved and empty.purchase_types.is_empty(), "empty-stock passenger follows normal OOS resolution and clears impossible request")
 	await frames(900)
 	check(buses.spawned_count == 2 and buses.state == TouristBus.State.IDLE and not manager.spawning_enabled, "OOS passengers resolve event and U OFF persists")
 	check(buses.tourist_customers_served == 0 and manager.sales == 0 and manager.unpaid_loss == 0, "empty stock creates no revenue or invented loss")

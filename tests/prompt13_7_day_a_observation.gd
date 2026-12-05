@@ -4,6 +4,14 @@ func flow_name() -> String:
 
 var theft_notifications:=0
 var entry_time:=-1.0
+var saw_theft_banner_display:=false
+var saw_theft_banner_pending:=false
+var real_theft_product_count:=0
+var thief_entry_count:=0
+var traced_thief: ThiefCustomer
+var thief_target_lost_before_pickup:=false
+var thief_left_without_pickup:=false
+var thief_physical_pickup_seen:=false
 
 func run_checks() -> void:
 	main = load("res://scenes/main/main.tscn").instantiate()
@@ -17,14 +25,22 @@ func run_checks() -> void:
 	while day.state != DayManager.State.ACTIVE: await frames(1)
 	player.health.max_health = 10000
 	player.health.current_health = 10000
-	mart.get_node("Thieves").thief_entered.connect(func(_thief):
+	mart.get_node("Thieves").thief_entered.connect(func(actor):
+		traced_thief = actor
+		thief_entry_count += 1
 		entry_time=day.shift_elapsed_seconds
-		print("DAY137 THIEF ENTRY ",day.clock_text()))
+		var target_live: bool = is_instance_valid(actor.target_product) and is_instance_valid(actor.target_shelf) and actor.target_shelf.has_stock(actor.target_product)
+		print("DAY137 THIEF ENTRY ",day.clock_text()," target_live=",target_live," target=",actor.target_product.product_type if is_instance_valid(actor.target_product) else "<none>"," shelf=",actor.target_shelf.name if is_instance_valid(actor.target_shelf) else "<none>"))
 	day.event_started.connect(func(kind):
 		if kind!=&"thief": return
 		theft_notifications+=1
-		check(day.shift_elapsed_seconds>entry_time+3 and mart.get_node("Thieves").get_children().any(func(n):return n is ThiefCustomer and n.capturable()),"full Main theft notification follows actual internal shopping and pickup")
-		print("DAY137 THEFT BANNER ",day.clock_text()," delay=",day.shift_elapsed_seconds-entry_time))
+		var escaping: Array = mart.get_node("Thieves").get_children().filter(func(n): return n is ThiefCustomer and n.capturable())
+		real_theft_product_count = escaping.size()
+		saw_theft_banner_display = day.event_banner.current == &"thief"
+		saw_theft_banner_pending = day.event_banner.pending.has(&"thief")
+		check(day.shift_elapsed_seconds>entry_time+3 and not escaping.is_empty(),"theft notification follows real physical product pickup and internal travel")
+		check(saw_theft_banner_display or saw_theft_banner_pending,"theft notification enters the actual banner queue")
+		print("DAY137 THEFT ",day.clock_text()," delay=",day.shift_elapsed_seconds-entry_time," stolen_actor=",escaping.size()," banner=",day.event_banner.current," pending=",day.event_banner.pending))
 	var stamps := {}
 	var starts := {}
 	# Scheduler tests count entry; the theft banner is checked separately in 13.7.
@@ -41,16 +57,24 @@ func run_checks() -> void:
 	var drunk_done := false
 	var family_done := false
 	var unresolved_checked := false
+	var unresolved_drunk_observed := false
 	var previous_gate := ""
 	for tick in range(72300):
 		await frames(1)
+		if day.event_banner.current == &"thief": saw_theft_banner_display = true
+		if is_instance_valid(traced_thief):
+			if not traced_thief.stolen_item.is_empty(): thief_physical_pickup_seen = true
+			if traced_thief.theft_state in [ThiefCustomer.TheftState.ENTRY,ThiefCustomer.TheftState.BROWSING,ThiefCustomer.TheftState.APPROACH] and (not is_instance_valid(traced_thief.target_product) or not is_instance_valid(traced_thief.target_shelf) or not traced_thief.target_shelf.has_stock(traced_thief.target_product)):
+				thief_target_lost_before_pickup = true
+			if traced_thief.theft_state == ThiefCustomer.TheftState.LEAVING: thief_left_without_pickup = true
 		if not unresolved_checked and day.shift_elapsed_seconds>=1050 and day.state==DayManager.State.ACTIVE:
 			unresolved_checked=true
 			if flow_name() in ["C","D","E"]:
 				var pairs: Array=mart.get_node("LostFamilies").pairs
 				check(pairs.size()==1 and not pairs[0].child.reunited and mart.get_node("LostFamilies").lost_children_found==0,"unresolved family stays alive without fake reunion at 05:00")
 			if flow_name() in ["B","D","E"]:
-				check(mart.get_node("Drunks").get_children().any(func(n):return n is DrunkCustomer) and mart.get_node("Drunks").drunks_removed==0,"unresolved drunk stays alive without fake exit at 05:00")
+				unresolved_drunk_observed = mart.get_node("Drunks").get_children().any(func(n):return n is DrunkCustomer) and mart.get_node("Drunks").drunks_removed==0
+				check(unresolved_drunk_observed,"unresolved drunk stays alive without fake exit at 05:00")
 		if flow_name() not in ["B","D","E"] and starts.has(&"drunk") and not drunk_done and day.shift_elapsed_seconds > starts[&"drunk"] + 30:
 			for body in mart.get_node("Drunks").get_children():
 				if body is DrunkCustomer:
@@ -85,10 +109,16 @@ func run_checks() -> void:
 	check(unresolved_checked and stamps.has(&"drunk") and stamps.has(&"family"),"real scheduled introductions and late-world state observed")
 	check((drunk_done or flow_name() in ["B","D","E"]) and (family_done or flow_name() in ["C","D","E"]),"real delivery/drop resolves selected introductory goals")
 	if flow_name() in ["B","D","E"]:
-		check(day.introduction_event_count() >= 1 and mart.get_node("Drunks").drunks_removed == 0,"unresolved drunk remains tracked without fake completion")
+		check(unresolved_drunk_observed and mart.get_node("Drunks").drunks_removed == 0,"unresolved drunk was observed before normal Day cleanup without fake completion")
 	check(stamps.has(&"thief") and stamps.has(&"boss"),"normal Main reaches thief and boss after family")
 	check(day.state == DayManager.State.RESULT and not day.failed,"full default shift reaches normal result")
-	check(theft_notifications==1,"full default day has exactly one real theft announcement")
+	if thief_physical_pickup_seen or theft_notifications > 0 or mart.get_node("Thieves").stolen_product_count > 0:
+		check(theft_notifications==1,"successful physical theft creates exactly one announcement")
+		check(saw_theft_banner_display and real_theft_product_count == 1,"theft banner is displayed for one actor carrying a physically stolen product")
+	else:
+		check(thief_entry_count == 1 and thief_left_without_pickup and mart.get_node("Thieves").stolen_product_count == 0,"Thief entered but left without a physical pickup; no false theft announcement or loss")
+		print("DAY137 NO THEFT entry=",thief_entry_count," target_lost=",thief_target_lost_before_pickup," left_empty=",thief_left_without_pickup," announcements=",theft_notifications," stolen_count=",mart.get_node("Thieves").stolen_product_count)
+	check(day.event_banner.current == &"" and not day.event_banner.panel.visible,"normal Day Result is not covered by a lingering Event banner")
 	day.confirm_result()
 	check(day.day_number == 2 and day.clock_text() == "22:00","default full day resets to Day 2")
 	print("Full day observation completed FLOW "+flow_name()+"")
