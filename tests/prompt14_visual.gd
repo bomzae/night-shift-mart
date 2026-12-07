@@ -13,7 +13,9 @@ func run_checks() -> void:
 	check(is_equal_approx(ordinary.move_speed, 2.2), "existing customer move speed remains 2.2m/s")
 	check(ordinary.knockdown.visual == ordinary._mesh, "knockdown tilts the complete character visual root")
 	check(ordinary._mesh.get_node_or_null("Head") != null and ordinary._mesh.get_node_or_null("Body") != null, "visual exposes named head and torso parts")
-	check(ordinary._mesh.get_node_or_null("Left Upper Arm") != null and ordinary._mesh.get_node_or_null("Right Leg") != null, "visual exposes limbs for future animation")
+	check(ordinary._mesh.get_node_or_null("Left Sleeve") != null and ordinary._mesh.get_node_or_null("Right Leg") != null, "visual exposes limbs for future animation")
+	check(ordinary._mesh.get_node("Head").mesh is ArrayMesh, "head uses custom chamfered polygon geometry")
+	check(ordinary._mesh.get_node("Eye Sclera").mesh is ArrayMesh and ordinary._mesh.get_node("Left Shoe").mesh is ArrayMesh, "eyes and footwear follow the angular art direction")
 	var visual_colliders := ordinary._mesh.find_children("*", "CollisionShape3D", true, false)
 	check(visual_colliders.is_empty(), "decorative visual adds no collision geometry")
 	check(ordinary.knockdown.try_start(Vector3.RIGHT), "regular customer knockdown remains available")
@@ -50,16 +52,17 @@ func capture_customer_views(customer: BasicCustomer) -> void:
 	camera.current = true
 	camera.fov = 52.0
 	var subject := customer.global_position + Vector3(0, 1.02, 0)
-	var folder := ProjectSettings.globalize_path("res://artifacts/prompt14")
+	var folder := ProjectSettings.globalize_path("res://artifacts/prompt14_1")
 	DirAccess.make_dir_recursive_absolute(folder)
 	for layer in main.find_children("*", "CanvasLayer", true, false): layer.visible = false
 	var views := {
 		"front": customer.global_position + Vector3(0, 1.02, -2.6),
+		"three_quarter": customer.global_position + Vector3(1.84, 1.02, -1.84),
 		"side": customer.global_position + Vector3(2.6, 1.02, 0),
 		"rear": customer.global_position + Vector3(0, 1.02, 2.6),
 		"store": Vector3(-3.5, 2.2, 13.5)
 	}
-	for view_name in ["front", "side", "rear", "store"]:
+	for view_name in ["front", "three_quarter", "side", "rear", "store"]:
 		camera.global_position = views[view_name]
 		camera.look_at(subject, Vector3.UP)
 		if view_name == "store": camera.look_at(subject, Vector3.UP)

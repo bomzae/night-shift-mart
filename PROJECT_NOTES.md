@@ -1,5 +1,30 @@
 # NIGHT SHIFT MART — 개발 메모
 
+## Prompt 14.1 — Direction B 각진 캐릭터 정체성
+
+2026-12-08. 사용자가 제공한 Image #1을 전달받아 정면 얼굴, 측면 실루엣, 의상 패키지 그래픽 등 디자인 기준을 확인했다. ART_DIRECTION.md의 기존 Direction A는 이 선택으로 대체한다. 기존 Prompt 14의 공통 파츠 구조를 유지하며 일반 고객 한 종류만 갱신한다. Commit/amend/reset/push 없음.
+
+### 디자인 적용
+
+- 기존 구형 모델은 구체/캡슐 메시의 둥근 몸과 얼굴이었다. Direction B에서는 동일한 이름 기반 파츠 구조를 유지하고, 각 파츠 메시를 SurfaceTool로 생성한 깎인 모서리 ArrayMesh 박스로 교체했다. 머리/귀/헤어/눈/코/입, 패키지형 상체, 기하학적 가슴 띠와 색 블록, 짧은 팔·다리, 굵은 커프스와 두꺼운 밑창 신발로 구성한다.
+- 머리는 모서리를 깎은 넓은 육면체, 눈 흰자와 동공은 다각형 박스, 헤어는 넓은 각진 덩어리와 측면 파츠로 구성한다. 얼굴은 local -Z. 무광 재질과 면 분할을 적용했다. 밝은 주황색 다이아몬드형 패키지 마크와 작은 잎, 짧은 사선 띠를 사용하고 불필요하게 튀는 큰 장식 사각형과 얼굴 장식 그림자는 줄였다. 강제 바코드·로고·글자는 넣지 않았다.
+- body/skin/hair/clothes/shoe/sole/accent material 색상과 `body_scale`이 export 입력으로 열려 있다. 명명된 메시 파트 및 `customer_visual_part` 그룹은 헤어·얼굴·의상 교체와 미래 rig 적용 지점이다. 자주 쓰는 동일 규격 Beveled box Mesh는 런타임 cache에서 공유한다.
+- 외부 asset/tool은 사용하지 않았고 Godot built-in SurfaceTool로 procedural mesh를 생성한다. 신규 외부 라이선스는 없다. 구매와 매장 내 signage는 기존 영어 world text를 그대로 둔다.
+- 일반 Customer만 유지 적용 대상이다. 기존 tourist meta 분기와 special NPC 기본 graybox 경로는 유지한다. 기존 CapsuleShape3D 0.32×1.65m, 이동 속도2.2m/s, AI/Interaction/Knockdown root pivot은 변경하지 않는다. 시각 mesh에는 physics collider를 추가하지 않는다.
+
+### 비교 캡처와 검증
+
+- 이전 Prompt 14 방향 A 캡처는 `artifacts/prompt14/`에 보존한다. 새 방향은 `artifacts/prompt14_1/`에 정면/45도/측면/후면/매장 내 캡처를 저장한다. 두 세트는 같은 실제 Main 매장, 1280×720 Compatibility renderer를 사용한다.
+- `prompt14_visual`에는 방향 B custom ArrayMesh, head/eye/shoe 형상, 파츠 재사용, 기존 collider·속도, Knockdown pose/pivot, tourist 외형 분리를 확인하는 검사가 포함된다. 최종 16 assertion PASS.
+- 최종 회귀 묶음은 `prompt14_visual` 16, `prompt5_smoke` 33, `prompt5_1_smoke` 36, `prompt5_2_smoke` 57, `prompt10_smoke` 58, `prompt13_11_economy` 24로 총 **224 assertions PASS / 6 scripts**, exit 0, 오류·경고 0이다. 개별 로그는 `.godot/p141_ship_<script>.log`, 요약은 `.godot/p141_ship_results.csv`다.
+- 마지막 실제 Main 창 렌더 검사는 `.godot/p141_visual_window_final.log`에서 16 assertion PASS, 오류·경고 0이다. 1280×720 정면/45도/측면/후면/매장 캡처는 `artifacts/prompt14_1/`에 저장했다. 기본 고객 생성과 실제 매장 배경을 사용했으며 이 테스트는 실시간 쇼핑/충돌의 손맛까지 판정하지 않는다.
+
+### 비교와 남은 범위
+
+- Prompt 14 모델은 둥근 SphereMesh/CapsuleMesh로 구성되어 콘셉트의 큰 모서리·평면적 얼굴·패키지형 의상 인상을 담지 못했다. 14.1은 silhouette와 재료 면을 angular box로 구체화했다. 생성형 레퍼런스 이미지를 3D로 복제하지 않고, 독립적인 mesh 구조로 재해석했다. Reference의 가방/소품, 미세한 다면 조형, 실제 의상 주름과 표정은 아직 구현하지 않았고, 현재 구현은 단순한 procedural low-poly blockout이다.
+- 이번 범위는 Normal Customer 한 종류다. 다른 NPC/상품/환경 모델, Skeleton3D, 정식 walk/shop/fall animation, hair/body/outfit variation instance는 아직 적용하지 않았다. 기존 Known TODO는 유지한다.
+- 비교 결과물: 이전 둥근 A안은 `artifacts/prompt14/`에 보존하고, 현재 각진 B안은 `artifacts/prompt14_1/`에 정면·45도·측면·후면·실매장 캡처로 저장했다. 두 버전 모두 같은 실제 Main 매장 배경과 1280×720 렌더 조건을 사용한다.
+
 ## Prompt 14 — Character Art Foundation
 
 2026-12-07. ART_DIRECTION.md의 A안(둥근 로우폴리 장난감 스타일)을 일반 고객 한 종류에만 적용했다. Git commit/amend/reset/push 없음. Godot 4.7.2 경로는 `D:\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64.exe`.
