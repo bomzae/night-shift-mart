@@ -8,6 +8,7 @@ enum State { STORE, QUEUE, CHECKOUT, DISAPPOINTED, EXIT, SHOP, EVENT_WAIT }
 @export var max_push_speed: float = 3.5
 @export var push_decay: float = 6.0
 @export_range(0.5, 1.5) var shopping_time: float = 0.8
+@export var use_toy_visual: bool = false
 var shopping_types: Array[StringName] = []
 var visited_types: Array[StringName] = []
 var shopping_shelf: StockShelf
@@ -31,7 +32,7 @@ var unpaid: bool = false
 var waypoints: Array[Vector3] = []
 var _mood: Label3D
 var _facing_mark: MeshInstance3D
-var _mesh: MeshInstance3D
+var _mesh: Node3D
 var _contact_zone: Area3D
 var _push: Vector3 = Vector3.ZERO
 var _disappointment_left: float
@@ -60,18 +61,23 @@ func _ready() -> void:
 	capsule.radius = 0.32
 	capsule.height = 1.65
 	var collision := CollisionShape3D.new()
+	collision.name = "BodyCollision"
 	collision.shape = capsule
 	collision.position.y = 0.825
 	add_child(collision)
-	_mesh = MeshInstance3D.new()
-	var mesh := CapsuleMesh.new()
-	mesh.radius = 0.32
-	mesh.height = 1.65
-	_mesh.mesh = mesh
+	if use_toy_visual and not get_meta("tourist", false):
+		_mesh = load("res://scenes/characters/customer_toy_visual.tscn").instantiate()
+	else:
+		var graybox := MeshInstance3D.new()
+		var mesh := CapsuleMesh.new()
+		mesh.radius = 0.32
+		mesh.height = 1.65
+		graybox.mesh = mesh
+		var material := StandardMaterial3D.new()
+		material.albedo_color = Color(0.65, 0.75, 0.85)
+		graybox.material_override = material
+		_mesh = graybox
 	_mesh.position.y = 0.825
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.65, 0.75, 0.85)
-	_mesh.material_override = material
 	add_child(_mesh)
 	var facing_mark := MeshInstance3D.new()
 	var mark := BoxMesh.new()
@@ -80,6 +86,7 @@ func _ready() -> void:
 	facing_mark.position = Vector3(0, 1.35, -0.32)
 	add_child(facing_mark)
 	_facing_mark = facing_mark
+	_facing_mark.visible = not (_mesh is CustomerToyVisual)
 	_mood = Graybox.sign(self, ":)", Vector3(0, 2.4, 0))
 	_mood.pixel_size = 0.005
 	# Colored miniature product silhouettes: no inventory bodies or grabbed goods.
@@ -107,6 +114,7 @@ func _ready() -> void:
 	_contact_zone.collision_layer = 0
 	_contact_zone.collision_mask = 1
 	var near_shape := CollisionShape3D.new()
+	near_shape.name = "NearCollision"
 	var near_capsule := CapsuleShape3D.new()
 	near_capsule.radius = 0.5
 	near_capsule.height = 1.7

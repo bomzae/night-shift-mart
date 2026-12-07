@@ -1,5 +1,31 @@
 # NIGHT SHIFT MART — 개발 메모
 
+## Prompt 14 — Character Art Foundation
+
+2026-12-07. ART_DIRECTION.md의 A안(둥근 로우폴리 장난감 스타일)을 일반 고객 한 종류에만 적용했다. Git commit/amend/reset/push 없음. Godot 4.7.2 경로는 `D:\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64.exe`.
+
+### 모델 제작 및 연결
+
+- 새 재사용 모델: `scenes/characters/customer_toy_visual.tscn`, `scripts/visuals/customer_toy_visual.gd`. Godot 기본 SphereMesh/CapsuleMesh를 런타임 생성하여 얼굴·머리·몸통·팔·손·다리·신발을 독립된 named mesh로 구성했다. 큰 머리와 손, 둥근 비례, 저채도 청록 상의/남색 하의와 주황 포인트를 사용한다. 얼굴 방향은 기존 NPC 규약인 local -Z다.
+- 별도 다운로드·유료 콘텐츠·외부 도구를 사용하지 않아 외부 라이선스를 가져오지 않았다. 소재 색상과 uniform body scale은 모델 씬 export 속성으로 변경 가능하다. 이름과 `customer_visual_part` 그룹으로 향후 리깅/메시 교체 지점을 제공한다.
+- `basic_customer.tscn`에만 `use_toy_visual=true`. 런타임 Tourist 메타가 있는 인스턴스는 회색 캡슐을 유지한다. 해당 export의 기본값은 false라 Drunk, Thief, Lost Family 등 별도 씬/스크립트의 시각 표현은 그대로다.
+- 시각 전용 메시에는 Collider가 없다. 실제 gameplay capsule은 반지름 0.32m, 높이 1.65m이며 move_speed 2.2m/s다. 모두 기존 값과 같다. 새 모델은 높이 1.65m 이내로 압축 정렬하고 legacy 캡슐 중심(y=0.825m)에 피벗을 맞춰 기존 KnockdownState의 전체 기울임/복귀를 재사용한다. 구매 아이콘, 기분 표시, 타겟 방향 표시는 기존 시스템이다(새 모델에서는 얼굴을 가리는 facing mark만 숨김).
+- 캡처는 실제 Main + 1280×720 Compatibility renderer에서 생성했다. 파일: `artifacts/prompt14/customer_front.png`, `customer_side.png`, `customer_rear.png`, `customer_store.png`. 별도 preview 배경이 아닌 기존 마트 바닥/선반/조명 안에서 찍었다.
+
+### 검증 결과
+
+- Godot headless import: 정상. 신규 모델/씬의 script/import error와 warning 없음.
+- `prompt14_visual`: **14 assertions PASS** (일반 고객 적용, tourist 회색 외형 보존, mesh 파트 구조, collider 없음, 기존 body capsule/속도, Knockdown 기울임/복구 피벗).
+- 기존 Customer 회귀 묶음: `prompt5_smoke` 33, `prompt5_1_smoke` 36, `prompt5_2_smoke` 57, `prompt10_smoke` 58, `prompt13_11_economy` 24 assertions PASS. 신규 검사 포함 **총 222 assertions PASS / 6 scripts, exit 0, error 0**. 로그는 `.godot/p140_customer_regression_*.log`, 요약은 `.godot/p140_customer_regression_results.csv`.
+- 실제 창 렌더 캡처에서 정면 얼굴/의상, 측면·후면 실루엣, 매장 aisle 내 크기·조명을 확인했다. 정면에서 이전 회색 캡슐이 얼굴을 가리던 현상을 발견해 toy visual 인스턴스에 한해 기존 facing marker를 숨기고 다시 캡처했다. 화면 결과는 `.godot/prompt14_visual_window_verified.log`에 남겼다.
+- 테스트 영상/캡처는 실제 조작을 통한 장시간 수동 손맛 확인을 대체하지 않는다. Customer 쇼핑/선반 방문/계산·품절/경제 흐름은 기존 회귀 테스트로 확인했고, 매장 내 실시간 이동/혼잡/넘어짐의 사람 관찰은 아래 수동 확인 대상으로 남긴다.
+
+### Known Issues
+
+기존 Known TODO는 유지한다: NPC Knockdown Mesh/Collider mismatch(외형 적용에 따른 capsule/mesh 차이도 게임플레이 기준은 기존 capsule), Cart Contact Repeated Damage, Monster/Character visual overlap, Extreme Cart overload, Simple waypoint limitations, KING RAT contact feedback, Broom balance, Checkout PAY usability, 20분 Day pacing, Delivery Auto Sort/logistics, Drunk 최종 animation/audio.
+
+Prompt 14에서 추가로 남는 제한: 모델은 제작 기초용 primitive mesh assembly이며 실제 Skeleton3D/걷기·쇼핑 애니메이션·개별 머리/체형 variation은 아직 없다. 가끔 화면에서 구매 아이콘/기분 표시가 머리 위에 겹쳐 보일 수 있고 이는 기존 Customer HUD 배치다. 본 수동 테스트 완료 후 silhouette 및 overlay 체감을 다시 확인한다.
+
 ## Prompt 13.11 — 최종 QA 경제 수정 / 장기 Day fixture 정비
 
 2026-12-05. 현재 작업은 전부 uncommitted이며 commit/amend/reset/push 없음. Godot 4.7.2 경로: `D:\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64.exe`.
