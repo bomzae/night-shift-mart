@@ -43,6 +43,14 @@
 - 실제 매장 캡처: `artifacts/prompt14_1/customer_front.png`, `customer_three_quarter.png`, `customer_side.png`, `customer_rear.png`, `customer_store.png`. 1280×720 Main 렌더에서 확인한다.
 - 기존 capsule, 이동 속도, AI, Carry, Cart, Knockdown, 상호작용은 그대로 둔다. 외형 외 다른 NPC·상품·환경과 정식 애니메이션은 이 단계에서 변경하지 않는다.
 
+### Prompt 14.2 — 닫힌 메시와 렌더 안정성
+
+- chamfered box는 여섯 inset 면, 열두 edge bevel quad, 여덟 corner triangle로 닫힌 solid를 만든다. 삼각형 winding과 outward normal을 함께 유지하고 double-sided 재질로 구멍을 숨기지 않는다.
+- 눈/코/입/의상 장식은 불투명 메시로 유지하되 몸통 표면과 겹쳐 z-fighting을 만들지 않도록 앞쪽으로 분리한다. 캐릭터 파츠의 자기 그림자 겹침은 끄고, 신발과 밑창이 바닥 그림자를 만든다.
+- 풍성한 각진 헤어 볼륨은 머리 위·측면·후면을 덮는 한 개의 chamfered mass로 구성한다. 외형은 계속 blockout 단계이며, 최종 sculpt, rig, 애니메이션은 별도 승인과 제작 단계다.
+- Hair uses a full crown, swept angular fringe, and temple locks; named pieces remain replaceable for later variants.
+- 생성된 캡처는 `artifacts/prompt14_2/`에 두어 Prompt 14.1 산출물 경로를 보존한다.
+
 ## 캐릭터 방향
 
 | 대상 | 실루엣·색·표현 | 제작·게임플레이 제약 |

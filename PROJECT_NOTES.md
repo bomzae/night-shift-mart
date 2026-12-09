@@ -1,5 +1,33 @@
 # NIGHT SHIFT MART — 개발 메모
 
+## Prompt 14.2 — Character Mesh Correction & Visual Refinement
+
+2026-12-08. Direction B 유지. 일반 Customer 시각 메시만 수정했으며 gameplay code, capsule, 이동속도, AI, Carry/Cart/Knockdown은 변경하지 않았다. 다른 NPC·상품·마트 장면은 수정하지 않음. Git commit/amend/reset/push 없음.
+
+### 원인 및 수정
+
+- Prompt 14.1의 chamfer box 생성기는 각 축의 면과 코너 조각은 만들었지만, 면과 면 사이를 잇는 열두 개의 긴 bevel strip을 닫지 않았다. 면 outline도 해당 shell 조각과 일치하지 않아 일부 각도에서 backface culling 아래 내부/head가 비쳐 보였다. 이는 투명 재질 문제가 아니었다.
+- 모델을 여섯 inset 직사각 면 + 열두 bevel quad + 여덟 코너 삼각형으로 구성된 닫힌 solid로 재작성했다. 각 삼각형 vertex winding은 해당 outward normal에 맞춰 정렬한다. 양면 렌더링을 켜거나 Alpha를 바꾸지 않았다.
+- 재검사 이력: 첫 모서리 보완 시도는 면 경계와 bevel quad의 좌표가 일치하지 않아 7개 대표 메시의 closed-edge 검사에서 실패했다. 각 면을 inset rectangle로 바꾸고 quad endpoint와 8개 corner triangle 좌표를 맞춰 해결했다. 이후 확대 장식처럼 작은 메시에서 면적 기준이 과도해 실패한 것을 확인해 threshold를 작은 삼각형 크기에 맞게 조정했다. zero-area 검사와 outward normal/winding 검사는 유지했고 전 파츠 검사가 통과했다.
+- 파츠별 형상은 여전히 시각 전용 chamfered ArrayMesh다. 겹쳐지는 작은 장식과 얼굴 파츠는 표면에서 분리해 z-fighting 가능성을 낮췄다. 재질은 opaque/rough다. 겹친 파츠가 만드는 shadow acne를 줄이기 위해 몸통/얼굴/팔다리 장식의 cast shadow를 끄고, 신발·밑창은 바닥 그림자를 유지한다.
+- 헤어는 단일 각진 볼륨으로 머리 위/옆/뒤를 덮게 해 여러 겹 헤어 블록의 접합선을 줄였다. 얼굴 파츠 크기와 깊이도 조정했다. 상체의 패키지색 사선과 작은 주황 마크, 큰 눈과 각진 신발은 유지했다.
+
+### 시각 비교 및 검증
+
+- 사용자 제공 Prompt 14.1 캡처에서는 머리/헤어 접합부와 일부 몸통/팔다리에서 안쪽 면이 보이고, 각도에 따라 어두운 깨짐과 장식 겹침이 나타났다. 수정본은 각 시각 메시의 edge가 모두 두 면에 공유되는지, 모든 triangle 면적이 유효하고 outward normal 방향인지 테스트한다.
+- `prompt14_visual`은 37 assertions PASS. 9개 핵심 파츠별 manifold/winding 검사와 전 파츠 집계 검사, opaque 재질, 기존 collider/speed/Knockdown, Tourist graybox 유지 검사 포함.
+- 최종 Customer 회귀: `prompt14_visual` 37, `prompt5_smoke` 33, `prompt5_1_smoke` 36, `prompt5_2_smoke` 57, `prompt10_smoke` 58, `prompt13_11_economy` 24. 총 **245 assertions PASS / 6 scripts**, exit 0. 개별 로그 `.godot/p142_final_<script>.log`, 요약 `.godot/p142_final_results.csv`.
+- 실제 Main window 렌더는 `.godot/p142_visual_window_hairfix.log`; 37 assertions PASS, 0 SCRIPT ERROR/ERROR/WARNING. 정면·45도·측면·후면·매장 내·얼굴 확대·몸통/팔다리 확대를 `artifacts/prompt14_2/`에 1280×720으로 저장했다. 실제 이미지도 직접 확인했다.
+- 동일 캡처 전후 비교에서 큰 빈 면/내부가 비쳐 보이던 현상은 닫힌 mesh와 개선된 접합으로 제거됐다. 방향 B의 low-poly 외형은 근사했으며, 기준 이미지의 정교한 표정 조형·의상·가방/소품을 완전히 재현한 최종 아트는 아니다. 45도 측면에서 눈이 여전히 약간 돌출된 장난감 blockout 인상이고, 모델 비율/스타일 취향 및 실제 걷기·쇼핑·넘어짐 중 시각 품질은 사용자 수동 확인이 남는다.
+
+### 현재 산출물과 범위
+- Hair Crown, Swept Fringe, 좌우 Temple Hair를 추가해 정수리뿐 아니라 이마와 관자놀이까지 짙은 갈색 각진 실루엣을 연결했다. 머리 파츠도 모두 닫힌 ArrayMesh이며 별도 Collider는 없다.
+
+- `scripts/visuals/customer_toy_visual.gd`: 닫힌 chamfered box topology, face normal/winding, hair/face/clothing 파츠 위치와 재질을 수정.
+- `tests/prompt14_visual.gd`: 모든 메시의 닫힌 표면/outward winding 검사와 확대 캡처 추가.
+- 캡처는 `artifacts/prompt14_2/`에 분리. 모델 적용은 Normal Customer만 유지하며, 기존 Prompt 14.1의 다른 NPC·상품·환경 및 gameplay 시스템은 변경하지 않았다.
+- Skeleton3D, 정식 걷기/쇼핑/넘어짐 Animation, 변형 가능한 헤어/의상 파츠 rig, 최종 아트 광택은 미구현.
+
 ## Prompt 14.1 — Direction B 각진 캐릭터 정체성
 
 2026-12-08. 사용자가 제공한 Image #1을 전달받아 정면 얼굴, 측면 실루엣, 의상 패키지 그래픽 등 디자인 기준을 확인했다. ART_DIRECTION.md의 기존 Direction A는 이 선택으로 대체한다. 기존 Prompt 14의 공통 파츠 구조를 유지하며 일반 고객 한 종류만 갱신한다. Commit/amend/reset/push 없음.

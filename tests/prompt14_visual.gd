@@ -16,6 +16,22 @@ func run_checks() -> void:
 	check(ordinary._mesh.get_node_or_null("Left Sleeve") != null and ordinary._mesh.get_node_or_null("Right Leg") != null, "visual exposes limbs for future animation")
 	check(ordinary._mesh.get_node("Head").mesh is ArrayMesh, "head uses custom chamfered polygon geometry")
 	check(ordinary._mesh.get_node("Eye Sclera").mesh is ArrayMesh and ordinary._mesh.get_node("Left Shoe").mesh is ArrayMesh, "eyes and footwear follow the angular art direction")
+	check(ordinary._mesh.get_node_or_null("Swept Fringe") != null and ordinary._mesh.get_node_or_null("Left Temple Hair") != null, "angular fringe and temple hair complete the hair silhouette")
+	var critical_parts := ["Head", "Hair Crown", "Swept Fringe", "Left Temple Hair", "Body", "Left Sleeve", "Left Leg", "Left Shoe", "Left Sole"]
+	for part_name in critical_parts:
+		var part := ordinary._mesh.get_node(part_name) as MeshInstance3D
+		check(_mesh_edges_are_closed(part.mesh), "%s mesh has a closed two-manifold surface" % part_name)
+		check(_mesh_triangles_face_outward(part.mesh), "%s triangle winding agrees with face normals" % part_name)
+	var every_mesh_is_solid := true
+	for part in ordinary._mesh.get_children():
+		if part is MeshInstance3D:
+			var closed := _mesh_edges_are_closed(part.mesh)
+			var wound := _mesh_triangles_face_outward(part.mesh)
+			var part_is_solid := closed and wound
+			every_mesh_is_solid = every_mesh_is_solid and part_is_solid
+	check(every_mesh_is_solid, "all character parts are closed solids with outward-facing triangles")
+	var body_material := (ordinary._mesh.get_node("Body") as MeshInstance3D).material_override as StandardMaterial3D
+	check(body_material.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED and is_equal_approx(body_material.albedo_color.a, 1.0), "character material is opaque")
 	var visual_colliders := ordinary._mesh.find_children("*", "CollisionShape3D", true, false)
 	check(visual_colliders.is_empty(), "decorative visual adds no collision geometry")
 	check(ordinary.knockdown.try_start(Vector3.RIGHT), "regular customer knockdown remains available")
@@ -37,6 +53,38 @@ func run_checks() -> void:
 	print("Visual 14 completed")
 	quit(0)
 
+func _mesh_edges_are_closed(mesh: Mesh) -> bool:
+	if not mesh is ArrayMesh or mesh.get_surface_count() != 1:
+		return false
+	var vertices: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var edge_counts: Dictionary = {}
+	for index in range(0, vertices.size(), 3):
+		var keys := [_point_key(vertices[index]), _point_key(vertices[index + 1]), _point_key(vertices[index + 2])]
+		for edge in [[0, 1], [1, 2], [2, 0]]:
+			var first: String = keys[edge[0]]
+			var second: String = keys[edge[1]]
+			var edge_key := first + "|" + second if first < second else second + "|" + first
+			edge_counts[edge_key] = int(edge_counts.get(edge_key, 0)) + 1
+	for count in edge_counts.values():
+		if count != 2:
+			return false
+	return not edge_counts.is_empty()
+
+func _mesh_triangles_face_outward(mesh: Mesh) -> bool:
+	if not mesh is ArrayMesh or mesh.get_surface_count() != 1:
+		return false
+	var arrays := mesh.surface_get_arrays(0)
+	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	for index in range(0, vertices.size(), 3):
+		var cross := (vertices[index + 1] - vertices[index]).cross(vertices[index + 2] - vertices[index])
+		if cross.length_squared() < 0.0000000000000001 or cross.dot(normals[index]) <= 0.0:
+			return false
+	return true
+
+func _point_key(point: Vector3) -> String:
+	return "%d,%d,%d" % [roundi(point.x * 100000.0), roundi(point.y * 100000.0), roundi(point.z * 100000.0)]
+
 func capture_customer_views(customer: BasicCustomer) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	root.size = Vector2i(1280, 720)
@@ -52,7 +100,7 @@ func capture_customer_views(customer: BasicCustomer) -> void:
 	camera.current = true
 	camera.fov = 52.0
 	var subject := customer.global_position + Vector3(0, 1.02, 0)
-	var folder := ProjectSettings.globalize_path("res://artifacts/prompt14_1")
+	var folder := ProjectSettings.globalize_path("res://artifacts/prompt14_2")
 	DirAccess.make_dir_recursive_absolute(folder)
 	for layer in main.find_children("*", "CanvasLayer", true, false): layer.visible = false
 	var views := {
@@ -60,11 +108,21 @@ func capture_customer_views(customer: BasicCustomer) -> void:
 		"three_quarter": customer.global_position + Vector3(1.84, 1.02, -1.84),
 		"side": customer.global_position + Vector3(2.6, 1.02, 0),
 		"rear": customer.global_position + Vector3(0, 1.02, 2.6),
+		"face_detail": customer.global_position + Vector3(0, 1.52, -1.25),
+		"body_detail": customer.global_position + Vector3(0, 0.90, -1.55),
 		"store": Vector3(-3.5, 2.2, 13.5)
 	}
-	for view_name in ["front", "three_quarter", "side", "rear", "store"]:
+	for view_name in ["front", "three_quarter", "side", "rear", "face_detail", "body_detail", "store"]:
 		camera.global_position = views[view_name]
-		camera.look_at(subject, Vector3.UP)
+		var camera_target := subject
+		camera.fov = 52.0
+		if view_name == "face_detail":
+			camera_target = customer.global_position + Vector3(0, 1.55, 0)
+			camera.fov = 36.0
+		elif view_name == "body_detail":
+			camera_target = customer.global_position + Vector3(0, 0.93, 0)
+			camera.fov = 42.0
+		camera.look_at(camera_target, Vector3.UP)
 		if view_name == "store": camera.look_at(subject, Vector3.UP)
 		await frames(5)
 		await RenderingServer.frame_post_draw
