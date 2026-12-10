@@ -1,5 +1,42 @@
 # NIGHT SHIFT MART — 개발 메모
 
+## Prompt 14.3 — Blender 기반 Direction B 일반 고객 에셋
+
+2026-12-09. 사용자가 제공한 Direction B 콘셉트(Image #1)를 우선 기준으로 Blender에서 일반 고객 모델을 새로 제작했다. Prompt 14.1~14.2 Godot 메시 모델은 비교 참고만 했고 새 모델 제작에 재사용하지 않았다. Main의 기존 고객 모델과 gameplay 파일은 교체·수정하지 않았으며, 실제 매장 캡처는 Preview GLB를 테스트 중에만 Main에 임시 삽입해 찍었다.
+
+### 제작물 및 구조
+
+- Blender 5.3.1 및 `bpy` background 실행 확인. Godot 4.7.2 stable에서 GLB와 `.blend` import 확인. Blender 실행 경로는 `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`, Godot 경로는 `D:\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64.exe`.
+- Blender 생성 스크립트: `assets/characters/normal_customer/create_normal_customer.py`.
+- 수정 가능한 원본: `assets/characters/normal_customer/normal_customer.blend`.
+- Godot 전달 모델: `assets/characters/normal_customer/normal_customer.glb`.
+- 의상 인쇄 텍스처: `assets/characters/normal_customer/textures/shirt_package_print.png` (UV 기반이며 Blender 원본에 pack, GLB에 embed).
+- 독립 Godot Preview: `scenes/previews/normal_customer_blender_preview.tscn`. 캐릭터 root와 의미별 이름을 가진 mesh 파츠로 구성. 외형 mesh 53개, collider 0개. Skeleton/정식 animation은 포함하지 않는다. 스튜디오 바닥·조명·카메라는 `.blend`의 `STUDIO_ONLY` 컬렉션이며 GLB에서는 제외했다.
+- Godot에서 측정한 전체 바운드: 높이 1.639m, 폭 0.681m, 깊이 0.564m. 기존 Customer 1.65m capsule과 맞는 시각 크기이며 물리 capsule은 건드리지 않았다.
+- 유료 도구/에셋/API를 쓰지 않았고 Blender 내장 Python API와 Godot만 사용했다.
+
+### 디자인 및 반복 수정
+
+- 레퍼런스의 넓고 각진 머리, 갈색 상단·측면·후면 헤어 덩어리와 앞머리, 큰 다각형 눈, 작은 코와 입, 두께 있는 청록색 몸통, 크림색 사선 및 오렌지 그래픽, 짧은 팔다리, 두꺼운 신발을 별도 시각 파츠와 UV 인쇄로 구성했다. 가방과 어깨끈은 교체 대상으로 분리했다.
+- 첫 렌더 검토에서 머리색이 밝고 바코드가 가방 뒤에 가려졌으며, 초기 Godot 가로 폭이 기존 capsule보다 넓었다. 헤어·신발·바지 색을 조정하고 인쇄 위치, 가방끈 연결 및 폭을 보정해 다시 렌더·export했다.
+- 재질은 불투명 무광 위주다. 메시를 양면 렌더로 덮지 않고 표면이 실제로 닫힌 파츠로 제작했다. 최종 렌더에서 뒤·옆·45도 면 누락, 내부 투명, 텍스처 소실은 보이지 않았다.
+- 레퍼런스와의 남은 차이: 출력은 게임용 로우폴리 blockout으로, 콘셉트의 넓은 면·형태 언어를 따르지만 얼굴 조형과 머리카락 덩어리가 단순화되어 있고 접힌 옷의 세부, 재질의 페인터리한 면 변화, 섬세한 소매·신발 디자인은 원화만큼 풍부하지 않다. 가방이 몸 앞에 더 도드라지고 세로로 보이며, 매장 원거리에서는 그래픽보다 실루엣과 색상만 구분된다. 디자인 승인 후 조형 피드백을 반영할 수 있다.
+
+### 검증
+
+- `tests/prompt14_3_preview.gd`: GLB 로드, mesh 수, collider 부재, 높이·폭, UV 텍스처 확인 **8 PASS**.
+- 기존 고객/물리 회귀: `prompt14_visual` 37, `prompt5_smoke` 33, `prompt5_1_smoke` 36, `prompt5_2_smoke` 57, `prompt10_smoke` 58, `prompt13_11_economy` 24. 총 **245 PASS**.
+- 합계 **253 PASS / 7 scripts**, exit 0, test runner 기준 ERROR/WARNING/FAIL 0. 결과 `.godot/p143_final_results.csv`, 실행별 `.godot/p143_final_<script>.log`.
+- Godot 창 Preview smoke는 1280×720 캡처 4장 생성. Main 매장 내 임시 GLB 외형 캡처 1장 생성. 두 창 실행 모두 출력 이미지의 방향·재질·실루엣을 직접 확인했으며, 매장 캡처는 정상 gameplay Customer 교체가 아니라 위치·조명·가독성 비교용이다.
+- Blender 렌더: `artifacts/prompt14_3/blender/`. Godot 캡처: `artifacts/prompt14_3/godot/`.
+- Blender 출력 저장 시 첫 스크립트 실행에서 재질 정리 순서가 실패했고 수정 후 성공했다. 최초 Godot Blender import는 EditorSettings의 Blender 경로 미설정과 texture 상대 경로 불일치를 확인해 사용자 제공 경로와 asset texture 경로를 맞춘 뒤 재검사했다. 최초 Preview 폭도 넓어 수정했다. 해당 문제는 최종 검사에서 재발하지 않았다.
+
+### 승인 및 남은 확인
+
+모델은 독립 Preview 상태로만 제공하며 Main Customer에 적용하지 않았다. 사용자는 캐릭터 단독 캡처에서 얼굴·헤어·의상 및 가방 비례를 검토하고 승인 여부를 결정하면 된다. 정식 애니메이션이 없는 정적 모델이므로 실제 이동, 쇼핑 대기, 혼잡 겹침, 넘어짐/Carry 장면의 외관은 이후 적용 전에 사용자 수동 확인이 필요하다. Gameplay와 기존 Known TODO는 변경하지 않았다.
+
+Git: 변경 파일은 uncommitted이며 commit/amend/reset/push하지 않았다.
+
 ## Prompt 14.2 — Character Mesh Correction & Visual Refinement
 
 2026-12-08. Direction B 유지. 일반 Customer 시각 메시만 수정했으며 gameplay code, capsule, 이동속도, AI, Carry/Cart/Knockdown은 변경하지 않았다. 다른 NPC·상품·마트 장면은 수정하지 않음. Git commit/amend/reset/push 없음.

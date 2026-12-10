@@ -1,0 +1,49 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/normal_customer/normal_customer.glb" id="1_customer"]
+
+[sub_resource type="Environment" id="Environment_neutral"]
+background_mode = 1
+background_color = Color(0.105, 0.125, 0.16, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.77, 0.86, 1)
+ambient_light_energy = 0.75
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Material_floor"]
+albedo_color = Color(0.31, 0.34, 0.39, 1)
+roughness = 0.92
+
+[sub_resource type="PlaneMesh" id="Plane_floor"]
+material = SubResource("Material_floor")
+size = Vector2(20, 20)
+
+[node name="NormalCustomerBlenderPreview" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_neutral")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("Plane_floor")
+position = Vector3(0, -0.012, 0)
+
+[node name="NormalCustomer" parent="." instance=ExtResource("1_customer")]
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.82, -0.62, 0)
+light_color = Color(1, 0.89, 0.78, 1)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="FillLight" type="OmniLight3D" parent="."]
+position = Vector3(2.2, 2.1, -1.6)
+light_color = Color(0.62, 0.76, 1, 1)
+light_energy = 0.65
+omni_range = 8.0
+shadow_enabled = false
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91, -3.8)
+current = true
+fov = 34.0

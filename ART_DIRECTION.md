@@ -105,3 +105,27 @@
 ## 유지할 향후 항목
 
 Drunk 매대 기대기·잠깐 엎어지기·다시 휘청 이동, 최종 애니메이션/오디오, KING RAT 접촉 피드백은 별도 폴리시 후보. Delivery Auto Sort / Teleport / Logistics Assistance는 기존 미래 QoL 후보로 유지하며 아트 작업에 포함하지 않는다.
+# Prompt 14.3 — Blender Direction B 제작 기준
+
+Direction B는 첨부된 angular market-product customer 콘셉트로 확정 유지한다. 고객 시각 에셋은 Godot 내부 primitive 조립이 아니라 Blender 5.3 `bpy`에서 모델·UV 인쇄·재질·조명 검증을 거쳐 `.blend` 원본 및 Godot용 `.glb`로 공급한다. 새 normal customer 에셋과 파이프라인은 `assets/characters/normal_customer/`에 있다. 독립 검사 장면은 `scenes/previews/normal_customer_blender_preview.tscn`이며 Main gameplay customer는 사용자 승인 전 교체하지 않는다.
+
+## 조형 규칙
+
+- 넓고 귀여운 머리에 깎인 면을 사용한다. 머리·몸통을 단순 큐브로 쌓은 복셀 실루엣으로 만들지 않는다.
+- 헤어는 앞머리만의 띠가 아니라 crown, 측면, 후면을 덮는 짙은 다면체 볼륨으로 만든다. 정면·측면·후면에서 두피 노출이 의도된 디자인인지 확인한다.
+- 눈은 얼굴에 가까이 붙인 굵은 다각형 외곽과 각진 동공으로 표현한다. 코는 작고 입체적으로, 입은 단순하고 친근하게 둔다. 턱·볼은 별도 튀어나온 블록 대신 머리 실루엣에 포함한다.
+- 몸통은 충분한 깊이와 넓이를 갖게 한다. 의상은 청록색/크림색 컬러 블록, 크림 사선, 작은 오렌지 패키지 그래픽과 접힌 옷깃을 쓴다. 인쇄 그래픽은 UV texture 또는 얇은 표면 재질로 표현하며 두꺼운 장식 메시를 피한다.
+- 짧고 통통한 팔다리는 불필요한 관절 블록 없이 연결한다. 신발은 큰 각진 실루엣과 두꺼운 크림 밑창으로 완성한다.
+- 무광 재질과 의도된 면 분할을 사용한다. 잘못된 winding/normal, open surface, z-fighting을 양면 셰이딩이나 조명만으로 숨기지 않는다.
+- 파츠 이름과 pivot은 이후 hair/face/outfit/accessory 변형 및 rigging을 고려해 구분한다. 시각 mesh는 gameplay collider를 소유하지 않으며 기존 capsule, 이동·물리 수치가 기준이다.
+- 월드 디자인 글자는 영어로 유지한다. 바코드·로고를 모든 캐릭터에 강제하지 않는다.
+
+## 무료 Blender 제작 파이프라인
+
+1. `create_normal_customer.py`에서 named materials, mesh parts, UV artwork, studio-only render setup 생성.
+2. Background Blender로 `.blend`, 텍스처, `.glb` 생성 및 정면/3⁄4/측면/후면 렌더 출력.
+3. Godot에서 별도 Preview scene으로 방향·스케일·재질·콜라이더 여부 확인하고 화면 캡처.
+4. 디자인 승인 전 Main scene에는 적용하지 않는다. 정식 rig/animation은 별도 단계.
+
+사용한 Blender 내장 `bpy` 및 Godot 도구는 무료다. 외부 유료 모델·플러그인·API는 사용하지 않았다. 현재 캐릭터는 첫 자산 검토용 low-poly model이며 첨부 콘셉트의 최종 조형 수준으로 승인된 것이 아니다. 모델 조형이 승인된 뒤에만 공통 캐릭터/특수 NPC 확장 기준으로 사용한다.
+
