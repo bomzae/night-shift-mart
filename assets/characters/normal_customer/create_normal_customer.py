@@ -11,7 +11,7 @@ from mathutils import Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 ASSET_DIR = os.path.dirname(os.path.abspath(__file__))
-RENDER_DIR = os.path.join(ROOT, "artifacts", "prompt14_3", "blender")
+RENDER_DIR = os.path.join(ROOT, "artifacts", "prompt14_4", "blender")
 os.makedirs(RENDER_DIR, exist_ok=True)
 os.makedirs(os.path.join(ASSET_DIR, "textures"), exist_ok=True)
 
@@ -24,7 +24,7 @@ COLORS = {
     "pants_light": (0.12, 0.17, 0.29, 1), "shoe": (0.11, 0.035, 0.04, 1),
     "sole": (0.83, 0.70, 0.49, 1), "orange": (0.86, 0.19, 0.012, 1),
     "leaf": (0.20, 0.43, 0.20, 1), "eye": (0.98, 0.94, 0.84, 1),
-    "pupil": (0.025, 0.015, 0.024, 1), "mouth": (0.075, 0.018, 0.025, 1),
+    "pupil": (0.025, 0.015, 0.024, 1), "mouth": (0.012, 0.004, 0.008, 1),
     "bag": (0.89, 0.76, 0.56, 1), "strap": (1.0, 0.57, 0.10, 1),
     "floor": (0.37, 0.40, 0.46, 1), "studio": (0.12, 0.15, 0.20, 1),
 }
@@ -134,6 +134,53 @@ def polygon_face(name, points_xz, y, material, parent=None):
     if parent: obj.parent = parent
     return obj
 
+def octagonal_loft(name, profiles, material, parent=None):
+    """Closed, faceted 8-sided volume. Profiles are (z, half_width, half_depth, center_y)."""
+    verts=[]
+    for z,rx,ry,cy in profiles:
+        c=0.26
+        verts.extend([(-rx+c*rx,cy-ry,z),(rx-c*rx,cy-ry,z),(rx,cy-ry+c*ry,z),
+                      (rx,cy+ry-c*ry,z),(rx-c*rx,cy+ry,z),(-rx+c*rx,cy+ry,z),
+                      (-rx,cy+ry-c*ry,z),(-rx,cy-ry+c*ry,z)])
+    faces=[tuple(reversed(range(8)))]
+    for k in range(len(profiles)-1):
+        for i in range(8):
+            faces.append((k*8+i,k*8+(i+1)%8,(k+1)*8+(i+1)%8,(k+1)*8+i))
+    faces.append(tuple(range((len(profiles)-1)*8,len(profiles)*8)))
+    mesh=bpy.data.meshes.new(name+" Mesh")
+    mesh.from_pydata(verts,[],faces); mesh.materials.append(material); mesh.update()
+    obj=bpy.data.objects.new(name,mesh); bpy.context.collection.objects.link(obj)
+    if parent: obj.parent=parent
+    for p in mesh.polygons: p.use_smooth=False
+    return obj
+
+def swept_hair_shell(name, material, parent=None):
+    """Unified crown and fringe volume with a deliberately uneven hairline."""
+    profiles=[(1.545,.39,.285,.045,0.0),(1.62,.345,.255,.05,-.025),
+              (1.685,.22,.17,.075,-.07),(1.70,.115,.105,.09,-.08)]
+    # A swept asymmetric fringe and two lower side locks replace the straight cap-like hairline.
+    bottom=[1.49,1.445,1.515,1.445,1.425,1.48,1.48,1.465,1.435,1.405]
+    verts=[]
+    for k,(z,rx,ry,cy,cx) in enumerate(profiles):
+        ring=[(-.72,-1),(0,-1),(.72,-1),(1,-.68),(1,.68),(.72,1),(0,1),(-.72,1),(-1,.68),(-1,-.68)]
+        for i,(px,py) in enumerate(ring):
+            rz=bottom[i] if k==0 else z
+            verts.append((cx+px*rx,cy+py*ry,rz))
+    # The irregular underside is triangulated into an interior center to avoid non-planar n-gon artifacts.
+    bottom_center=Vector((0,.045,1.34)); verts.append(tuple(bottom_center)); center_idx=len(verts)-1
+    apex_idx=len(verts); verts.append((-.08,.095,1.75))
+    faces=[(center_idx,1,0),(center_idx,2,1),(center_idx,3,2),(center_idx,4,3),(center_idx,5,4),
+           (center_idx,6,5),(center_idx,7,6),(center_idx,8,7),(center_idx,9,8),(center_idx,0,9)]
+    for k in range(len(profiles)-1):
+        for i in range(10): faces.append((k*10+i,k*10+(i+1)%10,(k+1)*10+(i+1)%10,(k+1)*10+i))
+    top_start=(len(profiles)-1)*10
+    for i in range(10): faces.append((top_start+i,top_start+(i+1)%10,apex_idx))
+    mesh=bpy.data.meshes.new(name+" Mesh"); mesh.from_pydata(verts,[],faces); mesh.materials.append(material); mesh.update()
+    obj=bpy.data.objects.new(name,mesh); bpy.context.collection.objects.link(obj)
+    if parent: obj.parent=parent
+    for p in mesh.polygons: p.use_smooth=False
+    return obj
+
 def create_shirt_art():
     """Create a small packed print texture, not raised graphic geometry."""
     size = 512
@@ -159,14 +206,14 @@ def create_shirt_art():
         for x in range(size): put(x,y,teal)
     # Cream diagonal package stripe, rising toward the wearer’s right.
     for x in range(size):
-        center = 118 + int(x * 0.52)
-        for y in range(max(0,center-17),min(size,center+17)): put(x,y,COLORS["cream"])
+        center = 112 + int(x * 0.48)
+        for y in range(max(0,center-22),min(size,center+22)): put(x,y,COLORS["cream"])
     # Orange fruit mark with two simple green leaves.
-    for y in range(280,426):
-        for x in range(66,212):
-            if ((x-139)/72)**2 + ((y-349)/72)**2 <= 1: put(x,y,COLORS["orange"])
-    polygon([(139,406),(154,459),(198,447),(187,413),(160,399)], COLORS["leaf"])
-    polygon([(150,424),(127,461),(101,452),(119,420)], (0.32,0.57,0.24,1))
+    for y in range(245,440):
+        for x in range(128,372):
+            if ((x-250)/121)**2 + ((y-342)/94)**2 <= 1: put(x,y,COLORS["orange"])
+    polygon([(244,398),(262,465),(326,447),(293,402),(266,389)], COLORS["leaf"])
+    polygon([(258,417),(219,468),(184,451),(213,414)], (0.32,0.57,0.24,1))
     # Printed stock label and barcode graphic.
     rect(44,52,203,148,COLORS["cream"])
     for x,w in [(57,5),(68,9),(83,4),(95,11),(113,5),(125,8),(141,4),(152,10),(170,5),(183,8)]:
@@ -193,26 +240,27 @@ def create_shirt_art():
 def create_character():
     bpy.ops.object.empty_add(type='PLAIN_AXES', location=(0,0,0))
     root=bpy.context.object; root.name="NormalCustomer_DirectionB"
-    root.scale=(.78,.95,.95)
+    root.scale=(.74,.95,.95)
     root["asset_role"]="normal_customer_visual_only"
     root["gameplay_height_m"] = 1.65
     root["front_axis"]="-Y in Blender; verify Godot GLB orientation"
 
     shirt_print=create_shirt_art()
-    # Lower body and oversized shoes. Legs are continuous low-poly tapered forms.
+    # Broad, separated shoes and short chamfered trouser forms follow the toy concept.
     for side,label in [(-1,"L"),(1,"R")]:
-        x=side*.145
-        bevelled_box(label+" Sole",(x,-.035,.055),(.30,.39,.11),M["sole"],.045,root,2)
-        bevelled_box(label+" Shoe",(x,-.055,.175),(.29,.38,.22),M["shoe"],.065,root,2)
-        # small surface patch on the shoe vamp
-        cylinder_between(label+" Leg",(x,.015,.28),(x*1.08,.005,.62),.102,.125,M["pants"],10,.018,root)
-        # Wide cuffs read as trouser hems, not segmented knee armor.
-        cylinder_between(label+" Trouser Hem",(x,.008,.30),(x,.008,.37),.115,.124,M["pants_light"],10,.012,root)
+        x=side*.19
+        bevelled_box(label+" Sole",(x,-.045,.057),(.35,.41,.115),M["sole"],.035,root,1)
+        bevelled_box(label+" Shoe",(x,-.065,.175),(.34,.39,.22),M["shoe"],.045,root,1)
+        # One short trouser volume per leg; the folded cuff is a shallow shape accent.
+        leg=bevelled_box(label+" Trouser",(side*.175,.005,.445),(.205,.285,.355),M["pants"],.045,root,1)
+        leg.rotation_euler[1]=-side*.055
+        cuff=bevelled_box(label+" Folded trouser hem",(side*.178,-.002,.315),(.214,.294,.075),M["pants_light"],.025,root,1)
+        cuff.rotation_euler[1]=-side*.055
 
     # Solid package torso with a narrow flat UV printed front surface.
-    torso=bevelled_box("Torso | Teal package",(0,0,.83),(.51,.34,.56),M["shirt"],.075,root,2)
+    torso=bevelled_box("Torso | Teal package",(0,0,.80),(.70,.40,.47),M["shirt"],.075,root,1)
     # Panel fits within the bevelled front face. It is a zero-thickness UV surface.
-    verts=[(-.178,-.171,.57),(.178,-.171,.57),(.178,-.171,1.09),(-.178,-.171,1.09)]
+    verts=[(-.255,-.201,.585),(.255,-.201,.585),(.255,-.201,1.015),(-.255,-.201,1.015)]
     mesh=bpy.data.meshes.new("Printed front panel Mesh")
     mesh.from_pydata(verts,[],[(0,1,2,3)])
     uv_layer=mesh.uv_layers.new(name="UVMap")
@@ -223,19 +271,20 @@ def create_character():
     panel=bpy.data.objects.new("Torso | Printed package artwork",mesh); bpy.context.collection.objects.link(panel); panel.parent=root
 
     # Folded cream collar, as low flat fabric panels at the neckline.
-    polygon_face("Collar | Left folded lapel",[(-.17,1.105),(-.015,1.075),(-.075,.985),(-.20,1.035)],-.178,M["cream"],root)
-    polygon_face("Collar | Right folded lapel",[(.17,1.105),(.015,1.075),(.075,.985),(.20,1.035)],-.178,M["cream"],root)
-    bevelled_box("Neck",(0,0,1.095),(.18,.18,.12),M["skin"],.035,root,1)
+    polygon_face("Collar | Left folded lapel",[(-.245,1.025),(-.025,1.00),(-.085,.925),(-.285,.965)],-.208,M["cream"],root)
+    polygon_face("Collar | Right folded lapel",[(.245,1.025),(.025,1.00),(.085,.925),(.285,.965)],-.208,M["cream"],root)
 
-    # Short sleeves blend into chunky forearms and simple faceted hands.
+    # Short outward-set sleeves, compact cuffs, forearms and softened block hands.
     for side,label in [(-1,"L"),(1,"R")]:
-        cylinder_between(label+" Sleeve",(side*.205,.0,1.00),(side*.29,-.015,.755),.125,.105,M["shirt_light"],10,.022,root)
-        cylinder_between(label+" Cuff",(side*.29,-.015,.755),(side*.30,-.02,.705),.108,.105,M["cream"],10,.01,root)
-        cylinder_between(label+" Forearm",(side*.30,-.02,.705),(side*.315,-.045,.565),.093,.088,M["skin"],9,.012,root)
-        ico(label+" Hand",(side*.315,-.06,.535),(.092,.095,.09),M["skin_light"],1,root)
+        sleeve=bevelled_box(label+" Sleeve",(side*.355,-.005,.865),(.205,.245,.285),M["shirt_light"],.05,root,1)
+        sleeve.rotation_euler[1]=-side*.18
+        bevelled_box(label+" Cuff",(side*.405,-.015,.735),(.19,.25,.085),M["cream"],.025,root,1)
+        arm=bevelled_box(label+" Forearm",(side*.415,-.025,.635),(.155,.19,.185),M["skin"],.045,root,1)
+        arm.rotation_euler[1]=-side*.06
+        bevelled_box(label+" Hand",(side*.425,-.055,.535),(.16,.17,.145),M["skin_light"],.045,root,1)
 
     # Broad chamfered head with tapered lower jaw built as a low-poly ring mesh.
-    levels=[(1.105,.205,.185),(1.16,.255,.215),(1.48,.275,.225),(1.565,.235,.195)]
+    levels=[(1.035,.245,.185),(1.085,.315,.225),(1.36,.365,.245),(1.48,.345,.225),(1.515,.295,.205)]
     ring=[]
     for z,rx,ry in levels:
         ring.append([(-rx+rx*.24,-ry,z),(rx-rx*.24,-ry,z),(rx,-ry+ry*.24,z),(rx,ry-ry*.24,z),
@@ -248,22 +297,13 @@ def create_character():
     head_mesh=bpy.data.meshes.new("Head | Faceted silhouette Mesh"); head_mesh.from_pydata(verts,[],faces); head_mesh.materials.append(M["skin"]); head_mesh.update()
     head=bpy.data.objects.new("Head | Faceted cheeks and jaw",head_mesh); bpy.context.collection.objects.link(head); head.parent=root
     for p in head_mesh.polygons: p.use_smooth=False
-    # Ears are squat, softly cut forms tucked into the head silhouette.
+    # Ears are broad, low faceted forms that read as rounded toy ears.
     for side,label in [(-1,"L"),(1,"R")]:
-        ico(label+" Ear",(side*.274,0,1.345),(.105,.12,.14),M["skin"],1,root)
+        bevelled_box(label+" Ear",(side*.352,0,1.285),(.14,.12,.115),M["skin"],.035,root,1)
 
     # Full crown cap with rounded-poly mass, side locks and a swept asymmetrical fringe.
-    ico("Hair | Crown mass",(0,.008,1.535),(.322,.255,.19),M["hair"],2,root)
-    ico("Hair | Back volume",(0,.115,1.445),(.292,.205,.205),M["hair"],1,root)
-    ico("Hair | Left side volume",(-.238,.012,1.405),(.115,.205,.205),M["hair"],1,root)
-    ico("Hair | Right side volume",(.238,.012,1.415),(.12,.205,.21),M["hair"],1,root)
-    # Deep, swept front silhouette (one irregular polygon, not a hair band).
-    fringe=[(-.29,1.48),(-.26,1.555),(-.12,1.60),(.075,1.59),(.255,1.545),(.305,1.48),
-            (.22,1.455),(.13,1.47),(.045,1.435),(-.055,1.465),(-.17,1.425),(-.235,1.415)]
-    flat_prism("Hair | Swept fringe",fringe,-.235,-.065,M["hair"],root)
-    # Angular sideburns merge into side volumes while keeping ears readable.
-    flat_prism("Hair | Left sideburn",[(-.286,1.47),(-.235,1.49),(-.235,1.29),(-.29,1.315)],-.172,-.06,M["hair_light"],root)
-    flat_prism("Hair | Right sideburn",[(.235,1.49),(.286,1.47),(.29,1.315),(.235,1.29)],-.172,-.06,M["hair"],root)
+    # A single closed crown/back/temple volume has an asymmetric, low-poly fringe cut into its bottom outline.
+    swept_hair_shell("Hair | Unified swept crown and fringe",M["hair"],root)
 
     # Eyes are shallow, faceted octagonal insets. Their front faces sit close to skin.
     def eye_disc(name,cx,z,w,h,y_front,y_back,material):
@@ -277,34 +317,30 @@ def create_character():
         return obj
     for side,label in [(-1,"L"),(1,"R")]:
         cx=side*.112
-        eye_disc(label+" Eye | warm ivory octagon",cx,1.375,.175,.19,-.251,-.225,M["eye"])
-        eye_disc(label+" Eye | dark inset",cx,1.374,.095,.112,-.260,-.248,M["pupil"])
-        ico(label+" Eye | glint",(cx-.018,-.266,1.408),(.014,.008,.018),M["eye"],1,root)
-    # Small faceted nose, close to the face; a simple open smile below.
-    ico("Nose | small faceted",(0,-.253,1.315),(.057,.052,.046),M["orange"],1,root)
-    mouth_pts=[(-.065,1.245),(-.045,1.225),(0,1.217),(.045,1.225),(.065,1.245),(.047,1.254),(-.047,1.254)]
-    polygon_face("Mouth | friendly open smile",mouth_pts,-.232,M["mouth"],root)
-    # Lower lip color panel nested inside mouth for a warm expression.
-    polygon_face("Mouth | warm lower lip",[(-.038,1.232),(0,1.225),(.038,1.232),(.025,1.238),(-.025,1.238)],-.233,M["skin_light"],root)
+        cx=side*.142
+        eye_disc(label+" Eye | broad ivory octagon",cx,1.335,.19,.17,-.258,-.231,M["eye"])
+        eye_disc(label+" Eye | small dark pupil",cx,1.335,.078,.092,-.267,-.255,M["pupil"])
+        ico(label+" Eye | glint",(cx-.014,-.270,1.36),(.012,.006,.014),M["eye"],1,root)
+    # Small orange nose and a tiny open dark mouth, closer to the concept expression.
+    ico("Nose | compact orange facet",(0,-.275,1.275),(.049,.038,.038),M["orange"],1,root)
+    mouth_pts=[(-.047,1.218),(-.039,1.196),(0,1.188),(.039,1.196),(.047,1.218),(.032,1.23),(-.032,1.23)]
+    polygon_face("Mouth | small open expression",mouth_pts,-.247,M["mouth"],root)
 
     # Optional package-cart shopping bag and shoulder strap are replaceable accessories.
-    bag=bevelled_box("Accessory | paper shopping bag",(.205,-.235,.735),(.225,.115,.255),M["bag"],.022,root,1)
+    bag=bevelled_box("Accessory | flat paper shopping bag",(.365,-.235,.705),(.265,.085,.285),M["bag"],.018,root,1)
     bag["replaceable_accessory"]=True
-    # Curved orange strap on the front, deliberately slim and surface-like.
-    curve=bpy.data.curves.new("Accessory | shoulder strap curve","CURVE"); curve.dimensions='3D'; curve.bevel_depth=.014; curve.bevel_resolution=2
-    spline=curve.splines.new('BEZIER'); spline.bezier_points.add(2)
-    for p,co in zip(spline.bezier_points,[(.13,-.184,1.10),(.19,-.208,.98),(.20,-.275,.86)]):
-        p.co=co; p.handle_left_type='AUTO'; p.handle_right_type='AUTO'
-    strap=bpy.data.objects.new("Accessory | shoulder strap",curve); bpy.context.collection.objects.link(strap); strap.parent=root; curve.materials.append(M["strap"]); strap["replaceable_accessory"]=True
+    # Broad faceted mustard strap, a separate replaceable surface accessory.
+    strap=flat_prism("Accessory | broad shoulder strap",[(.19,1.035),(.275,1.03),(.435,.59),(.345,.59)],-.224,-.204,M["strap"],root)
+    strap["replaceable_accessory"]=True
     # Bag front uses a tiny low-relief shopping basket mark, not text.
-    polygon_face("Bag | basket rim",[(.151,.786),(.254,.786),(.251,.777),(.154,.777)],-.296,M["pupil"],root)
-    for bx in [.158,.181,.204,.227,.250]:
-        polygon_face("Bag | basket weave",[(bx,.773),(bx+.007,.773),(bx+.021,.728),(bx+.014,.728)],-.296,M["pupil"],root)
-    polygon_face("Bag | basket base",[(.171,.724),(.238,.724),(.235,.715),(.174,.715)],-.296,M["pupil"],root)
-    for bx in [.18,.228]: ico("Bag | basket wheel",(bx,-.299,.703),(.012,.006,.012),M["pupil"],1,root)
+    polygon_face("Bag | basket rim",[(.277,.755),(.452,.755),(.448,.743),(.281,.743)],-.281,M["pupil"],root)
+    for bx in [.287,.325,.363,.401,.439]:
+        polygon_face("Bag | basket weave",[(bx,.736),(bx+.012,.736),(bx+.034,.674),(bx+.022,.674)],-.281,M["pupil"],root)
+    polygon_face("Bag | basket base",[(.306,.668),(.424,.668),(.419,.655),(.311,.655)],-.281,M["pupil"],root)
+    for bx in [.322,.403]: ico("Bag | basket wheel",(bx,-.284,.641),(.017,.006,.017),M["pupil"],1,root)
     # Two shoe lace marks are simple inset-color surfaces.
     for side in [-1,1]:
-        polygon_face("Shoe | lace accent",[(side*.15-.045,.205),(side*.15+.045,.205),(side*.15+.055,.22),(side*.15-.035,.22)],-.257,M["sole"],root)
+        polygon_face("Shoe | lace accent",[(side*.19-.055,.205),(side*.19+.055,.205),(side*.19+.065,.22),(side*.19-.045,.22)],-.272,M["sole"],root)
 
     # Place all visual parts under a clean root origin and assign asset metadata.
     for obj in list(bpy.context.scene.objects):
