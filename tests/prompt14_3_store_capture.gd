@@ -11,7 +11,7 @@ func _capture() -> void:
 	main.process_mode = Node.PROCESS_MODE_DISABLED
 	for layer in main.find_children("*", "CanvasLayer", true, false):
 		layer.visible = false
-	var character_scene := load("res://assets/characters/normal_customer/normal_customer.glb") as PackedScene
+	var character_scene := load("res://artifacts/prompt14_3/source/normal_customer.glb") as PackedScene
 	var character := character_scene.instantiate() as Node3D
 	character.name = "TemporaryDirectionBCustomer"
 	character.position = Vector3(0, 0, 19)
