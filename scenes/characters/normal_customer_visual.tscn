@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/normal_customer/normal_customer.glb" id="1_model"]
+
+[node name="VisualPivot" type="Node3D"]
+
+[node name="NormalCustomer" parent="." instance=ExtResource("1_model")]
+position = Vector3(0, -0.825, 0)
+rotation = Vector3(0, 3.1415927, 0)

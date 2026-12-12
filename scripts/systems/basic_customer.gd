@@ -8,7 +8,7 @@ enum State { STORE, QUEUE, CHECKOUT, DISAPPOINTED, EXIT, SHOP, EVENT_WAIT }
 @export var max_push_speed: float = 3.5
 @export var push_decay: float = 6.0
 @export_range(0.5, 1.5) var shopping_time: float = 0.8
-@export var use_toy_visual: bool = false
+@export var visual_scene: PackedScene
 var shopping_types: Array[StringName] = []
 var visited_types: Array[StringName] = []
 var shopping_shelf: StockShelf
@@ -65,8 +65,9 @@ func _ready() -> void:
 	collision.shape = capsule
 	collision.position.y = 0.825
 	add_child(collision)
-	if use_toy_visual and not get_meta("tourist", false):
-		_mesh = load("res://scenes/characters/customer_toy_visual.tscn").instantiate()
+	var use_customer_model: bool = visual_scene != null and not get_meta("tourist", false)
+	if use_customer_model:
+		_mesh = visual_scene.instantiate() as Node3D
 	else:
 		var graybox := MeshInstance3D.new()
 		var mesh := CapsuleMesh.new()
@@ -86,7 +87,7 @@ func _ready() -> void:
 	facing_mark.position = Vector3(0, 1.35, -0.32)
 	add_child(facing_mark)
 	_facing_mark = facing_mark
-	_facing_mark.visible = not (_mesh is CustomerToyVisual)
+	_facing_mark.visible = not use_customer_model
 	_mood = Graybox.sign(self, ":)", Vector3(0, 2.4, 0))
 	_mood.pixel_size = 0.005
 	# Colored miniature product silhouettes: no inventory bodies or grabbed goods.

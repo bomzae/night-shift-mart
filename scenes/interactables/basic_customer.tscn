@@ -1,5 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 [ext_resource type="Script" path="res://scripts/systems/basic_customer.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/characters/normal_customer_visual.tscn" id="2_visual"]
 [node name="Customer" type="CharacterBody3D"]
 script = ExtResource("1")
-use_toy_visual = true
+visual_scene = ExtResource("2_visual")

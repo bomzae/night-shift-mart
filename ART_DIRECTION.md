@@ -1,6 +1,20 @@
 # NIGHT SHIFT MART — 아트 방향 검토
 
-상태: **Direction B 선택 확정**. 사용자가 첨부한 각진 상품 패키지 기반 로우폴리 스타일을 새 기준으로 선택했다. Prompt 14의 일반 고객용 공통 파츠 모델을 14.1에서 각진 형상으로 발전시켜 같은 한 종류에 재적용한다. 다른 NPC·상품 모델과 정식 애니메이션은 기존 표현을 유지한다.
+**최종 디자인 승인 · Prompt 14.6.** 사용자가 승인한 14.5 Blender 일반 고객을 NIGHT SHIFT MART의 공통 캐릭터 조형 기준으로 삼는다. 각진 볼, 가로로 뻗는 앞머리, 넓은 패키지형 셔츠, 사선으로 벌어진 팔과 낮은 신발이 멀리서도 한 실루엣으로 읽혀야 한다. Main의 일반 고객이 이 원본에서 내보낸 GLB를 사용한다.
+
+### 승인 원본을 이용한 파생 제작
+
+| 항목 | 기준 |
+|---|---|
+| 비례 | 일반 고객 실정점 기준 높이 1.648m, 손끝 폭 0.937m, 깊이 0.500m. 폭은 키의 56.9%다. 머리 폭은 약 0.551m, 볼 깊이는 약 0.339m, 셔츠 깊이는 약 0.304m다. 아래 14.5 정면 비례표와 측면 렌더를 함께 참고한다. |
+| 구조 | Blender 원본의 `NormalCustomer_DirectionB` 아래 이름이 붙은 38개 메시가 있다. 앞머리·헤어라인·옆 다발, 얼굴, 옷깃·소매, 바지·신발이 분리돼 있다. 종이 가방과 머스터드색 스트랩은 별개의 액세서리다. |
+| 재질과 인쇄 | 큰 면에 불투명 무광 색을 적용한다. 이 고객은 17종의 재질을 사용한다. 일반 면의 roughness는 0.85, 인쇄 면은 0.91이다. 셔츠의 오렌지·사선·바코드와 가방의 카트 그림은 같은 1152×768 아틀라스를 공유한다. Blender의 `Print` UV에서 왼쪽 2/3는 셔츠, 오른쪽 1/3은 가방이다. 의상 글자는 영어로 제작한다. |
+| 제작 피벗 | 캐릭터 원점은 두 발 사이 접지선이다. 기본 파츠는 첫 단면 중심에 로컬 원점을 둔다. 셔츠 원점은 밑단, 옷깃은 어깨 접힘, 가방은 윗변, 스트랩은 어깨를 넘는 지점이다. 파츠를 교체할 때 이 접합점을 대조한다. |
+| 게임 연결 | Blender의 정면은 −Y이고 GLB를 Godot에 임포트한 정면은 +Z다. 일반 고객의 시각 씬은 Y축으로 180° 돌려 AI의 −Z와 맞춘다. 기존 캡슐 중심 피벗(바닥에서 0.825m) 아래에 모델을 같은 거리만큼 내려 원래 접지선과 단위 스케일을 지킨다. |
+
+원본·생성 스크립트·GLB는 `assets/characters/normal_customer/`에 있다. 인쇄 UV와 가방은 `customer_outfit.py`에서 편집한다. Main은 `scenes/characters/normal_customer_visual.tscn`을 통해 GLB를 인스턴스화한다. 14.2 procedural 씬은 과거 형태를 비교할 때 사용한다.
+
+게임 안에서 손끝은 캡슐 좌우로 약 0.15m씩 나온다. 서로 마주 걷는 두 고객의 얼굴이 잠시 맞물리고, 넘어지는 도중 바닥이 손·신발을 가릴 수 있다. 실제 상황과 측정값은 `PROJECT_NOTES.md`의 14.6 항목에 기록했다.
 
 ## 스타일 후보
 
@@ -107,7 +121,7 @@
 Drunk 매대 기대기·잠깐 엎어지기·다시 휘청 이동, 최종 애니메이션/오디오, KING RAT 접촉 피드백은 별도 폴리시 후보. Delivery Auto Sort / Teleport / Logistics Assistance는 기존 미래 QoL 후보로 유지하며 아트 작업에 포함하지 않는다.
 # Prompt 14.3 — Blender Direction B 제작 기준
 
-Direction B는 첨부된 angular market-product customer 콘셉트로 확정 유지한다. 고객 시각 에셋은 Godot 내부 primitive 조립이 아니라 Blender 5.3 `bpy`에서 모델·UV 인쇄·재질·조명 검증을 거쳐 `.blend` 원본 및 Godot용 `.glb`로 공급한다. 새 normal customer 에셋과 파이프라인은 `assets/characters/normal_customer/`에 있다. 독립 검사 장면은 `scenes/previews/normal_customer_blender_preview.tscn`이며 Main gameplay customer는 사용자 승인 전 교체하지 않는다.
+14.3에서 Blender 5.3 `bpy`로 모델과 UV 인쇄·재질을 제작하고 조명 아래에서 검토하는 파이프라인을 도입했다. `assets/characters/normal_customer/`에 편집용 `.blend`와 Godot용 `.glb`를 보관했다. 게임 적용에 앞서 `scenes/previews/normal_customer_blender_preview.tscn`에서 독립 검토했다.
 
 ## 조형 규칙
 
@@ -127,7 +141,7 @@ Direction B는 첨부된 angular market-product customer 콘셉트로 확정 유
 3. Godot에서 별도 Preview scene으로 방향·스케일·재질·콜라이더 여부 확인하고 화면 캡처.
 4. 디자인 승인 전 Main scene에는 적용하지 않는다. 정식 rig/animation은 별도 단계.
 
-사용한 Blender 내장 `bpy` 및 Godot 도구는 무료다. 외부 유료 모델·플러그인·API는 사용하지 않았다. 현재 캐릭터는 첫 자산 검토용 low-poly model이며 첨부 콘셉트의 최종 조형 수준으로 승인된 것이 아니다. 모델 조형이 승인된 뒤에만 공통 캐릭터/특수 NPC 확장 기준으로 사용한다.
+14.3은 Blender 내장 `bpy`와 Godot를 사용한 첫 검토본이다. 14.4와 14.5에서 비례와 윤곽을 조정했고, 14.6에서 14.5 버전의 디자인 승인을 받았다.
 
 ## Prompt 14.4 — Blender 비례 검토
 

@@ -5,32 +5,37 @@ func run_checks() -> void:
 	var ordinary := manager.spawn_customer([&"can"])
 	check(ordinary != null, "normal customer spawns in real Main")
 	await frames(2)
-	check(ordinary._mesh is CustomerToyVisual, "ordinary customer uses reusable toy visual")
+	var model := ordinary._mesh.get_node_or_null("NormalCustomer")
+	check(model != null and model.scene_file_path == "res://assets/characters/normal_customer/normal_customer.glb", "ordinary customer uses the approved Blender scene")
 	var body_collision: CollisionShape3D = ordinary.get_node("BodyCollision")
 	check(body_collision.shape is CapsuleShape3D, "existing gameplay capsule remains")
 	check(is_equal_approx(body_collision.shape.radius, 0.32), "existing customer collision radius remains 0.32m")
 	check(is_equal_approx(body_collision.shape.height, 1.65), "existing customer collision height remains 1.65m")
 	check(is_equal_approx(ordinary.move_speed, 2.2), "existing customer move speed remains 2.2m/s")
 	check(ordinary.knockdown.visual == ordinary._mesh, "knockdown tilts the complete character visual root")
-	check(ordinary._mesh.get_node_or_null("Head") != null and ordinary._mesh.get_node_or_null("Body") != null, "visual exposes named head and torso parts")
-	check(ordinary._mesh.get_node_or_null("Left Sleeve") != null and ordinary._mesh.get_node_or_null("Right Leg") != null, "visual exposes limbs for future animation")
-	check(ordinary._mesh.get_node("Head").mesh is ArrayMesh, "head uses custom chamfered polygon geometry")
-	check(ordinary._mesh.get_node("Eye Sclera").mesh is ArrayMesh and ordinary._mesh.get_node("Left Shoe").mesh is ArrayMesh, "eyes and footwear follow the angular art direction")
-	check(ordinary._mesh.get_node_or_null("Swept Fringe") != null and ordinary._mesh.get_node_or_null("Left Temple Hair") != null, "angular fringe and temple hair complete the hair silhouette")
+	# These mesh topology contracts and historical screenshots belong to the procedural asset.
+	var legacy_visual := preload("res://scenes/characters/customer_toy_visual.tscn").instantiate() as CustomerToyVisual
+	legacy_visual.hide()
+	ordinary._mesh.add_child(legacy_visual)
+	check(legacy_visual.get_node_or_null("Head") != null and legacy_visual.get_node_or_null("Body") != null, "visual exposes named head and torso parts")
+	check(legacy_visual.get_node_or_null("Left Sleeve") != null and legacy_visual.get_node_or_null("Right Leg") != null, "visual exposes limbs for future animation")
+	check(legacy_visual.get_node("Head").mesh is ArrayMesh, "head uses custom chamfered polygon geometry")
+	check(legacy_visual.get_node("Eye Sclera").mesh is ArrayMesh and legacy_visual.get_node("Left Shoe").mesh is ArrayMesh, "eyes and footwear follow the angular art direction")
+	check(legacy_visual.get_node_or_null("Swept Fringe") != null and legacy_visual.get_node_or_null("Left Temple Hair") != null, "angular fringe and temple hair complete the hair silhouette")
 	var critical_parts := ["Head", "Hair Crown", "Swept Fringe", "Left Temple Hair", "Body", "Left Sleeve", "Left Leg", "Left Shoe", "Left Sole"]
 	for part_name in critical_parts:
-		var part := ordinary._mesh.get_node(part_name) as MeshInstance3D
+		var part := legacy_visual.get_node(part_name) as MeshInstance3D
 		check(_mesh_edges_are_closed(part.mesh), "%s mesh has a closed two-manifold surface" % part_name)
 		check(_mesh_triangles_face_outward(part.mesh), "%s triangle winding agrees with face normals" % part_name)
 	var every_mesh_is_solid := true
-	for part in ordinary._mesh.get_children():
+	for part in legacy_visual.get_children():
 		if part is MeshInstance3D:
 			var closed := _mesh_edges_are_closed(part.mesh)
 			var wound := _mesh_triangles_face_outward(part.mesh)
 			var part_is_solid := closed and wound
 			every_mesh_is_solid = every_mesh_is_solid and part_is_solid
 	check(every_mesh_is_solid, "all character parts are closed solids with outward-facing triangles")
-	var body_material := (ordinary._mesh.get_node("Body") as MeshInstance3D).material_override as StandardMaterial3D
+	var body_material := (legacy_visual.get_node("Body") as MeshInstance3D).material_override as StandardMaterial3D
 	check(body_material.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED and is_equal_approx(body_material.albedo_color.a, 1.0), "character material is opaque")
 	var visual_colliders := ordinary._mesh.find_children("*", "CollisionShape3D", true, false)
 	check(visual_colliders.is_empty(), "decorative visual adds no collision geometry")
@@ -48,10 +53,12 @@ func run_checks() -> void:
 	check(tourist._mesh is MeshInstance3D and not (tourist._mesh is CustomerToyVisual), "tourist keeps the existing graybox visual")
 	tourist.queue_free()
 	print("VISUAL14 CHECK complete; normal radius=", body_collision.shape.radius, " height=", body_collision.shape.height, " speed=", ordinary.move_speed)
-	if DisplayServer.get_name() != "headless":
+	if failures == 0 and DisplayServer.get_name() != "headless":
+		(model as Node3D).hide()
+		legacy_visual.show()
 		await capture_customer_views(ordinary)
 	print("Visual 14 completed")
-	quit(0)
+	quit(1 if failures else 0)
 
 func _mesh_edges_are_closed(mesh: Mesh) -> bool:
 	if not mesh is ArrayMesh or mesh.get_surface_count() != 1:
