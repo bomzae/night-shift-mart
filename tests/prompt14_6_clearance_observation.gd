@@ -62,6 +62,8 @@ func run_checks() -> void:
 		elif first.knockdown.phase == KnockdownState.Phase.IMMUNE:
 			break
 	check(down_height < INF and first.knockdown.phase == KnockdownState.Phase.IMMUNE, "shopper completes the existing fall and recovery")
+	# 14.6 reference minima for this level can-shelf scenario were -0.272 / -0.140 m.
+	check(low_point >= -0.282 and down_height >= -0.150, "locomotion does not deepen the pre-existing knockdown floor intersection")
 	check(absf(first._mesh.rotation.z) < 0.001, "the complete visual returns upright before walking resumes")
 	print("KNOCKDOWN min_world_y_m=%.3f down_world_y_m=%.3f" % [low_point, down_height])
 	await inspect_cart_fit()

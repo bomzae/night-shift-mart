@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wp8q2iqb675i"
-path="res://.godot/imported/normal_customer_NSM _ Shirt package print.png-9610e92ae9c1e77ab225494b13906261.ctex"
+path.s3tc="res://.godot/imported/normal_customer_NSM _ Shirt package print.png-9610e92ae9c1e77ab225494b13906261.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ffdfa02b4734beade1efd0f6a1764d4b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/normal_customer/normal_customer_NSM _ Shirt package print.png"
-dest_files=["res://.godot/imported/normal_customer_NSM _ Shirt package print.png-9610e92ae9c1e77ab225494b13906261.ctex"]
+dest_files=["res://.godot/imported/normal_customer_NSM _ Shirt package print.png-9610e92ae9c1e77ab225494b13906261.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

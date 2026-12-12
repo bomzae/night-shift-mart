@@ -1,7 +1,7 @@
 """Direction B model sheet builder. Run in Blender background from any working directory.
 
-Default builds the editable blend, game GLB and review renders. -- --draft renders
-a quick transparent proof without overwriting the published blend or GLB.
+Default builds the editable blend, animated game GLB and review renders.
+-- --asset-only rebuilds just the assets. -- --draft renders a temporary proof.
 All design coordinates below use the original 1448 x 1086 reference plate.
 """
 
@@ -14,11 +14,12 @@ from mathutils import Matrix, Vector
 
 ASSET = Path(__file__).resolve().parent
 PROJECT = ASSET.parents[2]
-OUTPUT = PROJECT / "artifacts/prompt14_5"
-RENDER_DIR = OUTPUT / "blender"
+REFERENCE = PROJECT / "artifacts/prompt14_5/reference/direction_b_character.png"
+RENDER_DIR = PROJECT / "artifacts/prompt14_7/blender"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ASSET))
 from customer_outfit import build_outfit
+from customer_motion import build_motion
 
 # Original image coordinates on the front elevation; depth in metres, +Y to the back.
 UNIT = 1.65 / 851
@@ -474,7 +475,7 @@ def setup_studio():
 
 
 def add_reference(studio):
-    image = bpy.data.images.load(str(OUTPUT / "reference/direction_b_character.png"))
+    image = bpy.data.images.load(str(REFERENCE))
     image.pack()
     guide = bpy.data.objects.new("REFERENCE | Direction B | front orthographic", None)
     studio.objects.link(guide)
@@ -488,7 +489,7 @@ def add_reference(studio):
     guide.hide_render = True
 
 
-def render_views(studio, draft):
+def render_views(studio, draft, save_images):
     scene = bpy.context.scene
     cam = bpy.data.objects.new("STUDIO ONLY | camera", bpy.data.cameras.new("Product portrait"))
     studio.objects.link(cam)
@@ -507,8 +508,11 @@ def render_views(studio, draft):
         views = {key: views[key] for key in ("reference", "three_quarter")}
         scene.render.resolution_percentage = 65
         scene.cycles.samples = 5
-    directory = PROJECT / ".godot/p145_draft" if draft else RENDER_DIR
-    directory.mkdir(parents=True, exist_ok=True)
+    directory = PROJECT / ".godot/p147_draft" if draft else RENDER_DIR
+    if save_images:
+        directory.mkdir(parents=True, exist_ok=True)
+    else:
+        views = {"reference": views["reference"]}
     for label, (loc, target, scale) in views.items():
         cam.location = loc
         aim(cam, target)
@@ -518,7 +522,8 @@ def render_views(studio, draft):
         scene.render.film_transparent = label == "reference"
         bpy.data.objects["STUDIO ONLY | floor"].hide_render = scene.render.film_transparent
         scene.render.filepath = str(directory / ("customer_" + label + ".png"))
-        bpy.ops.render.render(write_still=True)
+        if save_images:
+            bpy.ops.render.render(write_still=True)
     # Store the file with the reference camera active in a neutral working studio.
     scene.render.film_transparent = False
     bpy.data.objects["STUDIO ONLY | floor"].hide_render = False
@@ -536,6 +541,7 @@ def main():
     scene = bpy.context.scene
     scene.unit_settings.system = "METRIC"
     root = create_character()
+    build_motion(root)
     character = bpy.data.collections.new("CHARACTER | Normal Customer Direction B")
     scene.collection.children.link(character)
     parts = [root] + list(root.children_recursive)
@@ -545,7 +551,7 @@ def main():
         character.objects.link(obj)
     studio = setup_studio()
     add_reference(studio)
-    render_views(studio, draft)
+    render_views(studio, draft, "--asset-only" not in sys.argv)
     if draft:
         return
     bpy.ops.object.select_all(action="DESELECT")
@@ -558,7 +564,10 @@ def main():
         export_format="GLB",
         use_selection=True,
         export_apply=True,
-        export_animations=False,
+        export_animations=True,
+        export_animation_mode="NLA_TRACKS",
+        export_optimize_animation_size=True,
+        export_optimize_animation_keep_anim_object=True,
         export_yup=True,
         export_materials="EXPORT",
         export_extras=True,

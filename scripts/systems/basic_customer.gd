@@ -33,6 +33,7 @@ var waypoints: Array[Vector3] = []
 var _mood: Label3D
 var _facing_mark: MeshInstance3D
 var _mesh: Node3D
+var _normal_motion: NormalCustomerMotion
 var _contact_zone: Area3D
 var _push: Vector3 = Vector3.ZERO
 var _disappointment_left: float
@@ -68,6 +69,7 @@ func _ready() -> void:
 	var use_customer_model: bool = visual_scene != null and not get_meta("tourist", false)
 	if use_customer_model:
 		_mesh = visual_scene.instantiate() as Node3D
+		_normal_motion = _mesh as NormalCustomerMotion
 	else:
 		var graybox := MeshInstance3D.new()
 		var mesh := CapsuleMesh.new()
@@ -124,6 +126,8 @@ func _ready() -> void:
 	_contact_zone.add_child(near_shape)
 	add_child(_contact_zone)
 	knockdown.setup(self, _mesh)
+	if _normal_motion != null:
+		knockdown.started.connect(_normal_motion.rest_for_knockdown)
 	fire_reaction.setup(self)
 
 func _physics_process(delta: float) -> void:
@@ -140,6 +144,8 @@ func _physics_process(delta: float) -> void:
 		_push = _push.move_toward(Vector3.ZERO, push_decay * delta)
 		velocity.y = 0 if is_on_floor() else velocity.y - 9.8 * delta
 		move_and_slide()
+		if _normal_motion != null:
+			_animate_normal_step(delta, true, true)
 		return
 	scan_wait = maxf(0, scan_wait - delta)
 	if (state == State.STORE or state == State.SHOP) and not manager.valid_goods(self):
@@ -211,6 +217,8 @@ func _physics_process(delta: float) -> void:
 	var level := progress_watchdog.observe(global_position,target,key,movement_required,delta)
 	if level > 0:
 		recover_progress(level)
+		if _normal_motion != null:
+			_normal_motion.advance_motion(0.0, delta)
 		return
 	var walking := direction.normalized() * minf(move_speed, direction.length() * 5)
 	var spacing_weight := separation_multiplier * minf(1.0, direction.length() / 0.5)
@@ -237,12 +245,24 @@ func _physics_process(delta: float) -> void:
 	velocity.z = motion.z
 	velocity.y = 0 if is_on_floor() else velocity.y - 9.8 * delta
 	move_and_slide()
-	if state == State.STORE and walking.length() > 0.1:
-		look_at(global_position + Vector3(walking.x, 0, walking.z), Vector3.UP)
+	if _normal_motion != null:
+		_animate_normal_step(delta, walking.length() > NormalCustomerMotion.STOP_SPEED, state != State.SHOP)
+	else:
+		if state == State.STORE and walking.length() > 0.1:
+			look_at(global_position + Vector3(walking.x, 0, walking.z), Vector3.UP)
+		_mesh.position.y = 0.825 + sin(Time.get_ticks_msec() * 0.012) * minf(0.035, walking.length() * 0.015)
 	if state != State.SHOP: _facing_mark.rotation = Vector3.ZERO
 	_mesh.rotation.x = -0.1 * sin(PI * (1 - _shopping_left / shopping_time)) if state == State.SHOP else 0.0
-	_mesh.position.y = 0.825 + sin(Time.get_ticks_msec() * 0.012) * minf(0.035, walking.length() * 0.015)
 	update_mood()
+
+func _animate_normal_step(delta: float, attempting_step: bool, face_travel: bool) -> void:
+	var travel := get_position_delta().slide(Vector3.UP)
+	var speed := travel.length() / delta if attempting_step else 0.0
+	_normal_motion.advance_motion(speed, delta)
+	if face_travel and speed >= NormalCustomerMotion.START_SPEED:
+		var turn := (-global_basis.z).signed_angle_to(travel, Vector3.UP)
+		var max_turn := deg_to_rad(540.0) * delta
+		rotation.y += clampf(turn, -max_turn, max_turn)
 
 func recover_progress(level: int) -> void:
 	var goal: Vector3 = waypoints.back() if not waypoints.is_empty() else recovery_target
