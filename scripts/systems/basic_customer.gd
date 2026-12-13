@@ -9,6 +9,7 @@ enum State { STORE, QUEUE, CHECKOUT, DISAPPOINTED, EXIT, SHOP, EVENT_WAIT }
 @export var push_decay: float = 6.0
 @export_range(0.5, 1.5) var shopping_time: float = 0.8
 @export var visual_scene: PackedScene
+var appearance_preset: StringName = &"approved"
 var shopping_types: Array[StringName] = []
 var visited_types: Array[StringName] = []
 var shopping_shelf: StockShelf
@@ -70,6 +71,8 @@ func _ready() -> void:
 	if use_customer_model:
 		_mesh = visual_scene.instantiate() as Node3D
 		_normal_motion = _mesh as NormalCustomerMotion
+		if _normal_motion != null:
+			_normal_motion.appearance_preset = appearance_preset
 	else:
 		var graybox := MeshInstance3D.new()
 		var mesh := CapsuleMesh.new()

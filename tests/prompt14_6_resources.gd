@@ -4,8 +4,9 @@ const CUSTOMER_MODEL := "res://assets/characters/normal_customer/normal_customer
 
 func run_checks() -> void:
 	await starter_main()
-	var first := manager.spawn_customer([&"can"], null, {"position": Vector3(-3.5, 0.01, 28)})
-	var second := manager.spawn_customer([&"milk"], null, {"position": Vector3(3.5, 0.01, 28)})
+	# This fixture measures the approved model's exact materials, atlas and hand span.
+	var first := manager.spawn_customer([&"can"], null, {"position": Vector3(-3.5, 0.01, 28), "appearance_preset": &"approved"})
+	var second := manager.spawn_customer([&"milk"], null, {"position": Vector3(3.5, 0.01, 28), "appearance_preset": &"approved"})
 	check(first != null and second != null, "Two regular shoppers spawn through the Main customer manager")
 	if first == null or second == null:
 		quit(1)

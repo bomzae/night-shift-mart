@@ -7,6 +7,10 @@ const START_SPEED := 0.15
 const STOP_SPEED := 0.08
 const BLEND_SECONDS := 0.14
 
+@export var wardrobe_parts: PackedScene
+@export var wardrobe_prints: Texture2D
+var appearance_preset: StringName = &"approved"
+
 @onready var locomotion_player: AnimationPlayer = $NormalCustomer/AnimationPlayer
 @onready var blink_player: AnimationPlayer = $BlinkPlayer
 @onready var _stride_metres: float = $NormalCustomer/NormalCustomer_DirectionB.get_meta(&"extras").walk_stride_m
@@ -14,6 +18,7 @@ var _blink_rng := RandomNumberGenerator.new()
 var _until_blink: float
 
 func _ready() -> void:
+	CustomerAppearance.dress($NormalCustomer, appearance_preset, wardrobe_parts, wardrobe_prints)
 	locomotion_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	blink_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	blink_player.root_node = blink_player.get_path_to(locomotion_player.get_node(locomotion_player.root_node))

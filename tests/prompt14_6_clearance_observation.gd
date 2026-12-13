@@ -3,8 +3,9 @@ extends "res://tests/fixture13_7.gd"
 
 func run_checks() -> void:
 	await starter_main()
-	var first := manager.spawn_customer([&"can"], null, {"position": Vector3(-0.08, 0.01, 18)})
-	var second := manager.spawn_customer([&"watermelon"], null, {"position": Vector3(0.08, 0.01, 22)})
+	# Compare the same cheeks, tote and clearance as the original 14.6 measurement.
+	var first := manager.spawn_customer([&"can"], null, {"position": Vector3(-0.08, 0.01, 18), "appearance_preset": &"approved"})
+	var second := manager.spawn_customer([&"watermelon"], null, {"position": Vector3(0.08, 0.01, 22), "appearance_preset": &"approved"})
 	check(is_instance_valid(first) and is_instance_valid(second), "Main admits both customers to the aisle")
 	if first == null or second == null:
 		quit(1)
@@ -76,7 +77,7 @@ func inspect_cart_fit() -> void:
 	var cart: ShoppingCart = mart.get_node("Cart")
 	var floor_shape: CollisionShape3D = cart.get_node("FloorCollision")
 	var deck := floor_shape.position.y + (floor_shape.shape as BoxShape3D).size.y * 0.5
-	var shopper := manager.spawn_customer([&"milk"], null, {"position": cart.to_global(Vector3.UP * (deck + 0.10))})
+	var shopper := manager.spawn_customer([&"milk"], null, {"position": cart.to_global(Vector3.UP * (deck + 0.10)), "appearance_preset": &"approved"})
 	if shopper == null:
 		check(false, "cart-fit shopper spawned")
 		return

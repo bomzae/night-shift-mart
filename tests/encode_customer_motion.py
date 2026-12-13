@@ -19,16 +19,16 @@ SHOTS = {
 }
 
 
-def encode() -> None:
-    data = json.loads((FRAMES / "capture_manifest.json").read_text(encoding="utf-8"))
+def encode(frames_dir=FRAMES, review_dir=REVIEW, shots=SHOTS) -> None:
+    data = json.loads((frames_dir / "capture_manifest.json").read_text(encoding="utf-8"))
     font = ImageFont.truetype(str(ROOT / "assets/fonts/Pretendard-SemiBold.otf"), 16)
     frame_paths = []
-    for shot, label in SHOTS.items():
+    for shot, label in shots.items():
         start, end = 0, data["counts"][shot]
         if shot == "blink":
             start = max(0, data["closed_eye"] - 12)
         for index in range(start, end):
-            frame_paths.append((FRAMES / f"{shot}_{index:04d}.png", label))
+            frame_paths.append((frames_dir / f"{shot}_{index:04d}.png", label))
 
     # One palette for all frames prevents tint changes around the moving character.
     samples = Image.new("RGB", (128, 72 * len(frame_paths[::6])))
@@ -49,7 +49,7 @@ def encode() -> None:
         draw.rounded_rectangle((14, 394, 34 + width, 422), radius=5, fill=(27, 32, 43))
         draw.text((24, 399), label, font=font, fill=(244, 244, 240))
         output_frames.append(frame.quantize(palette=palette, dither=Image.Dither.NONE))
-    path = REVIEW / "customer_motion.gif"
+    path = review_dir / "customer_motion.gif"
     output_frames[0].save(
         path, save_all=True, append_images=output_frames[1:],
         duration=round(1000 / data["fps"]), loop=0, optimize=False,

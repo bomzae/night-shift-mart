@@ -2,8 +2,9 @@ extends "res://tests/fixture13_7.gd"
 ## Record one real Main customer from the entrance, through payment, to the exit.
 ## Run at --fixed-fps 60. The rendered run samples every third physics tick (20 fps).
 
-const FRAMES := "res://.godot/p147_motion_frames"
-const REVIEW := "res://artifacts/prompt14_7"
+var frames_directory := "res://.godot/p147_motion_frames"
+var review_directory := "res://artifacts/prompt14_7"
+var review_presets: Array[StringName] = [&"approved", &"approved", &"approved", &"approved"]
 const STEP := 3
 var rendered := DisplayServer.get_name() != "headless"
 var observer: Camera3D
@@ -13,6 +14,7 @@ var extra_shoppers: Array[BasicCustomer] = []
 var frame_counts := {}
 var checked_images := {}
 var best_blink := -1
+var review_viewport: Viewport
 
 func _initialize() -> void:
 	call_deferred("run_checks")
@@ -23,12 +25,22 @@ func run_checks() -> void:
 	player.global_position = Vector3(-5, 0.01, 32)
 	for layer: CanvasLayer in main.find_children("*", "CanvasLayer", true, false): layer.hide()
 	observer = Camera3D.new()
-	mart.add_child(observer)
+	review_viewport = root
+	if "--offscreen-review" in OS.get_cmdline_user_args():
+		var target := SubViewport.new()
+		target.size = root.size
+		target.world_3d = mart.get_world_3d()
+		target.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		root.add_child(target)
+		target.add_child(observer)
+		review_viewport = target
+	else:
+		mart.add_child(observer)
 	observer.make_current()
 	if rendered:
-		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(REVIEW))
-		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(FRAMES))
-	buyer = manager.spawn_customer([&"can"])
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(review_directory))
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(frames_directory))
+	buyer = manager.spawn_customer([&"can"], null, {"appearance_preset": review_presets[0]})
 	if buyer == null or buyer.goods.size() != 1:
 		check(false, "Day 1 Main reserves one real starter-stock can for the shopper")
 		quit(1)
@@ -59,6 +71,7 @@ func run_checks() -> void:
 	player.global_position = station.to_global(Vector3(0, 0.01, 1.25))
 	interaction.camera.look_at(station.get_node("Scanner").global_position)
 	await frames(2)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	var scanned: bool = station.use_station(station.aimed_action())
 	check(scanned and buyer.scanned == 1, "Player at the actual till scans the reserved item")
 	await frames(35)
@@ -67,6 +80,7 @@ func run_checks() -> void:
 	var old_sales := manager.sales
 	interaction.camera.look_at(station.get_node("Payment").global_position)
 	await frames(2)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	var paid: bool = station.use_station(station.aimed_action())
 	check(paid and buyer.state == BasicCustomer.State.EXIT and is_equal_approx(manager.sales - old_sales, 5.0),
 			"Payment at the till records five dollars and dispatches this shopper to the exit")
@@ -80,15 +94,18 @@ func run_checks() -> void:
 		if not is_instance_valid(buyer): break
 		await frames(1)
 	check(not is_instance_valid(buyer), "Paid customer completes the physical exit")
-	for distance in [-1.25, 0.0, 1.25]:
-		var shopper := manager.spawn_customer([&"milk"], null, {"position": manager.exit_position() + Vector3.RIGHT * distance})
+	for index in 3:
+		var distance := (index - 1) * 1.25
+		var shopper := manager.spawn_customer([&"milk"], null, {
+			"position": manager.exit_position() + Vector3.RIGHT * distance,
+			"appearance_preset": review_presets[index + 1]})
 		if shopper != null: extra_shoppers.append(shopper)
 		await frames(8)
 	check(extra_shoppers.size() == 3, "Three ordinary customer instances share the entrance and move under their own AI")
 	if extra_shoppers.size() == 3:
 		await film("multiple", 87)
 	if rendered and failures == 0:
-		var manifest := FileAccess.open(FRAMES.path_join("capture_manifest.json"), FileAccess.WRITE)
+		var manifest := FileAccess.open(frames_directory.path_join("capture_manifest.json"), FileAccess.WRITE)
 		manifest.store_string(JSON.stringify({"counts": frame_counts, "closed_eye": best_blink, "fps": 60 / STEP}))
 	print("MOTION_REVIEW frames=", frame_counts, " blink_closed_index=", best_blink, " failures=", failures)
 	quit(int(failures > 0))
@@ -162,7 +179,7 @@ func exposure(shot: String, still: String) -> void:
 				"Store geometry does not occlude the shopper's face in " + shot)
 	if not rendered: return
 	await RenderingServer.frame_post_draw
-	var img := root.get_texture().get_image()
+	var img := review_viewport.get_texture().get_image()
 	var file := "%s_%04d.png" % [shot, index]
 	if not checked_images.has(shot):
 		checked_images[shot] = true
@@ -174,7 +191,7 @@ func exposure(shot: String, still: String) -> void:
 				light = maxf(light, value)
 				dark = minf(dark, value)
 		check(light - dark > 0.3, "Camera sees store geometry for shot " + shot)
-	if img.save_png(FRAMES.path_join(file)) != OK:
+	if img.save_png(frames_directory.path_join(file)) != OK:
 		check(false, "Write review frame " + file)
 	if not still.is_empty():
-		check(img.save_png(REVIEW.path_join(still + ".png")) == OK, "Saved review pose " + still)
+		check(img.save_png(review_directory.path_join(still + ".png")) == OK, "Saved review pose " + still)

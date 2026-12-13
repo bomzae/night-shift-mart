@@ -1,10 +1,14 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/characters/normal_customer/normal_customer.glb" id="1_model"]
 [ext_resource type="Script" path="res://scripts/visuals/normal_customer_motion.gd" id="2_motion"]
+[ext_resource type="PackedScene" path="res://assets/characters/normal_customer/customer_parts.glb" id="3_parts"]
+[ext_resource type="Texture2D" path="res://assets/characters/normal_customer/textures/wardrobe_prints.png" id="4_prints"]
 
 [node name="VisualPivot" type="Node3D"]
 script = ExtResource("2_motion")
+wardrobe_parts = ExtResource("3_parts")
+wardrobe_prints = ExtResource("4_prints")
 
 [node name="NormalCustomer" parent="." instance=ExtResource("1_model")]
 position = Vector3(0, -0.825, 0)

@@ -3,7 +3,8 @@ extends "res://tests/fixture13_7.gd"
 
 func run_checks() -> void:
 	await starter_main()
-	var buyer := manager.spawn_customer([&"can"])
+	# This gait reference measures the original tote and its follow-through.
+	var buyer := manager.spawn_customer([&"can"], null, {"appearance_preset": &"approved"})
 	if not is_instance_valid(buyer):
 		check(false, "Main spawns the animation test shopper")
 		quit(1)

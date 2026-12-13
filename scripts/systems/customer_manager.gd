@@ -31,6 +31,7 @@ var queue: Array[BasicCustomer] = []
 var _claims: Dictionary = {}
 var _timer: float
 var _rng := RandomNumberGenerator.new()
+var _appearances := CustomerAppearance.new()
 var checkout: Node3D
 var exited_count: int = 0
 var transaction_count: int = 0
@@ -112,6 +113,8 @@ func spawn_customer(requested: Array[StringName] = [], customer_scene: PackedSce
 	customer.manager = self
 	customer.patience_time = patience_time
 	if tourist: customer.set_meta("tourist", true)
+	if not tourist and customer.visual_scene != null:
+		customer.appearance_preset = _appearances.choose(event_options)
 	var available := available_goods()
 	if requested.is_empty():
 		if available.is_empty():
