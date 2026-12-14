@@ -1,13 +1,13 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 [ext_resource type="Script" path="res://scripts/systems/drunk_customer.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/drunk_customer/drunk_customer.glb" id="model"]
+[ext_resource type="Script" path="res://scripts/visuals/drunk_customer_motion.gd" id="motion"]
 [sub_resource type="CapsuleShape3D" id="Shape"]
 radius = 0.32
 height = 1.5
 [sub_resource type="CapsuleMesh" id="Mesh"]
 radius = 0.32
 height = 1.5
-[sub_resource type="StandardMaterial3D" id="Material"]
-albedo_color = Color(0.65, 0.3, 0.75, 1)
 [node name="DrunkCustomer" type="RigidBody3D"]
 mass = 6.0
 script = ExtResource("1")
@@ -15,7 +15,15 @@ script = ExtResource("1")
 shape = SubResource("Shape")
 [node name="Mesh" type="MeshInstance3D" parent="."]
 mesh = SubResource("Mesh")
-material_override = SubResource("Material")
+layers = 0
+cast_shadow = 0
+[node name="Presentation" type="Node3D" parent="Mesh"]
+script = ExtResource("motion")
+[node name="NormalCustomer" parent="Mesh/Presentation" instance=ExtResource("model")]
+position = Vector3(0, -0.75, 0)
+rotation = Vector3(0, 3.1415927, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+[node name="BlinkPlayer" type="AnimationPlayer" parent="Mesh/Presentation"]
 [node name="Mood" type="Label3D" parent="."]
 position = Vector3(0, 1.1, 0)
 billboard = 1

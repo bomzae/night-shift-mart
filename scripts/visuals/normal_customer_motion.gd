@@ -37,6 +37,9 @@ func advance_motion(speed: float, delta: float) -> void:
 		locomotion_player.play(clip, BLEND_SECONDS)
 	locomotion_player.speed_scale = speed * locomotion_player.current_animation_length / _stride_metres if walking else 1.0
 	locomotion_player.advance(delta)
+	advance_blink(delta)
+
+func advance_blink(delta: float) -> void:
 	if blink_player.is_playing():
 		blink_player.advance(delta)
 	else:

@@ -44,11 +44,14 @@ var _local_origin := Vector3.ZERO
 var _local_tracking: bool = false
 var _escape_remaining: float = 0
 var _escape_target := Vector3.ZERO
+@onready var _presentation = $Mesh/Presentation
 var _jolted_shelves: Dictionary = {}
+var _last_visual_position := Vector3.ZERO
 
 
 func _ready() -> void:
 	super._ready()
+	_last_visual_position = global_position
 	knockdown.minimum_fall_speed = 1.2
 	can_sleep = false
 	_rng.randomize()
@@ -57,6 +60,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	var measured_velocity := (global_position - _last_visual_position) / maxf(delta, 0.0001)
+	_last_visual_position = global_position
+	_presentation.present(measured_velocity, knockdown.active() or fire_reaction.active() or is_instance_valid(holder) or supported_by_cart, $Mesh.rotation.z, delta)
 	_update_impact_episodes(delta)
 	_observe_local_progress(delta)
 	_incoming_speed = Vector2(linear_velocity.x, linear_velocity.z).length()
@@ -92,7 +98,6 @@ func _physics_process(delta: float) -> void:
 				bump_cooldown = progress_watchdog.check_window+1.0
 		return
 	_phase += delta
-	$Mesh.rotation.z = sin(_phase * 3.5) * 0.12
 	$Mood.text = "~_~"
 	_direction_wait -= delta
 	if _direction_wait <= 0:
@@ -331,6 +336,7 @@ func _jolt_shelf(shelf: StockShelf, collider: PhysicsBody3D) -> bool:
 		var front := shelf.global_basis.z.normalized()
 		var rear := low and shelf.to_local(point).z < -0.6 and normal.dot(front)<-0.7 and _motion_intent.dot(front)>0.1
 		_jolted_shelves[shelf.get_instance_id()] = {"shelf":weakref(shelf),"origin":global_position,"away":0.0}
+		_presentation.startle()
 		var impulses:=[]
 		var impulse_size := product_push_impulse*clampf(low_shelf_impulse_multiplier,1.0,1.25)*clampf(_incoming_speed/maxf(0.1,wander_speed),0.4,1.0)
 		for product in shelf.zone.get_overlapping_bodies():

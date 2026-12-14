@@ -79,7 +79,7 @@ static func dress(model: Node3D, preset: StringName, wardrobe: PackedScene, atla
 		for surface in part.mesh.get_surface_count():
 			var original := part.mesh.surface_get_material(surface) as StandardMaterial3D
 			if original.resource_name == "NSM | Printed shirt and shopper" and label.begins_with("Torso |"):
-				part.set_surface_override_material(surface, _print_material(original, style.garment, atlas))
+				part.set_surface_override_material(surface, _print_material(original, style.garment, atlas, style.accessory))
 			else:
 				var tint := _tint(original.resource_name, style)
 				if tint.a > 0.0:
@@ -124,12 +124,14 @@ static func _colored_material(source: StandardMaterial3D, tint: Color) -> Standa
 		_materials[key] = result
 	return _materials[key]
 
-static func _print_material(source: StandardMaterial3D, garment: String, atlas: Texture2D) -> StandardMaterial3D:
-	if not _materials.has(garment):
+static func _print_material(source: StandardMaterial3D, garment: String, atlas: Texture2D, accessory: String) -> StandardMaterial3D:
+	var offset_print := accessory == "tote" and garment in ["milk", "cereal", "crisps", "orchard"]
+	var key := garment + ("_tote" if offset_print else "")
+	if not _materials.has(key):
 		var tile := PRINT_TILES.find(garment)
 		var result := source.duplicate() as StandardMaterial3D
-		result.albedo_texture = atlas
+		result.albedo_texture = preload("res://assets/characters/normal_customer/textures/wardrobe_tote_prints.png") if offset_print else atlas
 		result.uv1_scale = Vector3(0.5, 0.5, 1.0)
 		result.uv1_offset = Vector3((tile % 3) / 3.0, 0.5 if tile >= 3 else 0.0, 0.0)
-		_materials[garment] = result
-	return _materials[garment]
+		_materials[key] = result
+	return _materials[key]
