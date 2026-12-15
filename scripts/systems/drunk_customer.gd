@@ -2,7 +2,7 @@ class_name DrunkCustomer
 extends CarryableCharacter
 
 signal product_broken(value: float)
-@export var wander_speed: float = 1.8
+@export var wander_speed: float = 1.44
 @export var wander_acceleration: float = 14.0
 @export var direction_interval: float = 2.0
 @export var product_push_impulse: float = 2.5
@@ -25,6 +25,8 @@ var progress_watchdog := NPCProgressWatchdog.new()
 var _planner: RatAisleRoute
 var _wobble_bias: float = 0
 var _wobble_frequency: float = 2.1
+var _drift_phase := 0.0
+var _steering_bias := 0.0
 var shelf_contact_time: float = 0
 var bump_remaining: float = 0
 var bump_cooldown: float = 0
@@ -62,7 +64,9 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	var measured_velocity := (global_position - _last_visual_position) / maxf(delta, 0.0001)
 	_last_visual_position = global_position
-	_presentation.present(measured_velocity, knockdown.active() or fire_reaction.active() or is_instance_valid(holder) or supported_by_cart, $Mesh.rotation.z, delta)
+	var passive := knockdown.active() or fire_reaction.active() or is_instance_valid(holder) or supported_by_cart
+	var lean := 0.0 if bump_remaining > 0 or _escape_remaining > 0 else _drift_angle()
+	_presentation.present(measured_velocity, passive, $Mesh.rotation.z, delta, lean)
 	_update_impact_episodes(delta)
 	_observe_local_progress(delta)
 	_incoming_speed = Vector2(linear_velocity.x, linear_velocity.z).length()
@@ -98,12 +102,16 @@ func _physics_process(delta: float) -> void:
 				bump_cooldown = progress_watchdog.check_window+1.0
 		return
 	_phase += delta
+	# Integrate the changing rate. Multiplying total elapsed time by a newly
+	# sampled rate would snap the heading every time an aisle is chosen.
+	_drift_phase += delta * _wobble_frequency
+	_steering_bias = move_toward(_steering_bias, _wobble_bias, 0.22 * delta)
 	$Mood.text = "~_~"
 	_direction_wait -= delta
 	if _direction_wait <= 0:
 		_direction_wait = maxf(0.2, direction_interval)
 		_wobble_bias = _rng.randf_range(-0.12, 0.12)
-		_wobble_frequency = _rng.randf_range(1.8, 2.4)
+		_wobble_frequency = _rng.randf_range(1.44, 1.92)
 		if wander_route.is_empty(): _choose_aisle()
 		direction_changes += 1
 	if not wander_route.is_empty():
@@ -174,12 +182,17 @@ func _choose_aisle() -> void:
 		if visited_racks.size()>5: visited_racks.pop_front()
 		return
 
+func _drift_angle() -> float:
+	var swing := sin(_drift_phase) * (0.51 + 0.09 * sin(0.83 * _phase))
+	return swing + 0.08 * sin(2.83 * _phase) + _steering_bias
+
 func _free_motion(state: PhysicsDirectBodyState3D) -> void:
 	# No seat or velocity attachment: a cart-supported character is passive cargo.
 	if not grounded or supported_by_cart:
 		return
-	var wobble := 0.58 * (wet_wobble_multiplier if SlipState.wet(self) else 1.0)
-	var desired := wander_direction.rotated(Vector3.UP, sin(_phase * _wobble_frequency) * wobble + _wobble_bias) * wander_speed
+	var wobble := _drift_angle() * (wet_wobble_multiplier if SlipState.wet(self) else 1.0)
+	var pace := 1.0 + 0.035 * sin(_phase * 2.31) - 0.025 * sin(_phase * 3.27)
+	var desired := wander_direction.rotated(Vector3.UP, wobble) * wander_speed * pace
 	if _escape_remaining > 0: desired = wander_direction * minf(wander_speed,1.5)
 	_motion_intent=desired
 	_update_shelf_contact(state, desired)
