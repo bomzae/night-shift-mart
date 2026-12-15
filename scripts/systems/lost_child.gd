@@ -2,6 +2,9 @@ class_name LostChild
 extends CarryableCharacter
 
 var family_id: int
+var family_style: int
+@onready var presentation: FamilyMotion = $Mesh/FamilyMotion
+
 var family_manager: Node
 var parent_npc: BasicCustomer
 var reunited: bool = false
@@ -13,6 +16,10 @@ var family_symbol: Label3D
 @export var recovery_speed: float = 4.5
 @export var follow_acceleration: float = 16.0
 @export var follow_correction: float = 3.0
+
+func _ready() -> void:
+	super._ready()
+	presentation.dress(family_style,true)
 
 func follow_position() -> Vector3:
 	var direction: Vector3 = parent_npc.exit_direction
@@ -27,10 +34,21 @@ func on_player_drop() -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	# Keep the old capsule's visual fall arc on the new Node3D pivot.
+	if knockdown.active():
+		var capsule := $CollisionShape3D.shape as CapsuleShape3D
+		$Mesh.position.y = -(capsule.height * .5 - capsule.radius) * (1 - cos($Mesh.rotation.z))
+	var suspended := knockdown.active() or fire_reaction.active() or is_instance_valid(holder) or supported_by_cart
+	var travel := linear_velocity.slide(Vector3.UP)
+	var face := Vector3.ZERO
+	if reunited and is_instance_valid(parent_npc):
+		face = parent_npc.global_position - global_position if parent_npc.state == BasicCustomer.State.EVENT_WAIT else travel
+	if not suspended:
+		presentation.advance_motion(travel.length() if grounded and reunited else 0.0,delta)
+	presentation.pose(delta,face,suspended)
 	if knockdown.active() or fire_reaction.active(): return
 	$Mood.text = "♥" if reunited else ":'( ?"
 	$Mood.modulate = Color.PINK if reunited else Color.WHITE
-	$Mesh.rotation.z = 0 if is_instance_valid(holder) else sin(Time.get_ticks_msec() * 0.002) * 0.035
 
 func _free_motion(state: PhysicsDirectBodyState3D) -> void:
 	if not grounded or supported_by_cart:

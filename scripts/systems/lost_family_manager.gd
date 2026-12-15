@@ -7,6 +7,7 @@ extends Node3D
 var lost_children_found: int = 0
 var pairs: Array[Dictionary] = []
 var _next_id: int = 1
+var _next_style := RandomNumberGenerator.new().randi_range(0, FamilyMotion.LOOKS.size()-1)
 var _label: Label
 var _npc_exceptions: Array[Array] = []
 
@@ -46,6 +47,17 @@ func spawn_pair() -> LostChild:
 	var parent: LostParent = preload("res://scenes/interactables/lost_parent.tscn").instantiate()
 	child.family_id = _next_id
 	parent.family_id = _next_id
+	# Slot symbols are independent of the wardrobe. Avoid a duplicate even
+	# when one pair remains in the store through several other reunions.
+	var occupied := []
+	for live in pairs:
+		if is_instance_valid(live.parent):
+			occupied.append(live.parent.family_style)
+	while _next_style in occupied:
+		_next_style = (_next_style + 1) % FamilyMotion.LOOKS.size()
+	child.family_style = _next_style
+	parent.family_style = _next_style
+	_next_style = (_next_style + 1) % FamilyMotion.LOOKS.size()
 	_next_id += 1
 	child.family_manager = self
 	child.parent_npc = parent
@@ -85,6 +97,8 @@ func try_reunion(child: LostChild) -> bool:
 		child.can_sleep = false
 		child.sleeping = false
 		pair.parent.reunited = true
+		child.presentation.celebrate()
+		pair.parent.meet(child)
 		_refresh_departing_exceptions()
 		pair.reunion_left = reunion_time
 		lost_children_found += 1

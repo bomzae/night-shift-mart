@@ -1,5 +1,14 @@
 # NIGHT SHIFT MART — 개발 메모
 
+## Prompt 14.10 — 미아와 부모
+
+- Blender 5.3.1에서 부모와 아이의 편집 원본 및 GLB를 제작했다. [정면](artifacts/prompt14_10/front.png) · [45도](artifacts/prompt14_10/quarter.png). 초안에서 곱슬 앞머리가 눈썹을 가려 가족 전용 장착 높이를 조정했다. 편집 원본에서 기쁜 표정 하위 메시까지 숨긴 뒤 재생성한 두 GLB는 이전과 해시가 동일했다.
+- LostFamilyManager는 첫 외형을 별도 난수로 고르고 이후 사용 중인 열을 건너뛴다. 생성 시 동일한 열을 양쪽에 전달한다. 기존 family_id, 부모 참조, 표식, 동시 2쌍 제한, 전달 거리와 가시선 검사, 집계 및 퇴장 처리를 유지했다. [두 가족 동시 표시](artifacts/prompt14_10/pairs.png)는 슬롯 재사용 후 비교를 위해 위치만 나란히 배치한 장면이다.
+- 부모의 기존 출구 조향을 유지하고 시각 모델은 실제 변위를 따른다. 아이는 접지 상태의 추종 속도로 보행을 재생한다. 한 주기 거리는 아이 0.449m, 부모 0.84m다. 두리번거리기와 깜빡임을 분리했다. 실제 재회 시 0.76초간 서로를 보며 웃고 팔을 들며 기존 대기 0.8초에 시간을 추가하지 않는다. 운반·카트 지지·넘어짐 중 미아의 보행을 멈춘다. 미아의 Mesh가 Node3D로 바뀌어 예전 캡슐의 시각 하강 곡선을 미아에만 유지했다. 충돌체와 이동 수치는 그대로다.
+- [발견](artifacts/prompt14_10/found.gif) · [운반](artifacts/prompt14_10/carry.gif) · [재회](artifacts/prompt14_10/reunion.gif) · [퇴장](artifacts/prompt14_10/exit.gif). Main에서 Starter Stock을 사용하고 자동 이벤트·추가 고객·배송을 정지한 뒤 촬영했다. 플레이어 위치와 카메라를 통제했고, 운반과 부모 앞 전달은 별도 장면이다. 실제 잡기와 자발적 Drop을 사용했다. 퇴장 GIF는 출구로 걷는 초반부이고 검사는 두 NPC가 사라질 때까지 진행했다. 60Hz의 매 세 번째 프레임을 tests/encode_family.py로 20fps GIF로 저장했다.
+- 신규 prompt14_10_family 23건을 포함해 관련 headless 13종 575 PASS. prompt6/6_1/6_2/7_1 smoke, 13_4_family, 13_6_event_leases, 13_9_catchup/time, 14_6_resources, 14_7_animation, 14_8_appearance, 14_9_1_motion을 실행했다. 격리 사본 첫 import에서 폰트 캐시가 없어 기존 러너가 재수입한 후 정상 통과했다. 최종 프로젝트 import, 창 1회 GPU 촬영 검사 및 Main 600프레임에서 Godot 오류·경고 0건. Blender 라인업 렌더는 두 이미지 저장 후 종료 시 미해제 메모리 1블록(0.000023MB)을 보고했다. 모델 생성 및 GLB 내보내기는 정상 종료했다.
+- 정면과 45도 렌더 및 실제 GIF 프레임에서 실루엣과 표정 전환을 확인했다. Main의 강한 조명에서 밝은 얼굴의 눈물 대비가 낮아지고 가까운 촬영에서는 상단 감정 기호 일부가 화면 밖에 걸린다. 실제 플레이 거리에서의 식별성, 카트 가장자리와 넘어짐 중의 겹침은 수동 확인이 필요하다. 기존 Known TODO와 일반 고객 9종, 취객 원본을 유지했다.
+
 ## Prompt 14.9.1 — 취객의 걸음과 표정
 
 14.9의 일반 고객 9종과 취객의 헤어·체형·의상은 승인 상태로 보존했다. 취객 생성기는 기존 리그에서 얼굴 파츠와 Walk·Idle·Blink를 다시 만들고 같은 편집 원본과 GLB로 내보낸다. 표정에는 높이가 다른 윗눈꺼풀, 눈 밑 음영, 미세한 시선 이동, 코와 볼의 홍조, 힘이 풀린 입을 적용했다. [정면](artifacts/prompt14_9_1/compare_front.jpg) · [45도](artifacts/prompt14_9_1/compare_three_quarter.jpg) · [얼굴 확대](artifacts/prompt14_9_1/compare_face.jpg)

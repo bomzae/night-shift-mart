@@ -1,0 +1,10 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://assets/characters/lost_family/child.glb" id="1"]
+[ext_resource type="Script" path="res://scripts/visuals/family_motion.gd" id="2"]
+
+[node name="FamilyMotion" type="Node3D"]
+script = ExtResource("2")
+[node name="NormalCustomer" parent="." instance=ExtResource("1")]
+position = Vector3(0, -0.5, 0)
+rotation = Vector3(0, 3.1415927, 0)
+[node name="BlinkPlayer" type="AnimationPlayer" parent="."]
