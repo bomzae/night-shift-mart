@@ -1,5 +1,28 @@
 # NIGHT SHIFT MART — 아트 방향 검토
 
+### 도둑과 관광객 · Prompt 14.11
+
+[관광객 정면](artifacts/prompt14_11/front.png) · [45도](artifacts/prompt14_11/quarter.png) · [도둑의 절도 전후](artifacts/prompt14_11/thief.png) · [Main 추격](artifacts/prompt14_11/pursuit.gif)
+
+**가족 식별**은 승인된 옷과 머리, 과일 그림이 담당한다. 머리 위의 금색 원과 청록색 마름모는 쓰지 않는다. [두 가족](artifacts/prompt14_11/families.png)의 공통 감정 표현과 [재회 때의 하트](artifacts/prompt14_11/reunited.png)는 상태를 전달한다. 가족의 고유 ID와 외형 열은 별개다.
+
+**도둑**은 일반 고객 9종 중 하나로 입장한다. 표정, 걸음, 눈 깜빡임, 상품 희망 아이콘의 형태까지 일반 고객과 공유한다. 실제 상품을 손에 넣는 순간 작은 동공, 벌어진 입, 올라간 눈썹과 물방울로 표정을 바꾼다. 양손으로 상품을 감싸고 달릴 때 몸통은 앞으로 약 14도 숙이고 머리는 약 7도 되돌린다. 기본 0.84m 보행 주기를 도주 시 1.12m로 늘린다. 접지하는 발과 들어 올리는 발의 높이를 따로 보정한다. 넘어지면 공통 피벗의 기본 자세가 우선한다.
+
+**관광객**은 공통의 활짝 웃는 입과 휴양지 배색을 사용한다. 같은 버스 안에서는 셔츠 색과 머리 윤곽, 소품으로 구분한다. 기존 체형 3종과 6개 인쇄면을 아래 순서로 대응한다.
+
+| 인쇄면 | 공통 프리셋 | 도안과 색 | 장착물 |
+|---|---|---|---|
+| ALOHA | dairy | 청록 바다와 파인애플 | 노란 버킷햇, 백팩 |
+| FIZZ! | paprika | 산호색 라임 탄산 | 꽃, 선글라스 |
+| SLICE | granola | 귤색 바탕과 수박 조각 | 즉석카메라 |
+| SURF | tide | 파란 파도와 돛단배 | 선캡, 백팩 |
+| ICE | lilac | 보랏빛 사선과 레몬 아이스바 | 꽃, 즉석카메라 |
+| COCO | espresso | 짙은 녹색과 코코넛 음료 | 크림색 버킷햇, 선글라스, 숄더백 |
+
+백팩은 인쇄 중심을 유지하고, 카메라와 숄더백은 하단 오른쪽을 비워 그림과 영문이 읽히게 한다. 관광객의 머리 회전은 매장 탐색 중에만 기존 동작 위에 더한다. 상품을 고르거나 계산하고 퇴장할 때는 원래 시선과 자세를 따른다.
+
+제작 폴더는 `assets/characters/visitors/`다. Python과 Pillow로 `prints.py`를 실행하면 512px 정사각형 인쇄면 여섯 개가 3열 2행 텍스처에 들어간다. Blender 백그라운드에서 `resort.py`를 실행하면 편집용 `resort.blend`와 소켓 원점 기준 `resort.glb`를 만든다. `lineup.py`로 공통 고객과 조합한 모습을 확인한다. Godot의 `VisitorParts`는 같은 메시를 공유한다. 얼굴·머리 소품은 HeadMotion에, 체형별 배율을 적용한 카메라는 BodyMotion에 연결한다. 셔츠·소품 변경 시 Blender 라인업과 TouristMotion의 조합표를 함께 확인한다.
+
 ### 미아와 부모 · Prompt 14.10
 
 [정면 라인업](artifacts/prompt14_10/front.png) · [45도 라인업](artifacts/prompt14_10/quarter.png) · [Main의 두 가족](artifacts/prompt14_10/pairs.png)

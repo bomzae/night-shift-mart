@@ -13,7 +13,7 @@ func run_checks() -> void:
 	var thief: ThiefCustomer=thieves.get_children().filter(func(n):return n is ThiefCustomer)[0]
 	var lease_hour: float=day._event_slots[thief.get_instance_id()].hour
 	check(thief.theft_state==ThiefCustomer.TheftState.ENTRY and events.is_empty(),"debug spawn uses anonymous entry with no thief notification")
-	check(thief._mesh.material_override.albedo_color==Color(0.65,0.75,0.85) and thief._mood.text==":)","entry appearance matches ordinary customer")
+	check(thief._mesh is ThiefMotion and CustomerAppearance.PRESETS.has(thief.appearance_preset) and thief._mesh.has_node("NormalCustomer/AnimationPlayer") and not is_instance_valid(thief._mesh.alarm) and thief._wish.visible and thief._mood.text==":)","entry appearance matches ordinary customer")
 	var browsing:=false
 	var pre_theft_loss:=false
 	var theft_banner_displayed:=false

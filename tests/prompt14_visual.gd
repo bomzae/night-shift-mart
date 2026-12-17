@@ -50,7 +50,7 @@ func run_checks() -> void:
 	tourist.set_physics_process(false)
 	root.add_child(tourist)
 	await frames(2)
-	check(tourist._mesh is MeshInstance3D and not (tourist._mesh is CustomerToyVisual), "tourist keeps the existing graybox visual")
+	check(tourist._mesh is TouristMotion and tourist._mesh.has_node("NormalCustomer/AnimationPlayer") and tourist._mesh.find_child("Bucket", true, false) != null, "tourist uses the visitor wardrobe and approved locomotion rig")
 	tourist.queue_free()
 	print("VISUAL14 CHECK complete; normal radius=", body_collision.shape.radius, " height=", body_collision.shape.height, " speed=", ordinary.move_speed)
 	if failures == 0 and DisplayServer.get_name() != "headless":

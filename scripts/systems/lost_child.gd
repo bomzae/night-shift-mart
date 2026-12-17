@@ -8,7 +8,6 @@ var family_style: int
 var family_manager: Node
 var parent_npc: BasicCustomer
 var reunited: bool = false
-var family_symbol: Label3D
 @export var walk_speed: float = 2.3
 @export var follow_distance: float = 0.9
 @export var lateral_offset: float = 0.35

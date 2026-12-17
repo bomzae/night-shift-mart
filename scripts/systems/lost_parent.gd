@@ -6,7 +6,6 @@ var family_style: int
 var _child: LostChild
 var presentation: FamilyMotion
 
-var family_symbol: Label3D
 var reunited: bool = false
 var handoff_ready: bool = false
 var exit_arrived: bool = false

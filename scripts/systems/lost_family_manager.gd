@@ -47,7 +47,7 @@ func spawn_pair() -> LostChild:
 	var parent: LostParent = preload("res://scenes/interactables/lost_parent.tscn").instantiate()
 	child.family_id = _next_id
 	parent.family_id = _next_id
-	# Slot symbols are independent of the wardrobe. Avoid a duplicate even
+	# Avoid assigning the same wardrobe twice, even
 	# when one pair remains in the store through several other reunions.
 	var occupied := []
 	for live in pairs:
@@ -66,10 +66,6 @@ func spawn_pair() -> LostChild:
 	parent.position = parent_at
 	add_child(child)
 	add_child(parent)
-	var symbol := "●" if slot == 0 else "◆"
-	var color := Color.GOLD if slot == 0 else Color.CYAN
-	child.family_symbol = Graybox.sign(child, symbol, Vector3(0, 0.73, 0), color)
-	parent.family_symbol = Graybox.sign(parent, symbol, Vector3(0, 1.98, 0), color)
 	pairs.append({"slot": slot, "child": child, "parent": parent, "reunion_left": -1.0})
 	DayManager.notify_event(self, &"family")
 	return child

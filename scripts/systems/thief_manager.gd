@@ -13,6 +13,7 @@ var last_recovered: GrabbableBody
 var recovery_abort_count: int = 0
 var recovery_returned_value: float = 0
 var _label: Label
+var _appearances := CustomerAppearance.new()
 
 func _ready() -> void:
 	var canvas := CanvasLayer.new()
@@ -77,6 +78,7 @@ func spawn_thief() -> ThiefCustomer:
 				break
 		if not found_clear_entry: return null
 	var thief: ThiefCustomer = preload("res://scenes/interactables/thief_customer.tscn").instantiate()
+	thief.appearance_preset = _appearances.choose({})
 	thief.manager = customers
 	thief.theft_manager = self
 	thief.position = at
@@ -108,23 +110,16 @@ func select_target(thief: ThiefCustomer) -> bool:
 		thief.target_shelf=entry.shelf
 		return true
 	return false
+
 func snapshot(product: GrabbableBody) -> Dictionary:
 	if product.scene_file_path.is_empty(): return {}
-	var settings := {}
-	for property in product.get_property_list():
-		if property.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and property.usage & PROPERTY_USAGE_STORAGE:
-			settings[property.name] = product.get(property.name)
-	for key in ["gravity_scale", "linear_damp", "angular_damp", "collision_layer", "collision_mask", "physics_material_override", "scale"]:
-		settings[key] = product.get(key)
-	return {"product_type": product.product_type, "price": product.price, "weight": product.weight, "source_id": product.get_instance_id(), "scene": product.scene_file_path, "settings": settings}
+	return {"product_type": product.product_type, "price": product.price, "weight": product.weight, "source_id": product.get_instance_id(), "scene": product.scene_file_path}
 
 func recover(thief: ThiefCustomer, _player: PhysicsBody3D, recovery_fallback: bool = false) -> bool:
 	if not thief.capturable(): return false
 	var loot := thief.stolen_item
-	var product: GrabbableBody = load(loot.scene).instantiate()
-	if loot.settings.has("definition"): product.definition = loot.settings.definition
-	for key in loot.settings:
-		if key != "definition": product.set(key, loot.settings[key])
+	var product := thief.target_product
+	if not is_instance_valid(product) or product.get_instance_id() != loot.source_id: return false
 	var query := PhysicsShapeQueryParameters3D.new()
 	var shape := SphereShape3D.new()
 	shape.radius = product.carry_radius
@@ -143,10 +138,8 @@ func recover(thief: ThiefCustomer, _player: PhysicsBody3D, recovery_fallback: bo
 			found = true
 			break
 	if not found:
-		product.free()
 		return false # Do not resolve an event without returning the real goods.
-	get_parent().get_node("Products").add_child(product)
-	product.global_position = location
+	thief.release_goods(get_parent().get_node("Products"), location)
 	last_recovered = product
 	thief.stolen_item.clear()
 	if not recovery_fallback: thieves_caught += 1

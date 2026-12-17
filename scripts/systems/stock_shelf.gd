@@ -116,7 +116,7 @@ func refresh_stock(delta: float) -> void:
 	stock_count = stocked_objects.size()
 
 func stock_eligible(body: GrabbableBody) -> bool:
-	if not is_instance_valid(body) or body.is_queued_for_deletion() or body.get_meta("sold", false):
+	if not is_instance_valid(body) or body.is_queued_for_deletion() or body.get_meta("sold", false) or body.get_meta("stolen", false):
 		return false
 	var local := to_local(body.global_position)
 	return body.product_type == accepted_type and not is_instance_valid(body.holder) and absf(local.x) <= 1.4 and absf(local.z) <= 0.7 and local.y >= 0.65 + tier_height and local.y <= 0.65 + tier_height + tier_clearance and body.linear_velocity.length() <= max_stock_speed and body.angular_velocity.length() <= max_stock_spin

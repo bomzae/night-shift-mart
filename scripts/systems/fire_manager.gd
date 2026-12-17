@@ -107,7 +107,12 @@ func _physics_process(delta: float) -> void:
 				if not _burnable(body) or body.global_position.distance_to(fire.global_position) > spread_distance: continue
 				if visible_between(fire.global_position + Vector3.UP * 0.5, body.global_position, [body.get_rid()]): candidates[body] = true
 	for body in _heat.keys():
-		if not is_instance_valid(body) or body.is_queued_for_deletion(): _heat.erase(body)
+		if not is_instance_valid(body) or body.is_queued_for_deletion():
+			_heat.erase(body)
+		elif body.get_meta("stolen", false):
+			_heat.erase(body)
+			var feedback := body.get_node_or_null("BurnFeedback") as Label3D
+			if feedback: feedback.hide()
 	for body in _heat:
 		if is_instance_valid(body) and not exposure.has(body):
 			var mark: Label3D = body.get_node_or_null("BurnFeedback")
@@ -134,7 +139,7 @@ func _physics_process(delta: float) -> void:
 				if create_fire(body.global_position, [body.get_rid()]) != null: break
 
 func _burnable(body: Node) -> bool:
-	return is_instance_valid(body) and body is GrabbableBody and body.flammable and body.product_type != &"" and not body.is_queued_for_deletion() and not body.get_meta("broken", false) and not body.get_meta("sold", false)
+	return is_instance_valid(body) and body is GrabbableBody and body.flammable and body.product_type != &"" and not body.is_queued_for_deletion() and not body.get_meta("broken", false) and not body.get_meta("sold", false) and not body.get_meta("stolen", false)
 
 func _react(body: PhysicsBody3D, fire: FireZone) -> void:
 	var reaction = body.get("fire_reaction")

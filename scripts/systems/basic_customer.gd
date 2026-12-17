@@ -67,7 +67,9 @@ func _ready() -> void:
 	collision.shape = capsule
 	collision.position.y = 0.825
 	add_child(collision)
-	var use_customer_model: bool = visual_scene != null and not get_meta("tourist", false)
+	if get_meta("tourist", false):
+		visual_scene = preload("res://scenes/characters/tourist_visual.tscn")
+	var use_customer_model := visual_scene != null
 	if use_customer_model:
 		_mesh = visual_scene.instantiate() as Node3D
 		_normal_motion = _mesh as NormalCustomerMotion
@@ -97,21 +99,7 @@ func _ready() -> void:
 	_mood.pixel_size = 0.005
 	# Colored miniature product silhouettes: no inventory bodies or grabbed goods.
 	for i in range(purchase_types.size()):
-		var icon := MeshInstance3D.new()
-		var type := purchase_types[i]
-		var definition := ProductCatalog.find(type)
-		if definition != null:
-			icon.mesh = definition.mesh()
-			icon.scale = Vector3.ONE * (0.2 / maxf(definition.size.x, maxf(definition.size.y, definition.size.z)))
-		else:
-			var box := BoxMesh.new()
-			box.size = Vector3(0.2, 0.16, 0.12)
-			icon.mesh = box
-		var color := StandardMaterial3D.new()
-		color.albedo_color = manager.product_color(type)
-		icon.material_override = color
-		icon.position = Vector3((i - (purchase_types.size() - 1) * 0.5) * 0.25, 1.87, 0)
-		add_child(icon)
+		var icon := _purchase_icon(purchase_types[i], i, purchase_types.size())
 		var picked := Graybox.sign(self, "✓", icon.position + Vector3(0, 0.23, 0), Color.LIME_GREEN)
 		picked.pixel_size = 0.005
 		picked.visible = false
@@ -132,6 +120,23 @@ func _ready() -> void:
 	if _normal_motion != null:
 		knockdown.started.connect(_normal_motion.rest_for_knockdown)
 	fire_reaction.setup(self)
+
+func _purchase_icon(type: StringName, i: int, count: int) -> MeshInstance3D:
+	var icon := MeshInstance3D.new()
+	var definition := ProductCatalog.find(type)
+	if definition != null:
+		icon.mesh = definition.mesh()
+		icon.scale = Vector3.ONE * (0.2 / maxf(definition.size.x, maxf(definition.size.y, definition.size.z)))
+	else:
+		var box := BoxMesh.new()
+		box.size = Vector3(0.2, 0.16, 0.12)
+		icon.mesh = box
+	var color := StandardMaterial3D.new()
+	color.albedo_color = manager.product_color(type)
+	icon.material_override = color
+	icon.position = Vector3((i - (count - 1) * 0.5) * 0.25, 1.87, 0)
+	add_child(icon)
+	return icon
 
 func _physics_process(delta: float) -> void:
 	fire_reaction.tick(delta)

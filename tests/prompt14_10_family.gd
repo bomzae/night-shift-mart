@@ -28,7 +28,12 @@ func run_checks() -> void:
 	var parent := child.parent_npc as LostParent
 	for actor in [child,other]:
 		var adult: LostParent = actor.parent_npc
-		check(actor.family_id == adult.family_id and actor.presentation.column == adult.presentation.column and actor.family_symbol.text == adult.family_symbol.text,"ID, symbol and artwork agree")
+		check(actor.family_id == adult.family_id and actor.presentation.column == adult.presentation.column,"ID and artwork agree")
+		for member in [actor,adult]:
+			var markers := 0
+			for sign_node: Label3D in member.find_children("*", "Label3D", true, false):
+				if sign_node.text in ["●", "◆"]: markers += 1
+			check(markers == 0, "No overhead family marker")
 		for figure: FamilyMotion in [actor.presentation,adult.presentation]:
 			check(figure.searching.visible and not figure.relieved.visible and figure.find_children("*","CollisionObject3D",true,false).is_empty(),"Searching expression and visual-only rig")
 			var print_found := false

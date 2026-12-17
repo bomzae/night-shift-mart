@@ -13,7 +13,9 @@ var target_shelf: StockShelf
 var stolen_item: Dictionary = {}
 var _steal_left: float = 0
 var _capture_left: float = 0
-var loot_icon: MeshInstance3D
+var _wish: MeshInstance3D
+var _mesh_scale: Vector3
+var _product_mode: ProcessMode
 var browse_point := Vector3.ZERO
 var browsing_visits: int = 0
 var target_retries: int = 0
@@ -23,6 +25,8 @@ func _ready() -> void:
 	state = State.EXIT # Reuse waypoint walking without purchase/queue logic.
 	super._ready()
 	add_to_group("thieves")
+	if is_instance_valid(target_product):
+		_wish = _purchase_icon(target_product.product_type, 0, 1)
 	update_mood()
 
 func _physics_process(delta: float) -> void:
@@ -82,6 +86,8 @@ func approach_target() -> void:
 			leave_empty()
 			return
 		target_retries += 1
+		if _wish: _wish.free()
+		_wish = _purchase_icon(target_product.product_type, 0, 1)
 	var point: int=target_shelf.reserve_shopping_point(self,target_product.global_position)
 	if point<0:
 		leave_empty()
@@ -99,25 +105,43 @@ func steal() -> void:
 	if stolen_item.is_empty():
 		leave_empty()
 		return
-	loot_icon = MeshInstance3D.new()
-	loot_icon.mesh = target_product.get_node("Mesh").mesh
-	loot_icon.material_override = target_product.get_node("Mesh").material_override
-	loot_icon.scale = Vector3.ONE * 0.45
-	loot_icon.position = Vector3(0, 1.95, 0)
-	add_child(loot_icon)
+	# Exclusive ownership until recovery or exit. Removing the rigid body from
+	# physics keeps it out of queries, impacts and held-object interactions.
+	if _wish: _wish.hide()
+	var item := target_product.get_node("Mesh") as MeshInstance3D
+	_mesh_scale = item.scale
+	_product_mode = target_product.process_mode
 	target_product.set_meta("stolen", true)
-	target_product.hide()
-	target_product.queue_free() # Existing sale/fire validation rejects queued nodes.
+	target_product.remove_from_group("grabbable")
+	target_product.linear_velocity = Vector3.ZERO
+	target_product.angular_velocity = Vector3.ZERO
+	target_product.process_mode = PROCESS_MODE_DISABLED
+	var size := item.get_aabb().size * _mesh_scale
+	item.scale *= minf(1.0, 0.36 / size[size.max_axis_index()])
+	var socket := (_mesh as ThiefMotion).embrace(item.get_aabb().size * item.scale)
+	target_product.reparent(socket, false)
+	target_product.transform = Transform3D.IDENTITY
 	target_shelf.refresh_stock(0)
 	target_shelf.release_shopping_point(self)
 	theft_state = TheftState.ESCAPING
-	_mesh.material_override.albedo_color = Color(0.42, 0.46, 0.53)
 	update_mood()
 	DayManager.notify_event(self, &"thief") # Only a successful physical pickup reveals the event.
 	move_speed = escape_speed
 	start_exit()
 
+func release_goods(products: Node, location: Vector3) -> void:
+	target_product.reparent(products, false)
+	target_product.global_transform = Transform3D(Basis.IDENTITY, location)
+	target_product.get_node("Mesh").scale = _mesh_scale
+	target_product.remove_meta("stolen")
+	target_product.add_to_group("grabbable")
+	target_product.mass = target_product.weight
+	target_product.process_mode = _product_mode
+	target_product.sleeping = false
+	(_mesh as ThiefMotion).release_goods()
+
 func leave_empty() -> void:
+	if _wish: _wish.hide()
 	if is_instance_valid(target_shelf): target_shelf.release_shopping_point(self)
 	theft_state = TheftState.LEAVING
 	start_exit()
@@ -145,7 +169,6 @@ func capture(player_body: CharacterBody3D) -> bool:
 	fire_reaction.remaining = 0
 	fire_reaction.cooldown_left = capture_feedback_time + 1
 	fire_reaction.tick(0)
-	if is_instance_valid(loot_icon): loot_icon.hide()
 	update_mood()
 	return true
 

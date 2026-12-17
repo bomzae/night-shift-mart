@@ -28,12 +28,12 @@ func run_checks() -> void:
 	var parent: LostParent = families.pairs[0].parent
 	check(child is CarryableCharacter and parent is BasicCustomer, "reuses character carry and basic customer base")
 	check(child.family_id == parent.family_id and child.parent_npc == parent, "family identity connected")
-	check(child.family_symbol.text == parent.family_symbol.text and child.family_symbol.modulate == parent.family_symbol.modulate, "matching color and shape on both characters")
+	check(child.presentation.column == parent.presentation.column, "matching family prints on both characters")
 	check(child.global_position.distance_to(parent.global_position) > 6, "pair spawns separated inside store")
 	check(manager.queue.is_empty() and manager.customers.is_empty(), "event actors never join shopping manager or queue")
 	var other: LostChild = families.spawn_pair()
 	check(other != null and other.family_id != child.family_id, "second pair has unique family id")
-	check(other.family_symbol.text != child.family_symbol.text, "simultaneous pairs have distinct symbols")
+	check(other.presentation.column != child.presentation.column and other.presentation.column == other.parent_npc.presentation.column, "simultaneous pairs have distinct matching outfits")
 	check(families.spawn_pair() == null, "two event cap enforced")
 	var idle := child.global_position
 	await frames(120)
