@@ -1,5 +1,30 @@
 # NIGHT SHIFT MART — 아트 방향 검토
 
+### 플레이어와 직원 유니폼 · Prompt 14.12
+
+[정면](artifacts/prompt14_12/front.png) · [45도](artifacts/prompt14_12/quarter.png) · [측면](artifacts/prompt14_12/side.png) · [후면](artifacts/prompt14_12/rear.png) · [일반 고객과 비교](artifacts/prompt14_12/comparison.png) · [매장 조명](artifacts/prompt14_12/godot_team.png)
+
+직원은 Direction B의 넓은 얼굴과 짧은 팔다리, 낮은 신발을 공유한다. 멀리서는 남색 앞치마와 크림색 반팔, 뒤의 두 어깨끈과 허리 매듭으로 구별한다. 가까이서는 바구니 안의 초승달과 별, NIGHT SHIFT MART 인쇄, STAFF 명찰과 주머니 속 연필을 읽을 수 있다. 작업화에는 미끄럼 방지 밑창을 연상시키는 두꺼운 황갈색 배색을 썼다. 유니폼이나 신발은 물리 특성을 갖지 않는다.
+
+| Staff의 staff_style | 공통 외형 | 특징 | 소맷단과 신발 강조색 |
+|---|---|---|---|
+| 0 Orange · Main 기본 | approved | 옆으로 넘긴 머리와 기본 얼굴 | 주황 #FF8426 |
+| 1 Coral | paprika | 묶은 머리와 안경 | 코럴 #F65356 |
+| 2 Honey | granola | 곱슬머리와 주근깨 | 꿀색 #FFBE34 |
+| 3 Mint | dairy | 짧은 머리와 눈썹 | 민트 #29C4BF |
+
+**제작과 조립**
+
+[직원 원본](assets/characters/staff/staff.blend)은 네 프리셋의 착장 예시와 손·소매 원본을 포함한다. 공통 성인 체형 3개를 사용한다. [인쇄 스크립트](assets/characters/staff/print_uniform.py)를 Python과 Pillow로 실행하면 기존 카페24 써라운드로 1024×512 UV 이미지를 만든다. 왼쪽은 로고, 오른쪽은 명찰이다. [Blender 생성 스크립트](assets/characters/staff/build_staff.py)는 Blender 5.3의 background 모드에서 실행한다. 네 벌의 전신을 각각 내보내는 비용을 피하기 위해 [staff.glb](assets/characters/staff/staff.glb)에 Uniform, Welcome, Sleeve, Grip만 넣었다. Blender 색 견본은 palette와 looks, 실행 중 배색과 파츠 대응은 [StaffUniform](scripts/visuals/staff_uniform.gd)에서 관리한다. 브랜드 색을 바꿀 때 인쇄 원색, Blender 견본과 런타임 강조색을 함께 대조한다.
+
+**시점과 동작**
+
+[Staff](scenes/characters/staff_visual.tscn)는 공통 고객 리그를 상속한다. BodyMotion에는 체형에 맞춘 앞치마, HeadMotion에는 웃는 입을 단다. 기존 눈과 Blink, Idle, Walk를 공유한다. 실제 수평 변위에서 발판 이동을 빼고 속도에 맞춰 보행 주기당 거리를 0.84~1.76m로 바꾼다. 발목은 이동 방향과 지지 구간을 기준으로 보정한다. 낮은 자세에서는 엉덩이를 뒤로 빼고 몸을 접어 팔과 턱을 든다. 넘어질 때는 기본 자세로 돌아가 기존 낙상 진행도를 따르고, Downed에서는 눈을 감는다.
+
+전신은 렌더 레이어 19, 카메라용 손과 소매는 20이다. 로컬 카메라는 19를 제외한다. 같은 월드를 동시에 관찰하는 외부 카메라는 20을 제외한다. 이 규약은 현재 로컬 한 명과 외부 관찰용이다. 향후 복수 시점에서는 자기 몸만 가리는 소유자별 가시성 처리가 필요하다.
+
+[1인칭](artifacts/prompt14_12/first_person.mp4)에서는 손을 상품 표면과 손잡이의 화면상 위치로 보낸다. 카메라에 가까운 파츠에는 고정된 부드러운 명암을 써서 손가락 면과 소맷단이 하얗게 날아가지 않게 했다. [외부 시점](artifacts/prompt14_12/handling.mp4)에서는 승인된 팔 길이를 유지하고 실제 물체 쪽으로 어깨와 손을 뻗는다. 1.7m 거리에서 물체가 손보다 앞에 보이는 간격은 남는다. 물체를 손으로 당기거나 시점별로 별도 복제하지 않는다.
+
 ### 도둑과 관광객 · Prompt 14.11
 
 [관광객 정면](artifacts/prompt14_11/front.png) · [45도](artifacts/prompt14_11/quarter.png) · [도둑의 절도 전후](artifacts/prompt14_11/thief.png) · [Main 추격](artifacts/prompt14_11/pursuit.gif)

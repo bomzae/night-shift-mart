@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_controller"]
 [ext_resource type="Script" path="res://scripts/interaction/player_interaction.gd" id="2_interaction"]
+[ext_resource type="PackedScene" path="res://scenes/characters/staff_visual.tscn" id="3_staff"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_shape"]
 radius = 0.35
@@ -36,6 +37,7 @@ shape = SubResource("Capsule_shape")
 
 [node name="Body" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.9, 0)
+visible = false
 mesh = SubResource("Capsule_mesh")
 cast_shadow = 3
 
@@ -46,6 +48,7 @@ position = Vector3(0, 1.6, 0)
 current = true
 fov = 75.0
 near = 0.05
+cull_mask = 786431
 
 [node name="Interaction" type="Node" parent="."]
 script = ExtResource("2_interaction")
@@ -89,3 +92,5 @@ theme_override_styles/background = SubResource("Charge_background")
 theme_override_styles/fill = SubResource("Charge_fill")
 step = 0.001
 show_percentage = false
+
+[node name="Staff" parent="." instance=ExtResource("3_staff")]

@@ -1,6 +1,8 @@
 extends Node
 ## Input/selection and tuning; the object owns physical carry and impact behavior.
 
+signal thrown
+
 @export_range(0.5, 5.0) var grab_distance: float = 2.8
 const STRONG_FONT: Font = preload("res://assets/fonts/Pretendard-SemiBold.otf")
 @export_range(0.8, 3.0) var hold_distance: float = 1.7
@@ -289,6 +291,7 @@ func throw_held(charge: float) -> void:
 	var object := held_object
 	held_object = null
 	cancel_charge()
+	thrown.emit()
 	if object is ShoppingCart:
 		object.launch_cart(-camera.global_basis.z, throw_multiplier(charge), charge, self)
 		return
