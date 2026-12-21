@@ -120,7 +120,15 @@ func _physics_process(delta: float) -> void:
 	_armed_seconds = maxf(0.0, _armed_seconds - delta)
 	if not is_instance_valid(holder) and is_instance_valid(_ignored_player):
 		var offset := global_position - (_ignored_player.global_position + Vector3.UP * 0.9)
-		if Vector2(offset.x, offset.z).length() > carry_radius + 0.4 or absf(offset.y) > carry_radius + 0.9:
+		# A carried box can already clear the player while its conservative
+		# corner sphere still overlaps. Use the actual separating axis.
+		var radial := offset.slide(Vector3.UP)
+		var support := carry_radius
+		var shape := get_node_or_null("CollisionShape3D") as CollisionShape3D
+		if shape and shape.shape is BoxShape3D:
+			var axis := radial.normalized()
+			support = (shape.global_basis.transposed()*axis).abs().dot(shape.shape.size*.5) - axis.dot(shape.global_position-global_position)
+		if radial.length() > support + 0.4 or absf(offset.y) > carry_radius + 0.9:
 			remove_collision_exception_with(_ignored_player)
 			_ignored_player = null
 

@@ -79,8 +79,8 @@ func check_styles() -> void:
 	for part in staff.find_children("*","MeshInstance3D",true,false):
 		isolated = isolated and part.layers == 1<<18
 	check(isolated and is_equal_approx(player.get_node("CollisionShape3D").shape.height,1.8) and
-		is_equal_approx(player.move_speed,5.0) and is_equal_approx(interaction.hold_distance,1.7),
-		"all body meshes external only, player motor and hold range unchanged")
+		is_equal_approx(player.move_speed,5.0) and is_equal_approx(interaction.grab_distance,2.8),
+		"all body meshes external only, player motor and acquisition range unchanged")
 
 func shot(key: String, frame: int, local := false) -> void:
 	if not film or frame%3!=0: return

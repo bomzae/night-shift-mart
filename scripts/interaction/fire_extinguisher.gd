@@ -99,10 +99,17 @@ func clear_path(from: Vector3, to: Vector3, excluded: Array[RID]) -> bool:
 
 func _update_label() -> void:
 	$Label.text = "[F]  %.0f%%" % capacity
+	$Label.pixel_size = .00145 if is_instance_valid(holder) else .004
 	$Label.modulate = Color.WHITE if capacity > 0 else Color.GRAY
+
+func begin_carry(controller: Node, player: PhysicsBody3D) -> bool:
+	if not super.begin_carry(controller,player): return false
+	_update_label()
+	return true
 
 func end_carry() -> void:
 	super.end_carry()
+	_update_label()
 	spraying = false
 	if is_instance_valid(_spray): _spray.visible = false
 

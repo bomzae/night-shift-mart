@@ -80,7 +80,9 @@ func actual_hit(object_name: String, target_name: String) -> Dictionary:
 	await fresh_room()
 	var body: GrabbableBody = fixtures.get_node(object_name)
 	var target: CharacterBody3D = fixtures.get_node(target_name)
-	player.global_position = Vector3(target.global_position.x, 0, -0.5)
+	# Keep the original 2.8 m release-to-target flight for a tap.
+	# The former 1.7 m prop position is now ~0.78 m from the carrier.
+	player.global_position = Vector3(target.global_position.x, 0, -1.42)
 	await place(body, player.global_position + Vector3(0, 1.6, -1.5))
 	await press("grab")
 	check(interaction.held_object == body, "prepare impact: " + object_name + " -> " + target_name)

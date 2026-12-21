@@ -1,0 +1,15 @@
+{
+  "hair": ["Swoop", "Buns", "Wave", "Bob", "Spike", "Tail"],
+  "hair_color": ["572b39","29263a","8c4231","e4a451","815273","42727b"],
+  "skin": ["f2ad80","e7a275","995e46","ca875c","85473b","ffcb9c"],
+  "face": ["Welcome","Grin","Sunny","Chirp"],
+  "hat": ["None","Cap","Beanie","Kerchief","Paper"],
+  "detail": ["None","Round","Square","Patch"],
+  "accent": ["ff8129","ee4965","ffbb29","13bbaa","5993f4","ab76e7"],
+  "presets": [
+    [0,0,0,0,1,0,0],
+    [1,1,1,1,3,1,1],
+    [2,2,2,2,2,3,2],
+    [3,4,3,3,4,2,3]
+  ]
+}

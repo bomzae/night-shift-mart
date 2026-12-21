@@ -1,6 +1,26 @@
 # NIGHT SHIFT MART — 아트 방향 검토
 
-### 플레이어와 직원 유니폼 · Prompt 14.12
+### 직원 외형과 파지 기준 · Prompt 14.12.1
+
+[유니폼 전후](artifacts/prompt14_12_1/before_after.png) · [고객과 직원](artifacts/prompt14_12_1/comparison.png) · [정면](artifacts/prompt14_12_1/front.png) · [45도](artifacts/prompt14_12_1/quarter.png) · [측면](artifacts/prompt14_12_1/side.png) · [후면](artifacts/prompt14_12_1/rear.png) · [게임 조합 12종](artifacts/prompt14_12_1/wardrobe.png)
+
+직원은 넓은 남색 작업 앞치마 한가운데 초승달과 장바구니를 합친 심볼 하나를 쓴다. 옷에는 글자, 명찰, 펜, 작은 단추를 넣지 않는다. 등과 반팔의 넓은 색면을 장갑과 연결하고 어두운 소맷단과 두꺼운 작업화 앞코로 구분한다. 고객과 같은 머리 비례, 얼굴과 발목 피벗을 사용한다. 기존 고객 및 이벤트 캐릭터의 의상과 인쇄 규칙은 유지한다.
+
+| 프리셋 | 강조색 | 헤어와 머리 장식 | 얼굴 장식 |
+|---|---|---|---|
+| 1 | 오렌지 | 옆으로 넘긴 머리와 캡 | 없음 |
+| 2 | 코럴 | 양 갈래 번과 두건 | 둥근 안경 |
+| 3 | 허니 | 웨이브와 비니 | 반창고 |
+| 4 | 민트 | 단발과 종이모자 | 사각 안경 |
+
+**조합과 제작**
+
+- [직원 옷장](scenes/characters/staff_preview.tscn)을 F6으로 실행한다. 좌우 버튼과 드래그로 회전하고 프리셋을 고르거나 개별 항목을 바꾼다. ‘랜덤 조합’은 현재 기본 체형을 유지하고, ‘기본값 복원’은 해당 프리셋을 다시 불러온다. ‘저장하고 적용’을 누르면 다음 Main 시작부터 선택이 유지된다. [화면](artifacts/prompt14_12_1/preview.png)
+- [카탈로그](assets/characters/staff/wardrobe.json)의 base는 프리셋과 기본 체형의 인덱스다. hair, hair_color, skin, face, hat, detail, accent는 독립적인 정수 ID다. 버전 1에서는 항목 순서를 보존하고 끝에만 추가한다. 머리 6종, 머리색 6색, 피부 6색, 표정 4종, 머리 장식 5가지와 얼굴 장식 4가지(각각 미착용 포함), 강조색 6색을 조합한다. 색상은 메시를 공유하고 재질 슬롯에서 바꾼다.
+- [심볼 생성](assets/characters/staff/print_uniform.py) 후 Blender 5.3에서 [파츠 생성](assets/characters/staff/build_staff.py)을 실행한다. [원본](assets/characters/staff/staff.blend)에 네 착장 예시를 두고, 게임에서는 [공용 GLB](assets/characters/staff/staff.glb)에서 선택한 메시만 조립한다. 머리 장식이 있으면 각 머리의 낮은 Fit 버전을 쓴다. 헤어와 얼굴은 HeadMotion, 앞치마는 BodyMotion, 장갑은 WristL/R, 작업화는 AnkleL/R에 결합한다.
+- 전신은 레이어 19, 1인칭은 20이다. [동기화 영상](artifacts/prompt14_12_1/carry_sync.mp4)처럼 양쪽 시점에서 같은 물리 물체를 사용한다. 장갑은 물체의 현재 자세와 표면을 보고 맞춘다. 팔 길이는 고정하고 어깨의 이동은 최대 11.6cm로 제한한다. 매대 안쪽 목표, 지연되는 물리 물체, 스윙을 따라 팔을 늘리지 않는다.
+
+### 이전 직원 유니폼 기록 · Prompt 14.12
 
 [정면](artifacts/prompt14_12/front.png) · [45도](artifacts/prompt14_12/quarter.png) · [측면](artifacts/prompt14_12/side.png) · [후면](artifacts/prompt14_12/rear.png) · [일반 고객과 비교](artifacts/prompt14_12/comparison.png) · [매장 조명](artifacts/prompt14_12/godot_team.png)
 

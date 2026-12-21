@@ -10,7 +10,7 @@ var _clock := 0.0
 var _last_size := [.79,.79]
 const LIGHT := preload("res://scripts/visuals/staff_sleeve.gdshader")
 
-func setup(camera: Camera3D, style: int) -> void:
+func setup(camera: Camera3D, style: Dictionary) -> void:
 	name = "WorkSleeves"
 	# A shallow view model inside the capsule keeps sleeves clear of walls.
 	# Scale around the eye, preserving every projected contact.
@@ -40,20 +40,32 @@ static func _contact(item: RigidBody3D, side: float, eye: Basis) -> Vector3:
 	if item is ShoppingCart:
 		var handle := item.get_node("Handle") as Node3D
 		var sign_x := signf(handle.global_basis.x.dot(eye.x))
-		return handle.to_global(Vector3(side * sign_x * .42, .035, .0))
+		return handle.to_global(Vector3(side * sign_x * .30, .063, .077))
 	if item is WeaponBody:
-		return item.to_global(Vector3(0,0,item.weapon.shaft_size.z * (.35 if side>0 else .095)))
+		return item.to_global(Vector3(0,0,item.weapon.shaft_size.z * (.365 if side>0 else .246)))
 	if item is Mop:
-		return item.to_global(Vector3(0,.24 if side>0 else -.24,0))
+		return item.to_global(Vector3(0,.15 if side>0 else -.12,0))
 	if item is FireExtinguisher:
-		return item.to_global(Vector3(.04,.295,-.035) if side>0 else Vector3(-.15,-.10,.065))
+		return item.to_global(Vector3(.108,.18,.131) if side>0 else Vector3(-.128,.103,.114))
 	var mesh := item.get_node_or_null("Mesh") as MeshInstance3D
 	if not mesh:
 		return item.global_position + eye * Vector3(side*.21,-.12,.1)
 	var bounds := mesh.get_aabb()
 	# Intersect a palm direction with a rotated package in its own coordinates.
 	var extent := (bounds.size*.5).max(Vector3.ONE*.001)
-	var ray := mesh.global_basis.inverse() * (eye * Vector3(side,-.26,.34))
+	# Find two grips on the near face. On wide boxes the palms cradle
+	# the base from behind rather than reaching around the far corners.
+	var side_dir := eye.x.slide(Vector3.UP).normalized()
+	var back := side_dir.cross(Vector3.UP)
+	var ray := mesh.global_basis.inverse() * (side_dir*side*1.00 + back*.70 - Vector3.UP*.19)
+	if mesh.mesh is BoxMesh:
+		if extent.length() < .4:
+			var scaled := ray / extent
+			return mesh.to_global(bounds.get_center()+ray/scaled.abs()[scaled.abs().max_axis_index()])
+		var point := side_dir * side * .25 + back * .68 + Vector3.UP*extent.y*.61
+		var local := mesh.global_basis.inverse() * point
+		return mesh.to_global(bounds.get_center()+local.clamp(-extent,extent))
+	ray.y = .32 if mesh.mesh is SphereMesh else .15
 	var unit := ray / extent
 	var divisor := unit.abs()[unit.abs().max_axis_index()]
 	if mesh.mesh is SphereMesh:
@@ -71,7 +83,7 @@ func update_pose(delta: float, item: RigidBody3D, reach: float, throw_beat: floa
 	for i in 2:
 		var side := -1.0 if i==0 else 1.0
 		var sway := side * sin(cycle * TAU) * clampf(speed / 5.0,0,1)
-		var rest := Vector3(side*.405,-.372+.009*sin(3*_clock)+.024*sway,-.632-.045*sway)
+		var rest := Vector3(side*.425,-.359+.009*sin(3*_clock)+.024*sway,-.632-.045*sway)
 		var size := .79
 		var point := rest
 		var contact := is_instance_valid(item)
@@ -80,11 +92,11 @@ func update_pose(delta: float, item: RigidBody3D, reach: float, throw_beat: floa
 			contacts[i] = _contact(item,side,camera.global_basis)
 			var local := camera.to_local(contacts[i])
 			# Keep the palm edge on the line of sight to its grip. The model is
-			# closer than a product at 1.7 m. Neither the camera nor item moves.
-			var depth := clampf(-local.z * .76,.16,.68)
+			# closer than the physical prop. Neither the camera nor item moves.
+			var depth := clampf(-local.z * .98,.32,.66)
 			var projected := local * depth / maxf(.09,-local.z)
 			var active_size := .53 * depth/.68
-			var offset := Vector3(side*.071,-.029,.0)
+			var offset := Vector3(side*.053,-.016,.0)
 			if item is ShoppingCart: offset = Vector3(0,.016,0)
 			elif item is WeaponBody:
 				# The shaft can project almost end-on. Keep knuckles on opposite
@@ -108,7 +120,7 @@ func update_pose(delta: float, item: RigidBody3D, reach: float, throw_beat: floa
 		point += Vector3(side*.04,-.45,.02)*fall
 		point += Vector3(side*.08,.055,-.16)*throw_beat
 		# Raise the cuff when charging. The fingertips stay at the grip.
-		var base := Vector3(side*(.49+.07*charge)+.29*arc,-.66+.06*charge-.24*fall+.13*side*arc,-.31)
+		var base := Vector3(side*(.55+.07*charge)+.29*arc,-.64+.06*charge-.24*fall+.13*side*arc,-.31)
 		if item is FireExtinguisher and item.spraying:
 			base.y += .023*sin(31*_clock)
 		var axis := (point-base).normalized()

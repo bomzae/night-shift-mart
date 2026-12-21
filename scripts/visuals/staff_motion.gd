@@ -1,7 +1,11 @@
 class_name StaffMotion
 extends NormalCustomerMotion
 ## One rig per employee. Only the local camera sees its separate grips.
-@export_enum("Orange", "Coral", "Honey", "Mint") var staff_style := 0
+@export_enum("Saved:-1", "Orange:0", "Coral:1", "Honey:2", "Mint:3") var staff_style := -1
+var appearance: Dictionary
+var _mitts: Array[MeshInstance3D] = []
+var _samples: Array[PackedVector3Array] = []
+var _sockets: Array[Vector3] = []
 
 @onready var actor: CharacterBody3D = get_parent()
 @onready var use: Node = actor.get_node("Interaction")
@@ -29,14 +33,22 @@ var _feet: Array[Node3D] = []
 var _arms: Array[Node3D] = []
 
 func _ready() -> void:
-	appearance_preset = StaffUniform.STYLES[staff_style]
+	appearance = StaffUniform.read_style() if staff_style<0 else StaffUniform.preset(staff_style)
 	super._ready()
-	StaffUniform.dress($NormalCustomer,staff_style)
+	appearance_preset = StaffUniform.STYLES[appearance.base]
+	StaffUniform.dress($NormalCustomer,appearance)
 	for side in ["L","R"]:
 		_hips.append(pelvis.get_node("Hip"+side))
 		_feet.append(_hips.back().get_node("Ankle"+side))
 		_arms.append(torso.get_node("Shoulder"+side))
-	hands.setup(use.camera,staff_style)
+		_sockets.append(_arms.back().position)
+		var mitt := _arms.back().find_child(side+" Hand",true,false) as MeshInstance3D
+		_mitts.append(mitt)
+		var vertices := PackedVector3Array()
+		for index in mitt.mesh.get_surface_count():
+			vertices.append_array(mitt.mesh.surface_get_arrays(index)[Mesh.ARRAY_VERTEX])
+		_samples.append(vertices)
+	hands.setup(use.camera,appearance)
 	use.thrown.connect(_on_throw)
 	process_physics_priority = 30
 
@@ -80,11 +92,15 @@ func _physics_process(delta: float) -> void:
 	var held := use.held_object as RigidBody3D
 	if held is WeaponBody and held.swinging():
 		_swing = held.motion_pose().origin.x - .25
-	elif held is ShoppingCart:
-		pitch += .16 * _reach
-	elif held is FireExtinguisher and held.spraying:
-		pitch -= .08
-	var fold := lerpf(pitch,1.34,_crouch)
+	if held and not held is CarryableCharacter:
+		pitch = lerpf(pitch,.595 if held is ShoppingCart else .133,_reach)
+		if held is ShoppingCart:
+			# Let the carrier follow the real handle during acceleration.
+			var lean := clampf(-actor.to_local(held.global_position).z-2.10,-.14,.07)
+			pelvis.position.z += (.224+lean+.19*_crouch)*_reach
+	if held is FireExtinguisher and held.spraying:
+		pitch -= .025
+	var fold := lerpf(pitch,.92 if held is ShoppingCart else 1.34,_crouch)
 	torso.rotation.y += -.52*_swing
 	torso.rotation.x = fold
 	torso.position.y = 0
@@ -151,15 +167,21 @@ func _arms_pose(delta: float, run: float, fold: float) -> void:
 	for i in 2:
 		var arm := _arms[i]
 		var sign_x := -1.0 if i==0 else 1.0
-		var neutral := Vector3(.12*sign_x,-.37,.045+.022*sign_x).normalized()
+		arm.position = _sockets[i]
+		# Shoulder-to-glove centre on the original rigid wrist.
+		var wrist := arm.get_node("Wrist"+("L" if i==0 else "R")) as Node3D
+		var rest := wrist.position + Vector3(.022*sign_x,-.107,.018)
 		var pitch := lerpf(arm.rotation.x*(1+1.25*run)-fold,.21,_crouch)
 		var pose := Basis(Vector3.BACK,.31*sign_x*_crouch)*Basis(Vector3.RIGHT,pitch)
 		if _air: pose = Basis(Vector3.BACK,.53*sign_x)*pose
 		if holding:
 			var target := StaffHands._contact(item,-sign_x,use.camera.global_basis)
-			var aim := (torso.to_local(target)-arm.position).normalized()
-			aim.x = lerpf(aim.x,sign_x*.16,.45) - .71*_swing
-			if item is FireExtinguisher and item.spraying: aim.y += .09
+			var line := torso.to_local(target)-arm.position
+			var aim := line.normalized()
+			# A small scapular shift takes up residual reach. The arm stays rigid.
+			var shift := clampf(line.length() - .131 - rest.length(),-.075,.086)
+			arm.position += aim * shift * _reach
+			if item is WeaponBody: aim.x -= .23*_swing
 			# Raise the forearm target when reaching down from a low stance.
 			var world_aim := torso.global_basis * aim
 			world_aim.y = maxf(world_aim.y,lerpf(-1,-.34,_crouch))
@@ -168,10 +190,48 @@ func _arms_pose(delta: float, run: float, fold: float) -> void:
 		var reach := maxf(_reach,beat)
 		if reach > 0:
 			var forward: Vector3 = _last_aim[i]
-			forward.y += beat*.46 - float(use.charge_ratio)*.22
-			var hold := Quaternion(neutral,forward.normalized())
+			forward.y += beat*.46
+			var hold := Quaternion(rest.normalized(),forward.normalized())
 			pose = Basis(pose.get_rotation_quaternion().slerp(hold,reach))
 		arm.basis = pose
+		if holding and _reach >= 1 and action!=&"Swing" and not item is CarryableCharacter:
+			_seat_mitt(i,item)
+
+# Refine the rigid shoulder position, including the thumb and folded cuff.
+# Use the closest sampled vertex on the oriented shell. Never extend the
+# limb to chase an object obstructed by a wall, a swing or a deep placement.
+func _seat_mitt(i: int, item: RigidBody3D) -> void:
+	var surface := item.get_node_or_null("Handle" if item is ShoppingCart else "Mesh") as MeshInstance3D
+	if not surface or not surface.mesh: return
+	var half := surface.get_aabb().size*.5
+	var transform_mitt := surface.global_transform.affine_inverse()*_mitts[i].global_transform
+	transform_mitt.origin -= surface.get_aabb().get_center()
+	var outward := Vector3.ZERO
+	var distance := INF
+	var cylinder := surface.mesh is CylinderMesh
+	var sphere := surface.mesh is SphereMesh
+	for v in _samples[i]:
+		var point := transform_mitt*v
+		var closest := point.clamp(-half,half)
+		if sphere:
+			closest = point.normalized()*half.x
+		elif cylinder and absf(point.y)<half.y:
+			closest = Vector3(point.x,0,point.z).normalized()*half.x
+			closest.y = point.y
+		elif closest == point:
+			var diff := point.abs()-half
+			var axis := diff.max_axis_index()
+			closest[axis] = signf(point[axis])*half[axis]
+		var delta := point-closest
+		var d := delta.length()*signf(delta.dot(closest))
+		if d < distance:
+			distance = d
+			outward = delta.normalized()*signf(d)
+	if absf(distance)>.105: return
+	var shift := surface.global_basis*outward*clampf(-.004-distance,-.05,.068)
+	var arm := _arms[i]
+	arm.global_position += shift
+	arm.position = _sockets[i]+(arm.position-_sockets[i]).limit_length(.116)
 
 func _fallen(kd: KnockdownState) -> void:
 	if gait not in [&"Knockdown",&"Recovery",&"Downed"]:
@@ -185,6 +245,7 @@ func _fallen(kd: KnockdownState) -> void:
 			_hips[i].basis = Basis.IDENTITY
 			_feet[i].basis = Basis.IDENTITY
 			_arms[i].basis = Basis.IDENTITY
+			_arms[i].position = _sockets[i]
 		_reach = 0
 		_release = 0
 		_busy = false

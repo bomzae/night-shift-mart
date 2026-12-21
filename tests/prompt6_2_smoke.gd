@@ -36,7 +36,13 @@ func run_checks() -> void:
 		print("TURN ", kind, " held=", interaction.held_object == body, " distance=", body.global_position.distance_to(interaction.camera.global_position))
 		wall.queue_free()
 		await frames(70)
-		check(interaction.held_object == body and body.global_position.distance_to(interaction.camera.global_position - interaction.camera.global_basis.z * interaction.hold_distance) < 0.25, kind + " recovers normal hold position after obstruction clears")
+		var recovered: Vector3 = interaction.desired_hold_position
+		var reach := recovered.distance_to(interaction.camera.global_position)
+		if body is GrabbableBody:
+			check(reach > 0.5 and reach < interaction.hold_distance, kind + " returns within arm reach")
+		else:
+			check(is_equal_approx(reach,interaction.hold_distance),kind + " retains character distance")
+		check(interaction.held_object == body and body.global_position.distance_to(recovered) < 0.25, kind + " recovers normal hold position after obstruction clears")
 		# Actual shelf geometry at eye level tests corner movement and camera overlap.
 		var shelf: StockShelf = load("res://scenes/interactables/stock_shelf.tscn").instantiate()
 		shelf.position = Vector3(0, 0.8, 1.3)

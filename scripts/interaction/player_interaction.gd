@@ -60,6 +60,7 @@ var break_timer: float = 0.0
 var _stalled_timer: float = 0.0
 var _tracked_hold: RigidBody3D
 var _hold_goal: Vector3
+var _extraction: StockShelf
 var _active_hold_distance: float = 0.0
 var _last_hold_position: Vector3
 
@@ -337,6 +338,7 @@ func _reset_hold_tracking() -> void:
 	placement_intent = null
 	placement_shelf = null
 	_tracked_hold = null
+	_extraction = null
 	break_timer = 0.0
 	_stalled_timer = 0.0
 	hold_obstructed = false
@@ -359,6 +361,63 @@ func _update_hold_safety(delta: float) -> void:
 		drop_held()
 
 
+# The interaction ray still reaches 2.8 m. Only the free-carry destination
+# changes. Shelf insertion is solved independently from the camera ray below.
+func _carry_goal(body: GrabbableBody, delta: float) -> Vector3:
+	var forward := -camera.global_basis.z
+	var flat := forward.slide(Vector3.UP).normalized()
+	var right := camera.global_basis.x
+	var mesh := body.get_node_or_null("Mesh") as MeshInstance3D
+	var depth := body.carry_radius
+	var half_height := depth
+	if mesh and mesh.mesh:
+		var half := mesh.get_aabb().size*.5
+		var axis := mesh.global_basis.transposed() * flat
+		depth = axis.abs().dot(half)
+		half_height = (mesh.global_basis.transposed()*Vector3.UP).abs().dot(half)
+		if mesh.mesh is SphereMesh:
+			depth = half.x
+			half_height = half.y
+		elif mesh.mesh is CylinderMesh:
+			depth = half.x*Vector2(axis.x,axis.z).length()+half.y*absf(axis.y)
+	var reach := depth+.530 - .11*maxf(0,forward.y)
+	var rise := minf(1.245,1.426-half_height) + forward.y*.47
+	var lateral := 0.0
+	if body is WeaponBody:
+		var pose: Vector3 = body.hold_offset()
+		reach = .492+body.weapon.shaft_size.z*.31-pose.z
+		rise = 1.669+pose.y+forward.y*.47
+		lateral = pose.x+.041
+		if body.swinging():
+			reach = maxf(reach,1.085)
+	elif body is Mop:
+		reach = .514
+		lateral = .145
+		rise = maxf(.812,1.103+forward.y*.7)
+	elif body is FireExtinguisher:
+		reach = .637
+		rise = 1.093+forward.y*.48
+	if player.crouched:
+		# The bent torso moves the shoulders forward. Leave extra room
+		# between the near face of a broad appliance and the folded arms.
+		reach += .30
+		if body is Mop:
+			reach -= .04
+		elif mesh and mesh.mesh is BoxMesh and not body is WeaponBody:
+			reach -= .053 if mesh.get_aabb().size.length()<=.8 else 0.0
+		rise = maxf(half_height+.025,.42+forward.y*.4)
+	var target := player.global_position+flat*reach+right*lateral+Vector3.UP*rise
+	# Wind up on the original launch line. Preserve the impulse and use
+	# exactly the same continuous, collision-limited follower as carrying.
+	if is_charging:
+		target = target.lerp(camera.global_position+forward*reach,smoothstep(0,.18,charge_ratio))
+	# Counter the follower's lag on a walking or jumping carrier. The target
+	# still passes through both obstruction sweeps and the existing speed cap.
+	if player.is_physics_processing():
+		target += player.get_real_velocity().limit_length(max_carry_speed) * (delta + 1.0/maxf(1,hold_strength))
+	return target
+
+
 func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 	if held_object is ShoppingCart:
 		held_object.update_control(player, camera)
@@ -366,13 +425,23 @@ func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 	if _tracked_hold != held_object:
 		_reset_hold_tracking()
 		_tracked_hold = held_object
+		if held_object is GrabbableBody and held_object.product_type != &"":
+			for shelf: StockShelf in get_tree().get_nodes_in_group("stock_shelves"):
+				var local := shelf.to_local(held_object.global_position)
+				var level := local.y - shelf.tier_height - .65
+				if absf(local.x)<1.4 and absf(local.z)<.71 and level>=0 and level<shelf.opening_clearance():
+					_extraction = shelf
+					break
 		_hold_goal = held_object.global_position
 		_last_hold_position = held_object.global_position
 		_active_hold_distance = hold_distance
 	var origin := camera.global_position
 	var forward := -camera.global_basis.z
-	if held_object is WeaponBody: origin += camera.global_basis * held_object.hold_offset()
 	desired_hold_position = origin + forward * hold_distance
+	if held_object is GrabbableBody:
+		desired_hold_position = _carry_goal(held_object,delta)
+	var distance := origin.distance_to(desired_hold_position)
+	var sweep_direction := origin.direction_to(desired_hold_position)
 	hold_obstructed = false
 	# Prefer a conservative camera sweep, but overlap at its origin is NOT a drop.
 	_probe.radius = held_object.carry_radius
@@ -380,9 +449,16 @@ func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 	query.shape = _probe
 	query.margin = hold_obstruction_margin
 	query.transform = Transform3D(Basis.IDENTITY, origin)
+	# At knee height, an appliance's bounding sphere can hit the floor
+	# long before its box. Sweep its real oriented box in that case.
+	if player.crouched and held_object is GrabbableBody and held_object.product_type != &"":
+		var solid := held_object.get_node_or_null("CollisionShape3D") as CollisionShape3D
+		if solid and solid.shape is BoxShape3D:
+			query.shape = solid.shape
+			query.transform.basis = solid.global_basis
 	query.exclude = [player.get_rid(), held_object.get_rid()]
 	var space := camera.get_world_3d().direct_space_state
-	var available := hold_distance
+	var available := distance
 	if not space.intersect_shape(query, 1).is_empty():
 		hold_obstructed = true
 		# A large sphere may overlap a shelf even while the actual held shape fits.
@@ -393,12 +469,12 @@ func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 		if not hit.is_empty():
 			available = maxf(0, origin.distance_to(hit.position) - held_object.carry_radius - hold_obstruction_margin)
 	else:
-		query.motion = forward * hold_distance
+		query.motion = sweep_direction * distance
 		var sweep := space.cast_motion(query)
-		available = maxf(0, hold_distance * sweep[0] - hold_obstruction_margin)
+		available = maxf(0, distance * sweep[0] - hold_obstruction_margin)
 		hold_obstructed = sweep[0] < 1.0
 	_active_hold_distance = minf(available, move_toward(_active_hold_distance, available, hold_distance_return_speed * delta))
-	var destination := origin + forward * _active_hold_distance
+	var destination := origin + sweep_direction * _active_hold_distance
 	placement_shelf = null
 	placement_intent = null
 	if held_object is GrabbableBody and held_object.product_type != &"" and not is_charging:
@@ -416,6 +492,17 @@ func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 			if not alignment.is_empty():
 				placement_shelf = intended
 				destination = alignment.get("approach",alignment.position)
+		# Pull clear of the board at the same level before lowering a
+		# retrieved package. An occupied opening keeps the item outside.
+		if is_instance_valid(_extraction):
+			var local := _extraction.to_local(held_object.global_position)
+			var front := .2 if _extraction.tier_height>0 else .7
+			if absf(local.x)>1.4 or local.z > front+held_object.carry_radius:
+				_extraction = null
+			elif intended == null:
+				destination.y = held_object.global_position.y if _extraction.tier_height>0 else destination.y
+		if intended and alignment.is_empty():
+			destination.y = maxf(destination.y,minf(camera.global_position.y,intended.global_position.y+intended.tier_height+.86))
 		if placement_shelf != null:
 			desired_hold_position = destination
 			hold_obstructed = false

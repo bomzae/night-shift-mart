@@ -89,7 +89,9 @@ func run_checks() -> void:
 	await frames(90)
 	check(body.global_position.z > cart.global_position.z+1.0,"carry extracts product from under cart")
 	interaction.drop_held(true)
-	player.position = Vector3(0,0.01,24)
+	# The nearer drop now rests at z=23.58. Test recovery on clear
+	# ground, not with the capsule spawned directly over the retrieved can.
+	player.position = Vector3(0,0.01,25)
 	player.set_physics_process(true)
 	check(player.knockdown.try_start(Vector3.FORWARD),"knockdown starts while crouched")
 	await crouch(false)
