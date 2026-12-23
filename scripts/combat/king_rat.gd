@@ -116,6 +116,8 @@ var _approach_resume_target: Node3D
 var charge_interrupt_count: int = 0
 var ended_attack_instance_id: int = 0
 var visual: Node3D
+var motion_rig := preload("res://scripts/visuals/king_rat_motion.gd").new()
+var _basket: MeshInstance3D
 var material := StandardMaterial3D.new()
 var mood: Label3D
 var _character_pairs: Dictionary = {}
@@ -229,33 +231,22 @@ func _ready() -> void:
 	visual = Node3D.new()
 	add_child(visual)
 	material.albedo_color = Color(0.5, 0.27, 0.45)
-	_part(Vector3(1.3, 1.3, 1.6), Vector3(0, 0.72, 0))
-	_part(Vector3(0.7, 0.6, 0.65), Vector3(0, 0.65, -0.8))
-	for side in [-1, 1]:
-		_part(Vector3(0.42, 0.5, 0.2), Vector3(side * 0.43, 1.4, -0.4))
-		Graybox.box(visual, "Eye", Vector3(0.12, 0.12, 0.1), Vector3(side * 0.23, 0.85, -1.1), Color.GOLD, false)
-	Graybox.box(visual, "Tail", Vector3(0.16, 0.16, 1.4), Vector3(0, 0.25, 1.1), Color.SALMON, false)
+	visual.name = "Visual"
+	visual.add_child(motion_rig)
+	# Keep the warning color on the actual rim. Never tint shared GLB resources.
+	material.roughness = .83
+	_flash_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_flash_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_flash_material.albedo_color = Color(1, 0.95, 0.65)
 	for child in visual.find_children("*", "MeshInstance3D", true, false):
 		_flash_meshes.append(child)
+		if child.name == &"Inverted crate": _basket = child
 	mood = Graybox.sign(self, "KING RAT", Vector3(0, 2, 0), Color.GOLD)
 	damaged.connect(_on_damage)
 	defeated.connect(_on_defeat)
 	_last_position = global_position
 	current_zone = nearest_zone(global_position)
 	visited_zones.append(current_zone)
-
-func _part(size: Vector3, at: Vector3) -> void:
-	var mesh := MeshInstance3D.new()
-	var sphere := SphereMesh.new()
-	sphere.radius = 0.5
-	sphere.height = 1
-	mesh.mesh = sphere
-	mesh.scale = size
-	mesh.position = at
-	mesh.material_override = material
-	visual.add_child(mesh)
 
 func valid_food(body: GrabbableBody) -> bool:
 	return is_instance_valid(body) and not body.is_queued_for_deletion() and body.product_type != &"" and not is_instance_valid(body.holder) and not body.get_meta("sold", false) and not body.get_meta("stolen", false) and not body.get_meta("broken", false) and not body.get_meta("boss_eaten", false)
@@ -367,7 +358,8 @@ func _physics_process(delta: float) -> void:
 	external_velocity *= exp(-push_drag * delta) # Preserve small continuous spray forces.
 	var desired := Vector3.ZERO
 	if state == State.DEFEATED:
-		visual.rotation.z = lerp_angle(visual.rotation.z, 1.3, minf(1, delta * 7))
+		visual.rotation.x = 0.0
+		visual.position.z = 0.0
 		if _left <= 0: queue_free()
 	elif damage_reaction_active():
 		pass # Impact motion owns this tick; no pursuit or charge transitions.
@@ -461,12 +453,14 @@ func _physics_process(delta: float) -> void:
 		look_at(global_position + desired, Vector3.UP)
 	material.albedo_color = Color.ORANGE_RED if telegraph_active else Color(0.5, 0.27, 0.45)
 	if _flash <= 0: _restore_flash()
-	visual.position.y = sin(Time.get_ticks_msec() * 0.025) * 0.06 if state == State.EAT else 0
+	if telegraph_active != (_basket.material_override == material):
+		_basket.material_override = material if telegraph_active else null
 	if not is_defeated:
 		# Local pose only: collision, player and world clocks keep running.
 		var reaction := _pose_left / _reaction_duration
 		visual.rotation.x = -_reaction_tilt * reaction
 		visual.position.z = _reaction_tilt * 0.35 * reaction
+	motion_rig.sync(self, delta)
 	if telegraph_active:
 		mood.text = "!  -%.0f" % last_damage if _flash > 0 else "!"
 	elif _flash <= 0:
@@ -498,7 +492,7 @@ func _on_damage(amount: float) -> void:
 	var heavy := amount >= stagger_threshold or _impact_mass >= 6
 	var medium := amount >= 15 or _impact_mass >= 1
 	_flash = 0.15 if heavy else (0.12 if medium else 0.1)
-	_flash_material.albedo_color = Color.WHITE if heavy else Color(1, 0.95, 0.65)
+	_flash_material.albedo_color = Color(1, 1, 1, .58) if heavy else Color(1, 0.95, 0.65, .42)
 	if _saved_overlays.is_empty():
 		for mesh in _flash_meshes:
 			_saved_overlays.append(mesh.material_overlay)

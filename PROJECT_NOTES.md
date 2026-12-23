@@ -1,5 +1,27 @@
 # NIGHT SHIFT MART — 개발 메모
 
+## Prompt 14.13 — KING RAT 모델과 전투 애니메이션
+
+[승인 시안과 Idle](artifacts/prompt14_13/comparison/idle_comparison.png) · [돌진 예고](artifacts/prompt14_13/comparison/telegraph_comparison.png) · [얼굴](artifacts/prompt14_13/comparison/face_comparison.png) · [여러 각도](artifacts/prompt14_13/comparison/turnaround.jpg) · [실제 매장](artifacts/prompt14_13/godot/scale.png) · [영상 주요 프레임](artifacts/prompt14_13/animation/keyframes.jpg) · [벽 보정 전후](artifacts/prompt14_13/comparison/wall_pose.jpg)
+
+### 구성과 재현
+
+- 기준은 develop의 b7471d9다. 사용자 제공 시안의 앉은 자세와 낮춘 자세를 한 개의 동물형 리그로 만들었다. 캐릭터 제작에는 로컬 Blender 5.3.1과 내장 Python을 사용했다. 프로젝트 루트에서 Blender에 `-b -t 10 --python-exit-code 1 -P assets/characters/king_rat/build_king_rat.py`를 전달한다. `-- export_only`는 원본과 GLB만, `-- render_only`는 렌더만 생성한다. 기본 실행 시 스튜디오 촬영을 먼저 하고 조명과 카메라를 제거한 뒤 NLA와 GLB를 내보낸다. `python tests/compare_king_rat.py`로 원본 비교와 오버레이를 갱신한다.
+- [원본](assets/characters/king_rat/king_rat.blend), [메시 생성](assets/characters/king_rat/build_king_rat.py), [클립 생성](assets/characters/king_rat/king_rat_motion.py), [게임 모델](assets/characters/king_rat/king_rat.glb). 저장한 원본을 다시 열어 바구니와 피벗의 좌표 일치, 여섯 NLA 트랙과 촬영 오브젝트 제거를 확인했다. GLB는 메시 32개, 재질 11개, 표면 39개, 내보낸 정점 10,758개, 삼각형 6,008개, 루트 외 피벗 32개다. 외부 텍스처나 새 물리 노드는 없다. Blender의 use_nodes는 6.0에서 제거 예정이라는 경고가 있다.
+- `scripts/combat/king_rat.gd`의 임시 시각 파츠와 전체 회전 처치 연출을 교체했다. 기존 Visual 아래 [전용 컨트롤러](scripts/visuals/king_rat_motion.gd)가 실제 이동량과 남은 시간을 읽어 Idle, Walk, Telegraph, Charge, Recovery, Defeat를 수동으로 샘플링한다. 네 발의 접지 위상을 나누고 정지 시 보행을 멈춘다. 짧은 정지에서는 0.15초 동안 네 발 자세를 유지한다. 피격과 접촉은 별도 클립 재시작 없이 원래 자세 위에 겹친다. 공격 번호마다 최초 충돌 한 번만 반응한다. 기존 예고색을 바구니에 적용하고 피격 플래시 중에도 눈·볼이 보이도록 했다. 제거는 기존 1.5초를 따른다.
+- Actor의 AI, 수치, 물리 구조, 경제·이벤트 처리, 다른 캐릭터와 플레이어 파지 코드는 건드리지 않았다. HP 300, 본체 반경 0.65m와 높이 1.3m, 상품 접촉 영역 반경 0.85m, 캐릭터 접촉 영역 반경 1m가 유지된다. 시각 외곽은 꼬리 제외 Idle 높이 1.768m, 폭 1.404m다. 머리를 내리면 시각 높이는 Walk 1.334m, Telegraph 1.184m 정도다. 돌진 샘플의 앞쪽 끝은 원점에서 약 1.25m다. 몸체보다 앞으로 나오는 볼, 귀, 바구니, 꼬리 모양이 판정을 대신하지 않는다.
+
+### 검증과 실패 이력
+
+- Godot 4.7.2의 [최종 관련 검사 34개](artifacts/prompt14_13/qa/regression.csv)에서 1,077 PASS, 실패·오류·경고 0. 프로젝트의 run_headless.ps1로 격리 복사와 입력 모의를 수행했다. 반복 검사에서는 같은 runner의 파일 갱신과 실행 부분을 재사용했다. 최종 GLB와 두 런타임 스크립트는 검사 복사본과 대조했다. 전체 프로젝트 전수 검사는 이번 집계에 포함하지 않는다. 실제 프로젝트 재임포트와 Main 360프레임 headless smoke도 오류·경고 없이 종료했다.
+- [교체 전후 동일 조건](artifacts/prompt14_13/qa/14_13_parity.txt)에서 추적 4.8m/s, 예고 39틱, 방해 없는 돌진 48틱·6m, 일반 피격 30, 지상 회피 피해 0이었다. 기본 HP 100의 카트 탑승·웅크림·이동에서 각각 30 피해, 카트 접촉 돌진은 42틱이었다. [90초 관찰](artifacts/prompt14_13/qa/13_4_cart.txt)은 기존 장시간 fixture의 HP 10,000을 사용했다. 예고와 돌진 각 20회, 피해 600, 최장 위협 공백 3.85초였다. 두 버전의 측정 로그는 일치한다. 13_4_boundaries의 벽 차폐, 두 번째 카트, 이동 카트도 통과했다. 11_smoke, 12_7_phase, 12_9_rat도 전후 PASS 목록이 같다.
+- 초기 렌더에서 볼이 입꼬리를 가리고 손잡이가 귀와 교차했다. 주둥이와 볼 단면을 깎고 귀 뿌리와 손잡이 경로를 바꿨다. 사족 자세에서 목덜미가 바구니에 묻혀 몸통 단면과 목 연결부를 조정했다. 6클립 × 11시점에서 Blender BVH로 바구니·손잡이와 귀·눈썹·등·목, 수염과 반대편 볼·주둥이의 교차를 확인했다. 초기 임포트의 UV 없는 재질 탄젠트 오류는 두 import 설정에서 불필요한 탄젠트 생성을 끄고 재검사했다. 초기 렌더와 저장본의 바구니 위치 차이도 촬영 순서 수정 후 원본 재개방과 실제 Main에서 확인했다.
+- [접지·동작 검사](artifacts/prompt14_13/qa/motion.txt)의 첫 검사에서 다리의 비균등 스케일과 회전이 한 노드에서 결합되어 돌진 최저점이 약 -0.218m였다. 피벗을 분리하고 배와 턱 높이, 발 지지 구간을 바꿨다. 클립마다 61시점에서 꼬리를 제외한 최저점은 수치 오차 내 0이다. 직진 접지 구간의 연속 샘플 간 전후 오차는 Walk 0.008mm 미만, Charge 0.67mm 미만이다. 실제 방향 전환 중 미끄러짐에 대한 보증값은 아니다. 바구니 높이를 조정한 후 고정 높이 대신 초기 장착 좌표와의 편차 0.01mm 미만을 검사한다. 12_2_smoke의 구형 7개 플래시 검사도 실제 전체 32개 메시 수와 전체 목록 일치로 바꾸고 원래 오버레이 복원 검사를 유지했다.
+- [실제 Main 창 실행](artifacts/prompt14_13/qa/main_capture.txt)은 촬영 스크립트 검사와 headless 예행 실행 후 1회였다. 실제 Main에서 자동 이벤트와 자동 손님만 분리하고 시작 위치, 캔, 카트와 입력을 통제했다. 먹는 동안 정지 204틱, 추격 보행 230틱, 실제 예고와 충돌·회복, 벽 회피, 탑승 피해, 실제 투척 명중과 제거를 확인했다. 크기·성능 샷에서만 인물을 고정했다. 처치 영상은 receive_damage(298)로 체력을 2까지 미리 깎은 뒤 실제 캔으로 마무리했다. [투척 재현](artifacts/prompt14_13/qa/flight.txt)에서 보스가 y≈7.58m까지 튀었다. 교체 전후 별도 실행에서 위치·HP 로그가 일치했다. 1인칭 영상 후반에는 보스가 시야 위로 벗어난다. 이 조건은 지상 회피의 근거에서 제외했다.
+- 촬영에서 정면 벽 충돌 시 코가 최대 0.615m 벽 안으로 들어갔다. 머리·앞발을 거두고 옆구리와 꼬리를 조정했다. 첫 보정 후 남은 배의 30mm, 20mm 교차도 수정했다. [정점 검사](artifacts/prompt14_13/qa/wall.txt)에서 같은 벽 앞 z=35.225m에 멈추며 변형된 꼬리를 포함한 67프레임의 최소 간격은 23.8mm다. `-- contact`로 저장한 Godot 로컬 변환을 Blender에서 다시 렌더했다. 창 영상은 이 마지막 보정 전이다. 보정 후 두 번째 창은 실행하지 않았다.
+- GTX 1660, OpenGL 호환 모드, 1280×720, 주 화면과 외부 뷰포트, 시점·인원 고정 후 조건당 60프레임을 측정했다. 기존 시각 파츠 7개와 교체 모델의 표시만 바꿨다. 손님 1명은 평균 드로콜 713→775, 프레임 중앙값 5.87→5.23ms, 손님 9명은 1500.75→1562, 5.51→5.46ms였다. 고정 장면의 짧은 관찰값이라 프레임 향상이나 실제 전투 CPU 부하를 뜻하지 않는다.
+- 기존 Known TODO를 유지한다. 실제 플레이에서 벽·매대 모서리와 이동 카트의 사선 접촉, 짧은 꺾임에서 발과 꼬리, 매장 직사광 아래 볼·복부 명암, 지상에서의 처치 동작을 확인한다. 전투 수치와 매장 조명은 변경하지 않았다.
+
 ## Prompt 14.12.1 — 직원 외형 조합과 운반 거리
 
 [변경 전후](artifacts/prompt14_12_1/before_after.png) · [직원 옷장](artifacts/prompt14_12_1/preview.png) · [12종](artifacts/prompt14_12_1/wardrobe.png) · [파지 비교](artifacts/prompt14_12_1/contact_sheet.png) · [동기화 영상](artifacts/prompt14_12_1/carry_sync.mp4) · [재진열과 투척](artifacts/prompt14_12_1/restock_throw.mp4)

@@ -23,7 +23,7 @@ func run_checks() -> void:
 			if rat.hit_count > 0: break
 		check(rat.last_damage == data.damage and flash_visible(), "actual melee damage flashes " + String(data.weapon_id))
 		check(rat.visual.rotation.x < 0 and rat._reaction_left > 0 and rat.last_recoil_speed > 0, "immediate body pose reaction and recoil")
-		check(rat._flash_material.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED and rat._flash_meshes.size() == 7, "full silhouette flash independent of lighting")
+		check(rat._flash_material.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED and rat._flash_meshes.size() == 32 and rat._flash_meshes == rat.visual.find_children("*", "MeshInstance3D", true, false), "full silhouette flash independent of lighting")
 		check(rat._flash >= 0.1 and rat._flash <= 0.15, "bounded flash duration")
 		if data.damage >= 45:
 			check(rat.state == KingRat.State.STAGGER and rat._reaction_tilt >= 0.24, "hammer strongest pose and original stagger")

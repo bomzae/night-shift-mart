@@ -1,0 +1,44 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PASS: grab actual can
+ROOT 0 (0.0, 0.017278, 14.1) hp=300.0 hits=0 on_floor=false
+ROOT 10 (0.0, 0.000051, 14.1) hp=300.0 hits=0 on_floor=true
+ROOT 20 (0.0, 0.000051, 14.1) hp=300.0 hits=0 on_floor=true
+ROOT 30 (0.0, 0.000051, 14.1) hp=300.0 hits=0 on_floor=true
+ROOT 40 (0.0, 1.356683, 13.69341) hp=296.7 hits=1 on_floor=false
+ROOT 50 (0.0, 3.06207, 13.63648) hp=296.7 hits=1 on_floor=false
+ROOT 60 (0.0, 4.495234, 13.60834) hp=296.7 hits=1 on_floor=false
+ROOT 70 (0.0, 5.656177, 14.84128) hp=296.7 hits=1 on_floor=false
+ROOT 80 (0.0, 6.544898, 16.08092) hp=296.7 hits=1 on_floor=false
+ROOT 90 (0.0, 7.161396, 17.32464) hp=296.7 hits=1 on_floor=false
+ROOT 100 (0.0, 7.505671, 18.57084) hp=296.7 hits=1 on_floor=false
+ROOT 110 (0.0, 7.577724, 19.69353) hp=296.7 hits=1 on_floor=false
+ROOT 120 (0.0, 7.377555, 19.69213) hp=296.7 hits=1 on_floor=false
+ROOT 130 (0.0, 6.905164, 19.69127) hp=296.7 hits=1 on_floor=false
+ROOT 140 (0.0, 6.160551, 19.69076) hp=296.7 hits=1 on_floor=false
+ROOT 150 (0.0, 5.143715, 19.69045) hp=296.7 hits=1 on_floor=false
+ROOT 160 (0.0, 3.854657, 19.69026) hp=296.7 hits=1 on_floor=false
+ROOT 170 (0.0, 2.293377, 19.69015) hp=296.7 hits=1 on_floor=false
+ROOT 180 (0.0, 0.459875, 19.69007) hp=296.7 hits=1 on_floor=false
+COMBAT finish=false can=true dodge=true HP=100.0 count=0
+PASS: thrown can damage
+PASS: sidestep a committed charge
+AUTO STOCK COMPLETE: 131 products
+PASS: grab actual can
+ROOT 0 (0.0, 0.017278, 14.1) hp=2.0 hits=1 on_floor=false
+ROOT 10 (0.0, 0.000051, 14.1) hp=2.0 hits=1 on_floor=true
+ROOT 20 (0.0, 0.000051, 14.1) hp=2.0 hits=1 on_floor=true
+ROOT 30 (0.0, 0.000051, 14.1) hp=2.0 hits=1 on_floor=true
+ROOT 40 (0.0, 1.356683, 13.71361) hp=0.0 hits=2 on_floor=false
+ROOT 50 (0.0, 3.06207, 13.66721) hp=0.0 hits=2 on_floor=false
+ROOT 60 (0.0, 4.495234, 13.63907) hp=0.0 hits=2 on_floor=false
+ROOT 70 (0.0, 5.656177, 13.62201) hp=0.0 hits=2 on_floor=false
+ROOT 80 (0.0, 6.544897, 13.61165) hp=0.0 hits=2 on_floor=false
+ROOT 90 (0.0, 7.161395, 13.60538) hp=0.0 hits=2 on_floor=false
+ROOT 100 (0.0, 7.505671, 13.60157) hp=0.0 hits=2 on_floor=false
+ROOT 110 (0.0, 7.577724, 13.59926) hp=0.0 hits=2 on_floor=false
+ROOT 120 (0.0, 7.377554, 13.59786) hp=0.0 hits=2 on_floor=false
+COMBAT finish=true can=true dodge=false HP=100.0 count=1
+PASS: thrown can damage
+PASS: final can, collapse, removal

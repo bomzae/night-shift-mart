@@ -1,0 +1,9 @@
+b7471d9
+CART134 t=30 rat=(-0.000024, 0.000946, 19.29579) player=(-0.00007, 0.413628, 21.56341) distance=2.26762771606445 lane=true telegraph=7 charge=7 damage=210.0 longest_no_threat=3.84999999999999 reeval=0 cart_move=1.05044794082642 states={ "TELEGRAPH": 7, "CHARGE": 7, "CHARGE_RECOVERY": 7, "HOLD": 7 }
+CART134 t=60 rat=(-0.000033, 0.000942, 20.34552) player=(-0.000078, 0.413648, 22.61872) distance=2.27319717407227 lane=true telegraph=14 charge=14 damage=420.0 longest_no_threat=3.84999999999999 reeval=0 cart_move=2.10038900375366 states={ "TELEGRAPH": 14, "CHARGE": 14, "CHARGE_RECOVERY": 14, "HOLD": 13 }
+CART134 t=90 rat=(-0.000029, 0.000943, 21.24627) player=(-0.000049, 0.413609, 23.50793) distance=2.26166152954102 lane=true telegraph=20 charge=20 damage=600.0 longest_no_threat=3.84999999999999 reeval=0 cart_move=3.00042390823364 states={ "TELEGRAPH": 20, "CHARGE": 20, "CHARGE_RECOVERY": 20, "HOLD": 20 }
+
+14.13
+CART134 t=30 rat=(-0.000024, 0.000946, 19.29579) player=(-0.00007, 0.413628, 21.56341) distance=2.26762771606445 lane=true telegraph=7 charge=7 damage=210.0 longest_no_threat=3.84999999999999 reeval=0 cart_move=1.05044794082642 states={ "TELEGRAPH": 7, "CHARGE": 7, "CHARGE_RECOVERY": 7, "HOLD": 7 }
+CART134 t=60 rat=(-0.000033, 0.000942, 20.34552) player=(-0.000078, 0.413648, 22.61872) distance=2.27319717407227 lane=true telegraph=14 charge=14 damage=420.0 longest_no_threat=3.84999999999999 reeval=0 cart_move=2.10038900375366 states={ "TELEGRAPH": 14, "CHARGE": 14, "CHARGE_RECOVERY": 14, "HOLD": 13 }
+CART134 t=90 rat=(-0.000029, 0.000943, 21.24627) player=(-0.000049, 0.413609, 23.50793) distance=2.26166152954102 lane=true telegraph=20 charge=20 damage=600.0 longest_no_threat=3.84999999999999 reeval=0 cart_move=3.00042390823364 states={ "TELEGRAPH": 20, "CHARGE": 20, "CHARGE_RECOVERY": 20, "HOLD": 20 }

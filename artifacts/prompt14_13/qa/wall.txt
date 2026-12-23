@@ -1,0 +1,14 @@
+BEFORE
+WALL z=35.224967956543 charge=48 real_hit=true HP=100.0
+FRONT { &"Fore toesL": 0.34330749511719, &"Fore toesR": 0.34190368652344, &"Coral nose": 0.61535263061523, &"Fore haunchL": 0.22697067260742, &"Full cheekL": 0.57350921630859, &"WhiskersL": 0.5628547668457, &"Full cheekR": 0.57350921630859, &"WhiskersR": 0.5628547668457, &"Tongue": 0.51890182495117, &"Pair of incisors": 0.53513336181641, &"Sculpted smile": 0.54714965820313, &"Inverted crate": 0.41026306152344, &"Bold browL": 0.42354583740234, &"Bold browR": 0.42354583740234, &"Cranium": 0.4156608581543, &"Ivory eyeL": 0.43067932128906, &"Pupil inlayL": 0.41875457763672, &"Ivory eyeR": 0.43067932128906, &"Pupil inlayR": 0.41875457763672, &"Swing handle": 0.3695068359375, &"Fore haunchR": 0.22563552856445, &"Ear baseL": 0.03389358520508, &"Ear baseR": 0.03389358520508, &"ShellL": -0.00558853149414, &"ShellR": -0.00558471679688, &"Throat bridge": -0.04943084716797, &"Hind haunchL": -0.03417205810547, &"Hind toesL": -0.02382278442383, &"Pear and bib": 0.09230041503906 } maximum=0.61535263061523 root=35.224967956543 samples=67
+
+AFTER
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+WALL z=35.224967956543 charge=48 real_hit=true HP=100.0
+PASS: evaded charge physically hits Main front wall once
+FRONT { &"Fore toesL": -0.04646301269531, &"Hind haunchL": -0.03417205810547, &"Hind toesL": -0.02382278442383, &"Pear and bib": -0.03701019287109 } maximum=-0.02382278442383 root=35.224967956543 samples=67
+PASS: real face, basket, belly and paw vertices clear the wall
+PASS: original capsule stops at the same wall plane
+HEADLESS TEST completed

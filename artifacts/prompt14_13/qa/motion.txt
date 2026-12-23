@@ -1,0 +1,39 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PIVOTS [&"ForeLegL", &"ForeLengthL", &"ForeLegR", &"ForeLengthR", &"ForePawL", &"ForePawR", &"Head", &"Basket", &"Handle", &"BrowL", &"BrowR", &"CheekL", &"CheekR", &"EarL", &"EarR", &"EyeL", &"PupilL", &"EyeR", &"PupilR", &"Muzzle", &"Jaw", &"Nose", &"HindLegL", &"HindLengthL", &"HindLegR", &"HindLengthR", &"HindPawL", &"HindPawR", &"Mass", &"Belly", &"Tail", &"Throat"] clips=["Charge", "Defeat", "Idle", "Recovery", "Telegraph", "Walk"]
+PASS: dedicated pivot rig on Main
+PASS: presentation has zero physics
+PASS: both tail curves
+PASS: GLB Idle
+GEOMETRY Idle body excluding tail [P: (-0.7018, 0.0, -0.746017), S: (1.4036, 1.768208, 1.287216)] minimum=0.0 raised=(0.628718, 0.628718, 0.0, 0.0) contacts=61 max support error=0.0
+PASS: floor clearance Idle
+PASS: GLB Walk
+GEOMETRY Walk body excluding tail [P: (-0.7018, 0.0, -1.126616), S: (1.4036, 1.333779, 1.942208)] minimum=-0.00000000027649 raised=(0.104276, 0.104276, 0.105268, 0.103801) contacts=61 max support error=0.00000723775228
+PASS: floor clearance Walk
+PASS: four independent footfalls Walk
+PASS: planted feet follow displacement Walk
+PASS: GLB Telegraph
+GEOMETRY Telegraph body excluding tail [P: (-0.7018, 0.0, -1.191357), S: (1.4036, 1.18385, 2.045249)] minimum=0.0 raised=(0.0, 0.0, 0.0, 0.0) contacts=61 max support error=0.0
+PASS: floor clearance Telegraph
+PASS: lowered wind-up, forefeet planted
+PASS: GLB Charge
+GEOMETRY Charge body excluding tail [P: (-0.7018, 0.0, -1.254394), S: (1.4036, 1.218029, 2.078773)] minimum=0.0 raised=(0.166729, 0.166421, 0.166729, 0.166421) contacts=57 max support error=0.00066368611654
+PASS: floor clearance Charge
+PASS: four independent footfalls Charge
+PASS: planted feet follow displacement Charge
+PASS: GLB Recovery
+GEOMETRY Recovery body excluding tail [P: (-0.7018, 0.0, -1.126616), S: (1.4036, 1.332608, 1.942208)] minimum=0.0 raised=(0.0, 0.0, 0.0, 0.0) contacts=61 max support error=0.0
+PASS: floor clearance Recovery
+PASS: GLB Defeat
+GEOMETRY Defeat body excluding tail [P: (-0.722854, 0.0, -1.196647), S: (1.445708, 1.095226, 1.969813)] minimum=0.0 raised=(0.0, 0.0, 0.0, 0.0) contacts=61 max support error=0.0
+PASS: floor clearance Defeat
+PASS: finite transforms throughout six clips
+ACTUAL { &"Walk": true, &"Telegraph": true, &"Charge": true, &"Recovery": true } stride ticks=100 impact count=1
+PASS: actual pursuit through repeated hits and recovery
+PASS: one impact per continuous real contact
+PASS: collapse and close eyes before removal
+PASS: defeat cleanup and single count
+PASS: clean respawn
+PASS: blocked, no cycling feet or cumulative drift
+HEADLESS TEST completed

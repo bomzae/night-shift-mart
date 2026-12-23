@@ -1,5 +1,31 @@
 # NIGHT SHIFT MART — 아트 방향 검토
 
+### KING RAT · Prompt 14.13
+
+[승인 시안](artifacts/prompt14_13/comparison/approved.png) · [전신과 네 방향](artifacts/prompt14_13/comparison/turnaround.jpg) · [얼굴 비교](artifacts/prompt14_13/comparison/face_comparison.png) · [Idle](artifacts/prompt14_13/comparison/idle_comparison.png) · [Telegraph](artifacts/prompt14_13/comparison/telegraph_comparison.png) · [직원·고객과 크기 비교](artifacts/prompt14_13/godot/scale.png)
+
+왼쪽과 오른쪽이 같은 쥐다. 왼쪽은 앉아서 앞발을 배에 모은 상태, 오른쪽은 엉덩이를 높이고 얼굴을 지면 가까이 내린 상태다. 이동은 네 발로 한다. 일반 고객과 공유하는 것은 크게 깎은 모서리, 무광 색면, 짧은 팔다리의 비례다. 사람형 얼굴과 보행 리그는 쓰지 않는다.
+
+- 복부와 엉덩이가 가장 넓다. 몸통의 연속 단면 안에서 크림색 배와 회보라색 등의 경계를 잡는다. 사족 자세에서도 어깨 근육이 드러나지 않도록 낮게 이어진 목과 짧은 다리를 둔다.
+- 주둥이에서 입꼬리를 따라 안쪽으로 꺾이는 구강, 두 개의 앞니, 오른편에서 올라오는 혀를 입체로 만든다. 홍조 장식이나 글자는 없다. 짙은 눈썹은 안쪽이 조금 낮다. 수염은 볼마다 두 줄로 짧게 제한한다. 각 볼에서 자체 표면으로 투사한 스트립이라 반대편까지 이어지지 않는다.
+- 주황 장바구니는 앞뒤 네 칸과 양옆 세 칸의 열린 통풍구, 두꺼운 위아래 테두리, 남색 손잡이와 연결축으로 읽힌다. 살짝 기울여 씌우고 눈과 눈썹을 가리지 않는다. 귀, 바구니, 손잡이 및 꼬리는 시각 파츠이며 피격 대상이 아니다.
+- `assets/characters/king_rat/build_king_rat.py`가 조형, 색상, 접합 검사와 촬영을 담당한다. `king_rat_motion.py`에서 미터 단위 변환과 32개의 로컬 피벗을 관리한다. Blender의 -Y가 GLB의 +Z가 되어 Godot에서 모델만 Y축 180° 돌린다. 바닥 기준 원점을 보존한다. 빈 부모 노드에 회전을, 다리의 하위 노드에 길이 변화를 둔다. 편집 시 같은 이름의 NLA 트랙을 해당 파츠에서 활성화한다. 내보낸 기본 자세는 Idle이다.
+- Idle에서 호흡과 킁킁거림, 귀 움직임을 분리했다. Walk는 앞뒤 발의 위상이 다른 0.86m 주기다. Charge에서는 1.52m 주기로 뒷발이 밀어낸다. Telegraph는 앞발을 고정하고 엉덩이만 짧게 흔든다. `Recovery`와 `Defeat`까지 여섯 클립을 사용한다. 불규칙한 Blink와 피격, 충돌의 보조 동작은 Godot에서 겹친다. 꼬리는 연속 메시 한 개의 Tense와 Stream 변형을 사용한다. 장바구니와 귀도 독립해서 반응한다.
+- `scripts/visuals/king_rat_motion.gd`가 실제 수평 변위로 보폭을 정하고 잠깐 멈출 때 이전 자세를 유지한다. 전투 시계와 대상 판정은 기존 Actor가 관리한다. 단단한 장애물 바로 앞에서는 코와 앞발을 거두고 꼬리 곡선을 줄인다. 벽에 닿아 상체가 들리는 모습은 정면 접촉에 대한 보정이다. [Godot에서 측정한 자세를 Blender에서 비교](artifacts/prompt14_13/comparison/wall_pose.jpg)할 수 있다.
+
+#### 시안과 비교하는 기준
+
+원본 1774×887에서 Idle의 상단과 발바닥은 y=47·805, Telegraph는 y=264·813을 사용했다. 모델의 정사영 카메라는 각각 수평 12°·25°, 위에서 6°다. 각각 상단에서 발바닥까지 676px로 등비 정렬하고, 바닥 그림자와 시안의 돌출 수염 오류를 제외한 수동 외곽선과 렌더 알파를 비교한다. 꼬리 끝은 발바닥보다 아래에 보일 수 있다. [측정값](artifacts/prompt14_13/comparison/silhouette.json)은 이 시점의 근사치다.
+
+| 항목 | 시안 | Blender |
+|---|---:|---:|
+| Idle 전체 폭 / 높이, 꼬리 포함 | 1.013 | 0.941 |
+| Idle 위에서 43% 지점의 볼 주변 폭 / 높이 | 0.639 | 0.577 |
+| Idle 위에서 69% 지점의 배 주변 폭 / 높이 | 0.796 | 0.754 |
+| Telegraph 전체 폭 / 높이, 꼬리 포함 | 1.537 | 1.531 |
+
+[Idle 외곽선](artifacts/prompt14_13/comparison/idle_overlay.png)의 IoU는 0.859, [Telegraph 외곽선](artifacts/prompt14_13/comparison/telegraph_overlay.png)은 0.821이다. 모델은 앉을 때 볼과 배가 조금 좁고 귀가 세로로 길게 보인다. 준비 자세는 뒤쪽 등과 꼬리의 곡선, 볼 밑 여백에 차이가 있다. 측면과 뒤통수는 한 장의 시안에서 추정했다. 실제 Main의 밝은 직사광에서는 크림색과 분홍색의 밝은 면이 스튜디오 렌더보다 희게 보인다. 다른 캐릭터와 매장 조명은 그대로 유지했다.
+
 ### 직원 외형과 파지 기준 · Prompt 14.12.1
 
 [유니폼 전후](artifacts/prompt14_12_1/before_after.png) · [고객과 직원](artifacts/prompt14_12_1/comparison.png) · [정면](artifacts/prompt14_12_1/front.png) · [45도](artifacts/prompt14_12_1/quarter.png) · [측면](artifacts/prompt14_12_1/side.png) · [후면](artifacts/prompt14_12_1/rear.png) · [게임 조합 12종](artifacts/prompt14_12_1/wardrobe.png)
