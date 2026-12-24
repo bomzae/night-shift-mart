@@ -1,0 +1,68 @@
+[7a9a141]
+CONTACT tick=33 previous=(0.0, 0.000051, 14.1) can=(0.0, 0.524122, 14.82075) v=(0.0, -1.83124, -9.94155) spin=(0.0, 0.0, 0.0) point_velocity=(0.0, -1.83124, -9.94155)
+CONTACT tick=34 previous=(0.0, 0.000935, 14.03098) can=(0.0, 0.475435, 14.73852) v=(0.0, -2.921249, -6.319536) spin=(21.24533, 0.0, 0.0) point_velocity=(0.0, 12.11065, -16.40045)
+HIT can 34 TELEGRAPH -> TELEGRAPH attack=1 impulse=(0.0, -0.996668, -5.812301) recoil=(0.0, 0.0, -0.263405) dmg=3.3
+ERROR: FAIL: can no launch from last support
+ERROR: FAIL: can grounded impact
+ERROR: FAIL: can continuous can contact with floor
+HIT tv 26 PURSUIT -> STAGGER attack=0 impulse=(0.0, 0.094612, -17.99975) recoil=(0.0, 0.0, -3.055) dmg=51.0
+HIT series 34 TELEGRAPH -> TELEGRAPH attack=1 impulse=(0.0, -0.996668, -5.812301) recoil=(0.0, 0.0, -0.263405) dmg=3.3
+ERROR: FAIL: series correct hit count and HP
+ERROR: FAIL: series no launch from last support
+ERROR: FAIL: series grounded impact
+HIT finish 34 HOLD -> DEFEATED attack=0 impulse=(0.0, -0.996668, -5.812301) recoil=(0.0, 0.0, -0.263405) dmg=3.3
+ERROR: FAIL: finish no launch from last support
+ERROR: FAIL: finish grounded impact
+ERROR: FAIL: finish continuous can contact with floor
+HIT watermelon 27 PURSUIT -> RECOIL attack=0 impulse=(0.0, -1.393832, -13.7262) recoil=(0.0, 0.0, -0.521622) dmg=6.0
+ERROR: FAIL: watermelon no launch from last support
+ERROR: FAIL: watermelon grounded impact
+HIT microwave 25 PURSUIT -> RECOIL attack=0 impulse=(0.0, 0.425206, -17.00468) recoil=(0.0, 0.0, -1.39125) dmg=21.0
+ERROR: FAIL: microwave no launch from last support
+ERROR: FAIL: microwave grounded impact
+HIT telegraph 21 TELEGRAPH -> TELEGRAPH attack=1 impulse=(0.0, -0.996668, -5.812301) recoil=(0.0, 0.0, -0.263405) dmg=3.3
+ERROR: FAIL: telegraph no launch from last support
+ERROR: FAIL: telegraph grounded impact
+ERROR: FAIL: telegraph continuous can contact with floor
+HIT charge 49 CHARGE -> RECOIL attack=1 impulse=(0.0, -0.898056, -5.885565) recoil=(0.0, 0.0, -0.26419) dmg=3.3
+HIT wall 32 TELEGRAPH -> TELEGRAPH attack=1 impulse=(0.000001, -0.931064, 5.861042) recoil=(0.0, 0.0, 0.263924) dmg=3.3
+PASS: shelf default boss HP
+PASS: shelf starts grounded
+HIT shelf 34 TELEGRAPH -> TELEGRAPH attack=1 impulse=(0.0, -0.996668, -5.812301) recoil=(0.0, 0.0, -0.263405) dmg=3.3
+PASS: shelf original damage
+PASS: shelf correct hit count and HP
+PASS: shelf no launch from last support
+PASS: shelf rise requires the can underneath
+PASS: shelf visual follows actor
+PASS: shelf horizontal recoil
+HIT bat 26 TELEGRAPH -> TELEGRAPH attack=1 impulse=(0.0, 0.0, -18.0) recoil=(0.0, 0.0, -1.46) dmg=22.0
+PASS: unforced gravity above floor
+PASS: physical landing
+ground checks completed, failures=16
+[14.13.1]
+CONTACT tick=33 previous=(0.0, 0.000051, 14.1) can=(0.0, 0.524122, 14.82075) v=(0.0, -1.83124, -9.94155) spin=(0.0, 0.0, 0.0) point_velocity=(0.0, -1.83124, -9.94155)
+CONTACT tick=34 previous=(0.0, 0.000935, 14.03098) can=(0.0, 0.475435, 14.73852) v=(0.0, -2.921249, -6.319536) spin=(21.24533, 0.0, 0.0) point_velocity=(0.0, 12.11065, -16.40045)
+HIT can 34 TELEGRAPH -> TELEGRAPH attack=1 impulse=(0.0, -0.996668, -5.812301) recoil=(0.0, 0.0, -0.263405) dmg=3.3
+HIT tv 26 PURSUIT -> STAGGER attack=0 impulse=(0.0, 0.094612, -17.99975) recoil=(0.0, 0.0, -3.055) dmg=51.0
+HIT series 34 TELEGRAPH -> TELEGRAPH attack=1 impulse=(0.0, -0.996668, -5.812301) recoil=(0.0, 0.0, -0.263405) dmg=3.3
+HIT series 69 CHARGE -> RECOIL attack=1 impulse=(0.0, -0.996668, -5.812301) recoil=(0.0, 0.0, -0.263405) dmg=3.3
+HIT series 105 REPOSITION -> RECOIL attack=1 impulse=(0.0, -0.663531, -5.818693) recoil=(0.0, 0.0, -0.262839) dmg=3.3
+HIT finish 34 HOLD -> DEFEATED attack=0 impulse=(0.0, -0.996668, -5.812301) recoil=(0.0, 0.0, -0.263405) dmg=3.3
+HIT watermelon 27 PURSUIT -> RECOIL attack=0 impulse=(0.0, -1.393832, -13.7262) recoil=(0.0, 0.0, -0.521622) dmg=6.0
+HIT microwave 25 PURSUIT -> RECOIL attack=0 impulse=(0.0, 0.425206, -17.00468) recoil=(0.0, 0.0, -1.39125) dmg=21.0
+HIT telegraph 21 TELEGRAPH -> TELEGRAPH attack=1 impulse=(0.0, -0.996668, -5.812301) recoil=(0.0, 0.0, -0.263405) dmg=3.3
+HIT charge 49 CHARGE -> RECOIL attack=1 impulse=(0.0, -0.898056, -5.885565) recoil=(0.0, 0.0, -0.26419) dmg=3.3
+HIT wall 32 TELEGRAPH -> TELEGRAPH attack=1 impulse=(0.000001, -0.931064, 5.861042) recoil=(0.0, 0.0, 0.263924) dmg=3.3
+PASS: shelf default boss HP
+PASS: shelf starts grounded
+HIT shelf 34 TELEGRAPH -> TELEGRAPH attack=1 impulse=(0.0, -0.996668, -5.812301) recoil=(0.0, 0.0, -0.263405) dmg=3.3
+PASS: shelf original damage
+PASS: shelf correct hit count and HP
+PASS: shelf no launch from last support
+PASS: shelf rise requires the can underneath
+PASS: shelf visual follows actor
+PASS: shelf horizontal recoil
+HIT bat 26 TELEGRAPH -> TELEGRAPH attack=1 impulse=(0.0, 0.0, -18.0) recoil=(0.0, 0.0, -1.46) dmg=22.0
+PASS: unforced gravity above floor
+PASS: physical landing
+ground checks completed, failures=0

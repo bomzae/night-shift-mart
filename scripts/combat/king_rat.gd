@@ -437,7 +437,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = motion.x
 	velocity.z = motion.z
 	velocity.y = 0 if is_on_floor() else velocity.y - 9.8 * delta
-	move_and_slide()
+	_move_grounded()
 	observe_combat_progress(delta)
 	observe_combat_inactivity(delta)
 	for i in range(get_slide_collision_count()):
@@ -465,6 +465,36 @@ func _physics_process(delta: float) -> void:
 		mood.text = "!  -%.0f" % last_damage if _flash > 0 else "!"
 	elif _flash <= 0:
 		mood.text = "✓" if is_defeated else UiText.RAT_STATES[State.keys()[state]]
+
+func _move_grounded() -> void:
+	# A spinning product touching the grounded capsule can become its platform.
+	# Exclude its layer from platform carry for this step, never from collisions.
+	var grounded := is_on_floor()
+	var start_y := global_position.y
+	var platforms := platform_floor_layers
+	if grounded and contact_zone.has_overlapping_bodies():
+		for body in contact_zone.get_overlapping_bodies():
+			if body is GrabbableBody and body.product_type != &"":
+				platform_floor_layers &= ~body.collision_layer
+	move_and_slide()
+	platform_floor_layers = platforms
+
+	# A glancing product can also separate the rounded capsule upwards. Clear
+	# the sloping contact horizontally before asking the real floor to snap.
+	var lift := global_position.y - start_y
+	if not grounded or is_on_floor() or lift <= 0 or lift > floor_snap_length: return
+	for i in get_slide_collision_count():
+		var contact := get_slide_collision(i)
+		var product := contact.get_collider() as GrabbableBody
+		var normal := contact.get_normal()
+		if not product or product.product_type == &"" or normal.y <= 0 or normal.y >= cos(floor_max_angle): continue
+		var side := normal.slide(Vector3.UP)
+		var clearance := side * (lift * normal.y + safe_margin) / side.length_squared()
+		var block := move_and_collide(clearance)
+		if block and block.get_collider() == product:
+			move_and_collide(block.get_remainder())
+		apply_floor_snap()
+		break
 
 func _charge_hit(body: Node) -> void:
 	# A real charge collision transfers its existing impact to a rider on the

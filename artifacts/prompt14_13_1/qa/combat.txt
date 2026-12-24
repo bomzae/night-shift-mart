@@ -1,0 +1,48 @@
+PASS: default HP floor
+PASS: rider is crouched at launch
+PARITY floor warning=39 charge=48 metres=6.0 pursuit=4.8 damage=30.0 attacks=1 deck=false cart_x=0.0
+PASS: real committed attack floor
+PASS: pursuit hits player
+PASS: default HP dodge
+PASS: rider is crouched at launch
+PARITY dodge warning=39 charge=48 metres=6.0 pursuit=4.8 damage=0.0 attacks=1 deck=false cart_x=0.0
+PASS: real committed attack dodge
+PASS: full charge evaded
+PASS: default HP rider
+PASS: rider is crouched at launch
+PARITY rider warning=39 charge=42 metres=4.379 pursuit=0.0 damage=30.0 attacks=1 deck=true cart_x=0.0
+PASS: real committed attack rider
+PASS: actual rider damage rider
+PASS: default HP crouched
+PASS: rider is crouched at launch
+PARITY crouched warning=39 charge=42 metres=4.379 pursuit=0.0 damage=30.0 attacks=1 deck=true cart_x=0.0
+PASS: real committed attack crouched
+PASS: actual rider damage crouched
+PASS: default HP moving
+PASS: rider is crouched at launch
+PARITY moving warning=39 charge=42 metres=4.389 pursuit=0.0 damage=30.0 attacks=1 deck=true cart_x=0.476
+PASS: real committed attack moving
+PASS: actual rider damage moving
+PASS: moving cart during charge
+PASS: R spawns real King Rat
+CART134 t=30 rat=(-0.000024, 0.000946, 19.29579) player=(-0.00007, 0.413628, 21.56341) distance=2.26762771606445 lane=true telegraph=7 charge=7 damage=210.0 longest_no_threat=3.84999999999999 reeval=0 cart_move=1.05044794082642 states={ "TELEGRAPH": 7, "CHARGE": 7, "CHARGE_RECOVERY": 7, "HOLD": 7 }
+CART134 t=60 rat=(-0.000033, 0.000942, 20.34552) player=(-0.000078, 0.413648, 22.61872) distance=2.27319717407227 lane=true telegraph=14 charge=14 damage=420.0 longest_no_threat=3.84999999999999 reeval=0 cart_move=2.10038900375366 states={ "TELEGRAPH": 14, "CHARGE": 14, "CHARGE_RECOVERY": 14, "HOLD": 13 }
+CART134 t=90 rat=(-0.000029, 0.000943, 21.24627) player=(-0.000049, 0.413609, 23.50793) distance=2.26166152954102 lane=true telegraph=20 charge=20 damage=600.0 longest_no_threat=3.84999999999999 reeval=0 cart_move=3.00042390823364 states={ "TELEGRAPH": 20, "CHARGE": 20, "CHARGE_RECOVERY": 20, "HOLD": 20 }
+PASS: cart player remains target
+PASS: cart player receives attack attempts
+PASS: stationary cart player takes physical attack damage
+PASS: no long pursuit-only threat failure
+PASS: rat moves continuously without teleport
+PASS: damage occurs while physically supported by cart
+PASS: existing charge impulses physically move cart
+PASS: cart remains solid
+PASS: R spawns real King Rat
+PASS: support ray identifies actual cart deck
+PASS: solid target cart can be charged
+PASS: walkable path still rejects cart interior
+PASS: world wall before cart is not ignored
+PASS: second blocking cart remains path obstacle
+PASS: floor player behind cart does not bypass obstruction
+PASS: floating target is not a cart rider
+PASS: moving cart retains target and attack progression
+PASS: moving cart combat causes real damage
