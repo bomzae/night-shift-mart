@@ -22,6 +22,8 @@ extends RigidBody3D
 			tint = value.tint
 			carry_radius = value.carry_radius
 
+const PACKAGES := preload("res://scripts/visuals/product_packages.gd")
+
 var cargo_cart: WeakRef
 var attack_attribution := AttackAttribution.new()
 var cargo_assisted: bool = false
@@ -47,17 +49,19 @@ var impact_count: int = 0
 
 func _ready() -> void:
 	collision_mask |= HumanSeparation.HUMAN_LAYER | HumanSeparation.MONSTER_LAYER
+	var packaged := definition != null and PACKAGES.attach($Mesh, definition)
 	if definition != null:
-		$Mesh.mesh = definition.mesh()
+		if not packaged: $Mesh.mesh = definition.mesh()
 		$CollisionShape3D.shape = definition.collision_shape()
 	mass = weight
 	contact_monitor = true
 	max_contacts_reported = 8
 	continuous_cd = true
 	body_entered.connect(_on_body_entered)
-	var material := StandardMaterial3D.new()
-	material.albedo_color = tint
-	$Mesh.material_override = material
+	if not packaged:
+		var material := StandardMaterial3D.new()
+		material.albedo_color = tint
+		$Mesh.material_override = material
 	$Label.visible = show_debug_label or product_type == &""
 	$Label.text = "%s  $%.0f\n%.1f kg" % [display_name, price, weight]
 

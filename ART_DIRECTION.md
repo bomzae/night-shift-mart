@@ -1,5 +1,26 @@
 # NIGHT SHIFT MART — 아트 방향 검토
 
+## 상품 시안 C · Prompt 14.14
+
+[승인 시안과 Blender 비교](artifacts/prompt14_14/comparison/concept_vs_blender.png) · [네 방향](artifacts/prompt14_14/comparison/turnaround.png) · [매장과 인물 크기](artifacts/prompt14_14/comparison/store.png) · [장갑 접점](artifacts/prompt14_14/comparison/contact.png)
+
+이번 C안은 사용자가 선택한 **상품 패키지** 기준이다. 캐릭터는 Direction B를 유지한다. 아래 초기 스타일 후보의 C와 구별한다. 우선 아래 다섯 종류만 Main에 적용했다. 나머지 상품은 실물 검토와 사용자 승인 뒤에 진행한다.
+
+| 기존 ID | 멀리서 먼저 보일 형태 | 표면 처리 |
+|---|---|---|
+| `can` | 청록 몸통과 좁아진 어깨, 은색 테두리와 구멍이 뚫린 따개 | 잎 아래에 확대된 오렌지 단면을 두고 원주를 따라 감싼다. |
+| `milk` | 크림색 지붕, 접어 넣은 양옆과 봉합선 | 분홍 바탕에 딸기와 씨를 크게 인쇄해 옆면까지 이어 준다. |
+| `cereal` | 모서리를 얕게 깎은 갈색 상자, 두 색의 닫힌 윗면 | 겹치지 않는 금색 링 세 개를 가장자리에서 자르고 아래에 우유 물결을 두른다. |
+| `chips` | 공기가 찬 붉은 봉지와 눌린 상하 밀봉부 | 서로 다른 크기의 노란 칩 두 장을 배치한다. 하단 밀봉부 직전까지 양쪽 모서리의 부피를 유지해 손에 닿게 한다. |
+| `watermelon` | 굽은 짧은 꼭지, 녹색 다각형 열매 | 위도별로 면의 시작점을 틀어 진한 지그재그 줄무늬가 꼭지에서 바닥까지 이어지게 한다. |
+
+### 공통 제작과 검수
+
+- 넓은 무광 면과 작은 모서리 절삭으로 윤곽을 만든다. 인쇄는 UV에 붙인다. 공통 사선 띠, 배지, 문자, 실제 브랜드, 의상과 짝을 맞춘 그림은 쓰지 않는다. 측면과 뒷면, 특히 원통 뒷면의 UV 경계와 접힌 포장을 검수한다.
+- `assets/products/`에서 `python print_atlas.py`로 2048×1024 RGB 아틀라스를 만든다. Pillow가 필요하다. Blender 5.3의 `-b --factory-startup --python-exit-code 1 -P build_products.py -- all`로 편집용 원본과 GLB, 스튜디오 렌더를 다시 만든다. `export`는 렌더만 생략하고 `proof`는 원본을 덮지 않고 구도를 확인한다. 직접 수정한 파일은 재생성 전에 보관한다.
+- 한 ID에 메시 하나, 표면 하나를 쓴다. 5종 모두 불투명 재질 하나와 같은 인쇄 지도를 공유한다. 법선과 닫힌 면을 검사하고 뒷면 제거를 유지한다. 실물의 중심이 원점이고 Blender의 −Y 정면이 Godot의 +Z다. GLB의 전시용 좌우 간격과 스튜디오의 비교 배율은 게임으로 가져오지 않는다.
+- `ProductDefinition.size`와 기존 충돌 형상에 맞춰 바닥, 장갑이 닿는 면, 선반 높이를 먼저 정한다. 손 간격은 고정된 파지 기준과 가시 삼각형을 모두 확인한다. 1인칭과 외부 시점을 같은 틱에서 촬영한다. 고정 대량 진열에서 그리기 호출 수와 프레임 시간도 비교한다.
+
 ### KING RAT · Prompt 14.13
 
 [승인 시안](artifacts/prompt14_13/comparison/approved.png) · [전신과 네 방향](artifacts/prompt14_13/comparison/turnaround.jpg) · [얼굴 비교](artifacts/prompt14_13/comparison/face_comparison.png) · [Idle](artifacts/prompt14_13/comparison/idle_comparison.png) · [Telegraph](artifacts/prompt14_13/comparison/telegraph_comparison.png) · [직원·고객과 크기 비교](artifacts/prompt14_13/godot/scale.png)
@@ -246,22 +267,22 @@ Blender에서 `normal_customer.blend`를 열고 타임라인을 재생하면 Idl
 
 ## 전체 상품 조사와 디자인 제안
 
-출처: `scripts/systems/product_catalog.gd`, `product_definition.gd`, `data/products/*.tres`. **현재 활성 18종 + legacy 1종**. Box/Cylinder/Sphere는 실제 충돌 형상이다. 치수는 `size`의 X×Y×Z 순서. 메시 교체 승인 전 아래 값은 유지한다.
+출처: `scripts/systems/product_catalog.gd`, `product_definition.gd`, `data/products/*.tres`. **현재 활성 18종 + legacy 1종**. Box/Cylinder/Sphere는 실제 충돌 형상이다. 치수는 `size`의 X×Y×Z 순서. 물리값은 외형 교체 후에도 유지한다. 상품 C안 적용 5종은 현재 모습이고 나머지의 문구와 색은 초기 검토안이다.
 
 | ID / 현재 이름 | 크기(m) / 무게(kg) / 형상 | 제안하는 구분 요소 / 영어 포장 |
 |---|---|---|
-| can / Can | .28×.32×.28 / 1 / Cylinder | 파란 캔, 은색 위아래 테두리, 큰 물방울 / `POP WATER` |
+| can / Can | .28×.32×.28 / 1 / Cylinder | C안 · 청록색 캔, 은색 테두리와 따개, 오렌지 단면과 잎 |
 | bread / Bread | .50×.22×.24 / .5 / Box | 길쭉한 황갈색 빵, 크림 종이 띠, 큰 빵 그림 / `SOFT LOAF` |
-| milk / Milk | .25×.48×.25 / 1.5 / Box | 높은 흰 팩, 파란 세로 띠, 큰 우유 방울 / `MILK` |
+| milk / Milk | .25×.48×.25 / 1.5 / Box | C안 · 분홍색 딸기 우유팩과 접힌 크림색 상단 |
 | glass_drink / GlassDrink | .20×.45×.20 / 1.2 / Cylinder | 청록 병, 짧은 목과 큰 원형 라벨. 불투명에 가까운 유리 / `FIZZ` |
 | detergent / Detergent | .36×.50×.30 / 2.5 / Box | 보라색 넓은 용기, 큰 손잡이 그림·거품 패턴 / `BUBBLE WASH` |
-| watermelon / Watermelon | .56×.56×.56 / 4 / Sphere | 녹색 구와 굵은 어두운 줄무늬, 작은 영어 스티커 / `SWEET MELON` |
+| watermelon / Watermelon | .56×.56×.56 / 4 / Sphere | C안 · 굵은 지그재그 줄무늬와 꼭지 |
 | frying_pan / FryingPan | .85×.12×.48 / 3 / Box | 납작한 짙은 회색 팬·짧은 손잡이. 전체 기존 Box 범위 안에 윤곽 구성 / `PAN` |
 | microwave / Microwave | .68×.50×.45 / 7 / Box | 밝은 회색 몸통, 검은 정사각 문·큰 다이얼 / `QUICK HEAT` |
 | tv / TV | 1.05×.75×.25 / 10 / Box | 넓고 얇은 남색 프레임, 큰 화면·짧은 받침 / `NIGHT VIEW` |
-| chips / Chips | .35×.30×.16 / .3 / Box | 붉은 낮은 봉지, 지그재그 상단, 큰 칩 그림 / `CRUNCH` |
+| chips / Chips | .35×.30×.16 / .3 / Box | C안 · 붉은 밀봉 봉지와 노란 칩 두 장 |
 | instant_noodles / Instant Noodles | .30×.18×.25 / .4 / Box | 노란 낮은 베개형 포장, 붉은 사선 띠·면 그릇 / `QUICK NOODLES` |
-| cereal / Cereal | .30×.40×.20 / .8 / Box | 주황색 높은 상자, 큰 시리얼 그릇, 파란 상단 / `MORNING LOOPS` |
+| cereal / Cereal | .30×.40×.20 / .8 / Box | C안 · 갈색 상자, 노란 링과 우유 물결 |
 | juice / Juice | .24×.38×.24 / 1.5 / Box | 주황 팩, 녹색 뚜껑, 큰 오렌지 단면 / `SUN JUICE` |
 | cooking_oil / Cooking Oil | .28×.40×.25 / 2 / Box | 황금색 용기, 짙은 녹색 라벨, 넓은 유선형 어깨 / `GOLD DROP` |
 | shampoo / Shampoo | .20×.35×.20 / 1 / Box | 분홍색 가는 용기, 큰 둥근 뚜껑·물결 패턴 / `SOFT WAVE` |

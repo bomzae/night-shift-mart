@@ -1,5 +1,42 @@
 # NIGHT SHIFT MART — 개발 메모
 
+## Prompt 14.14 — 상품 시안 C 적용
+
+[시안과 최종 Blender 렌더](artifacts/prompt14_14/comparison/concept_vs_blender.png) · [정면·45도·측면·후면](artifacts/prompt14_14/comparison/turnaround.png) · [매장 진열과 실제 크기](artifacts/prompt14_14/comparison/store.png) · [Main 양 시점](artifacts/prompt14_14/comparison/grips.png) · [최종 장갑 접점](artifacts/prompt14_14/comparison/contact.png)
+
+### 구현 범위
+
+- develop의 `d6b76bb`에서 시작했다. 기존 18개 활성 ID 중 `can`, `milk`, `cereal`, `chips`, `watermelon`만 교체했다. 상품 정의, 장면의 RigidBody3D와 충돌체, 무게중심, 가격, 질량, 손 위치, AI, 경제, 캐릭터, UI, 전투 로직은 그대로다. 구매 희망 아이콘은 기존 간이 표시를 유지한다.
+- [아틀라스 생성](assets/products/print_atlas.py) → [Blender 생성](assets/products/build_products.py) → [편집 원본](assets/products/products.blend)과 [GLB](assets/products/products.glb). 원본과 GLB에 인쇄 지도를 내장했다. Blender 5.3.1에서 닫힌 면, 면 방향의 일관성, 면적, 양의 부피를 확인했다. 5개 메시의 삼각형 수는 위 ID 순서로 428, 96, 88, 136, 328개다. 총 1,076개다.
+- `grabbable_body.gd`가 준비될 때 [product_packages.gd](scripts/visuals/product_packages.gd)가 GLB의 메시를 ID로 찾아 붙인다. 최초 한 번 라이브러리를 열어 리소스를 캐시한다. 물체마다 보이는 메시 한 개, 표면 한 개이며 5종이 한 재질과 2048×1024 아틀라스 한 장을 공유한다. 프레임별 갱신은 없다. 기존 `Mesh`의 도형은 정의별로 공유하고 레이어 0, 그림자 끔으로 둔다. 손과 파지 거리가 기존 도형을 읽고, 자식 `Mesh/Package`가 같은 원점과 절도 시 크기 변화를 따른다. 물리 물체를 복제하지 않는다.
+- 스튜디오 비교는 각 상품을 세 축에 같은 비율로 확대·축소했다. 실제 물리 크기에서는 시안보다 캔이 낮고 우유팩은 좁고 감자칩은 가로가 넓다. 수박은 기존 지름 56cm를 유지했고 장식 꼭지 끝은 구형 충돌체 위로 약 5.2cm 나온다. 캔 따개와 시리얼 접힘의 상단 차이는 약 2.4mm다. 장식에 별도 충돌은 없다.
+
+### 직접 검토와 수정 이력
+
+1. 초안에서 봉지와 옆 상품이 겹쳤고 작은 칩이 접힘에 잘렸다. 구도와 인쇄 위치를 바꾸고 캔 따개와 수박 꼭지를 키웠다. 뒷면 검사에서 캔 잎과 오렌지의 UV 이음새에 단차가 보여 512px 주기로 다시 감았다. 최종 네 방향과 시안 비교를 직접 확인했다.
+2. 첫 GLB 가져오기에서 추출됐던 중복 이미지를 정리하며 이전 UID 오류가 났다. GLB 내장 이미지 사용으로 바꾸고 재임포트했다. 신규 질량 검사에서 0.3과 0.8이 각 0.3000000119와 0.8000000119로 읽혀 실수 비교에 `is_equal_approx`를 사용했다. 촬영 스크립트의 타입 추론 오류도 명시적 bool로 수정했다. 기존 assertion은 변경하지 않았다.
+3. Godot 창은 `godot-testing` 지침에 맞춰 check-only와 headless 예행 후 한 번 실행했다. [캔 투척](artifacts/prompt14_14/animation/throw.mp4)과 [시리얼 재진열](artifacts/prompt14_14/animation/restock.mp4)은 같은 틱의 1인칭과 외부 관찰 화면이다. [카트 적재](artifacts/prompt14_14/animation/cart.mp4)는 실제 카트 위에서 순차적으로 놓은 5종이 중력으로 안착하는 장면이다. 60Hz에서 두 틱마다 저장해 [인코더](tests/encode_products.py)로 30fps H.264를 만들었다. 48, 113, 101프레임을 디코딩하고 주요 장면을 확인했다. 촬영은 자동 일정·배송·추가 손님을 멈춘 Main에서 진행했다. 테스트 공통 HP 10,000과 비교용으로 고정한 인물·상품은 촬영 조건이다.
+4. 촬영 뒤 [실측](artifacts/prompt14_14/qa/glove_distance.txt)에서 감자칩 하단이 장갑에서 55.4/44.3mm 떨어져 있었다. 봉지 아랫모서리의 부피만 키웠다. 95틱 안정 후 외부 양손 각각에서 가장 가까운 장갑 꼭짓점과 실제 상품 삼각형 사이의 무부호 거리는 6.0/2.9mm로 줄었다. 5종 전체 최댓값은 7.6mm 이내다. 이 수치는 전 동작의 관통 부재를 보장하지 않는다. **Main 창 캡처·카트 영상·성능 측정은 이 마지막 봉지 조정 전** 자료다. 면 수, 재질, 손, 충돌체는 동일하다. 최종 GLB는 Main headless에서 재검사했다. [장갑 추출](artifacts/prompt14_14/qa/contacts.gd)과 [접점 렌더](artifacts/prompt14_14/qa/review_contact.py)로 실제 1인칭 및 전신 장갑 좌표를 Blender에 옮겨 최종 접점을 확인했다. 1인칭은 접점이 보이도록 구도를 아래로 옮겼다.
+
+### 성능과 회귀
+
+[동일 배치](artifacts/prompt14_14/comparison/benchmark.png) · [집계](artifacts/prompt14_14/qa/performance.csv) · [원 측정값](artifacts/prompt14_14/qa/main_capture.txt)
+
+GTX 1660, Godot 4.7.2 OpenGL Compatibility, 1280×720, VSync 끔. 같은 Main에서 종류별 48개씩 20×12로 고정했다. 기존 개별 기본 도형·Tint와 신규 공유 메시를 기존 → 신규 → 신규 → 기존 순으로 바꿨다. 준비 프레임과 PNG 저장을 제외하고 구간당 100프레임, 각 방식 200개 실제 프레임 간격을 합산했다.
+
+| 측정 | 기존 | C안 |
+|---|---:|---:|
+| 상품 삼각형 | 241,344 | 51,648 |
+| 뷰포트 표시 호출 / 전체 Draw Calls | 723 / 750 | 723 / 750 |
+| 뷰포트 표시 프리미티브 | 241,504 | 51,808 |
+| 프레임 시간 중앙값 / p95 | 5.489 / 7.484ms | 4.047 / 4.753ms |
+
+공유로 호출 수가 줄지는 않았다. 원래 원기둥과 구에 쓰던 높은 분할 수를 줄인 효과가 크다. 이 고정 배치의 측정은 실제 혼잡한 영업 전체의 성능을 보장하지 않는다.
+
+- [관련 회귀 76개](artifacts/prompt14_14/qa/regression.csv)에서 4,228 PASS, 최종 실패·오류·경고 0건. `tests/run_headless.ps1`의 marketA~D 결과에서 재검사는 마지막 결과만 셌다. 격리 복사본 첫 임포트의 폰트 캐시 오류는 runner 재임포트 후 해소됐다. 원본 프로젝트 최종 import와 [Main 600프레임](artifacts/prompt14_14/qa/main_smoke.txt) 정상. Blender 5.3에서 6.0의 `use_nodes` 변경 예고가 있다.
+- [리소스·파지 검사](artifacts/prompt14_14/qa/packages.txt)에서 시작 재고 131개 중 55개가 적용 대상이었다. [최종 Main 상호작용](artifacts/prompt14_14/qa/final_interactions.txt)과 14.12.1 양손, 13.7 수동 재진열 12/12개(앞 4, 뒤 8, 다른 단 0), 구매·Checkout·절도·손실, 카트 탑승 피해, 14.13.1 KING RAT 접지 114개 검사를 확인했다. 마지막 봉지 조정 후 주요 12개 스크립트를 돌렸다. 관련 범위 검사이며 전체 manifest 전수 실행은 아니다.
+- 수동 검토는 실제 매장 조명에서 우유팩 윗면과 감자칩의 색, 손에 닿는 하단 접힘, 회전한 수박 꼭지와 선반의 여유를 우선한다. 기존 Known TODO를 유지한다. 적용 확대는 사용자 확인 뒤에 한다.
+
 ## Prompt 14.13.1 — KING RAT 상품 피격 시 접지
 
 [캔 높이 그래프](artifacts/prompt14_13_1/qa/can_trace.svg) · [11개 조건의 전후 수치](artifacts/prompt14_13_1/qa/impact_summary.csv) · [틱별 Actor·Visual·속도·접지·HP·상태](artifacts/prompt14_13_1/qa/trajectory.csv) · [접촉과 실패 기록](artifacts/prompt14_13_1/qa/contact.txt)

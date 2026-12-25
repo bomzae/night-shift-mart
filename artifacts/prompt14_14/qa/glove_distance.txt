@@ -1,0 +1,15 @@
+Main, 95 ticks, metres. Nearest external glove vertex to visual triangle (unsigned), physical envelope (signed).
+
+Camera take geometry
+GLOVES can surface=(0.003328, 0.002957) physical=(-0.003998, -0.004)
+GLOVES milk surface=(0.004, 0.004) physical=(-0.004, -0.004)
+GLOVES cereal surface=(0.003999, 0.003999) physical=(-0.003999, -0.003999)
+GLOVES chips surface=(0.055419, 0.044272) physical=(-0.003999, -0.004)
+GLOVES watermelon surface=(0.00205, 0.007533) physical=(-0.004, -0.004)
+
+Final geometry
+GLOVES can surface=(0.003328, 0.002957) physical=(-0.003998, -0.004)
+GLOVES milk surface=(0.004, 0.004) physical=(-0.004, -0.004)
+GLOVES cereal surface=(0.003999, 0.003999) physical=(-0.003999, -0.003999)
+GLOVES chips surface=(0.005992, 0.002869) physical=(-0.003999, -0.004)
+GLOVES watermelon surface=(0.00205, 0.007533) physical=(-0.004, -0.004)

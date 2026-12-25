@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PASS: Main grab can
+PASS: can throw
+PASS: Main grab milk
+PASS: Main grab cereal
+PASS: Main grab chips
+PASS: Main grab watermelon
+PASS: starter shelf ray
+PASS: starter stock picked up
+EXTRACT (0.312495, 1.064609, 1.112759)
+PASS: starter product actually withdrawn
+RESTOCK at 135 (0.312495, 1.525007, -0.399823)
+PASS: same physical product placed in recessed tier
+PASS: physical cart cargo can
+PASS: physical cart cargo milk
+PASS: physical cart cargo cereal
+PASS: physical cart cargo chips
+PASS: physical cart cargo watermelon
+TRIANGLES 240 old 241344 new 51648
+PASS: 240 packages triangle budget vs primitives
+completed 14.14 Main reel, failures=0
+HEADLESS TEST completed
