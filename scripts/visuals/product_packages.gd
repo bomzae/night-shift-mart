@@ -1,15 +1,19 @@
 extends RefCounted
 ## Only mesh resources are shared. The Blender lineup transforms are not part of the item.
-const LIBRARY := preload("res://assets/products/products.glb")
+const LIBRARIES := [
+	preload("res://assets/products/products.glb"),
+	preload("res://assets/products/pantry.glb"),
+]
 static var packages: Dictionary[StringName, Mesh] = {}
 static var envelopes: Dictionary[ProductDefinition, PrimitiveMesh] = {}
 
 static func attach(grip: MeshInstance3D, product: ProductDefinition) -> bool:
 	if packages.is_empty():
-		var library := LIBRARY.instantiate()
-		for part: MeshInstance3D in library.find_children("*", "MeshInstance3D"):
-			packages[part.name] = part.mesh
-		library.free()
+		for source: PackedScene in LIBRARIES:
+			var library := source.instantiate()
+			for part: MeshInstance3D in library.find_children("*", "MeshInstance3D"):
+				packages[part.name] = part.mesh
+			library.free()
 	if not packages.has(product.id):
 		return false
 

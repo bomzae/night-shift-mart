@@ -1,14 +1,16 @@
 """Encode the actual 60 Hz Main fixture's alternate-frame captures (imageio-ffmpeg)."""
 from pathlib import Path
 import subprocess
+import sys
 
 from imageio_ffmpeg import get_ffmpeg_exe
 
 base = Path(__file__).resolve().parents[1]
-raw = base / ".godot/marketFilm"
-out = base / "artifacts/prompt14_14/animation"
+pantry = "--pantry" in sys.argv
+raw = base / (".godot/pantryFilm" if pantry else ".godot/marketFilm")
+out = base / "artifacts" / ("prompt14_15" if pantry else "prompt14_14") / "animation"
 out.mkdir(exist_ok=True, parents=True)
-for key, count in [("cart", 101), ("throw", 48), ("restock", 113)]:
+for key, count in [("cart", 116 if pantry else 101), ("throw", 48), ("restock", 113)]:
     cmd = [get_ffmpeg_exe(), "-v", "error", "-y"]
     for suffix in (["_player", ""] if key != "cart" else [""]):
         for index in range(count):

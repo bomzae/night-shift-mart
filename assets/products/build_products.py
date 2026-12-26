@@ -16,18 +16,21 @@ MODE = sys.argv[sys.argv.index('--')+1] if '--' in sys.argv else 'all'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.preferences.filepaths.save_version = 0
 scene = bpy.context.scene
-material = bpy.data.materials.new('Market ink')
-material.use_nodes = True
-material.use_backface_culling = True
-tree = material.node_tree
-bsdf = tree.nodes.get('Principled BSDF')
-bsdf.inputs['Roughness'].default_value = .86
-bsdf.inputs['Specular IOR Level'].default_value = .22
-tex = tree.nodes.new('ShaderNodeTexImage')
-tex.location = (-490,300)
-tex.image = bpy.data.images.load(str(HERE/'market_ink.png'))
-tex.image.pack()
-tree.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+
+def setup_ink(image, name):
+    global material
+    material = bpy.data.materials.new(name)
+    if bpy.app.version < (5, 0, 0): material.use_nodes = True
+    material.use_backface_culling = True
+    tree = material.node_tree
+    bsdf = tree.nodes.get('Principled BSDF')
+    bsdf.inputs['Roughness'].default_value = .86
+    bsdf.inputs['Specular IOR Level'].default_value = .22
+    tex = tree.nodes.new('ShaderNodeTexImage')
+    tex.location = (-490,300)
+    tex.image = bpy.data.images.load(str(HERE/image))
+    tex.image.pack()
+    tree.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
 
 # One object per SKU. All pieces use one opaque UV atlas, including unprinted folds.
 def solid(index):
@@ -200,18 +203,18 @@ def watermelon():
     m.face(end[-1],15)
     return m.finish()
 
-items=[can(),milk(),cereal(),chips(),watermelon()]
-for i,obj in enumerate(items):
-    obj.location.x=(i-2)*.6
-    obj.select_set(True)
-bpy.context.view_layer.objects.active=items[0]
-if MODE != 'proof':
-    bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'products.blend'))
-    bpy.ops.export_scene.gltf(filepath=str(HERE/'products.glb'),export_format='GLB',
-        use_selection=True,export_materials='EXPORT',export_yup=True,export_animations=False,
-        export_cameras=False,export_lights=False)
+def export(items, stem):
+    for i,obj in enumerate(items):
+        obj.location.x=(i-(len(items)-1)/2)*.6
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active=items[0]
+    if MODE != 'proof':
+        bpy.ops.wm.save_as_mainfile(filepath=str(HERE/(stem+'.blend')))
+        bpy.ops.export_scene.gltf(filepath=str(HERE/(stem+'.glb')),export_format='GLB',
+            use_selection=True,export_materials='EXPORT',export_yup=True,export_animations=False,
+            export_cameras=False,export_lights=False)
 
-def studio():
+def studio(out):
     scene.world=bpy.data.worlds.new("Sky fill")
     scene.world.color=(.54,.58,.69)
     scene.render.engine='CYCLES'
@@ -222,7 +225,7 @@ def studio():
     bpy.ops.mesh.primitive_plane_add(size=300)
     plane=bpy.context.object
     floor=bpy.data.materials.new("Studio")
-    floor.use_nodes=True
+    if bpy.app.version < (5, 0, 0): floor.use_nodes = True
     floor.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(.43,.525,.78,1)
     plane.data.materials.append(floor)
     def light(loc,power,size):
@@ -246,8 +249,12 @@ def studio():
         cam.data.ortho_scale=scale
         cam.location=(0,-10,target+10*sin(radians(elev))/cos(radians(elev)))
         cam.rotation_euler=(radians(90-elev),0,0)
-        scene.render.filepath=str(OUT/(name+'.png'))
+        scene.render.filepath=str(out/(name+'.png'))
         bpy.ops.render.render(write_still=True)
+    return shoot
+
+def render_original(items):
+    shoot=studio(OUT)
     # Uniform preview scaling per object for comparison with the illustration.
     for ob,x,h,deg in zip(items,[-1.726,-.976,-.221,.718,1.73],[.81,.93,.971,.843,.85],[0,-17,-11,-5,-6]):
         ob.scale=Vector((1,1,1))*h/ob.dimensions.z
@@ -265,4 +272,8 @@ def studio():
             shoot(ob.name+'_'+name,672,672,1.32,11,.48)
         ob.hide_render=True
 
-if MODE!='export': studio()
+if __name__=='__main__':
+    setup_ink('market_ink.png','Market ink')
+    items=[can(),milk(),cereal(),chips(),watermelon()]
+    export(items,'products')
+    if MODE!='export': render_original(items)

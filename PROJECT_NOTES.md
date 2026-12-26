@@ -1,5 +1,58 @@
 # NIGHT SHIFT MART — 개발 메모
 
+## Prompt 14.15 — 음료·가공식품 6종
+
+[신규 Blender 라인업](artifacts/prompt14_15/blender/pantry.png) · [완성한 11종](artifacts/prompt14_15/blender/all_products.png) · [정면과 45도](artifacts/prompt14_15/comparison/categories.png) · [Main 매대](artifacts/prompt14_15/comparison/shelves.png) · [매장 거리와 인물 크기](artifacts/prompt14_15/comparison/aisles.png) · [양 시점 파지](artifacts/prompt14_15/comparison/grips.png) · [장갑 접점 확대](artifacts/prompt14_15/comparison/contact.png)
+
+### 상품 범위와 적용
+
+`develop`의 `1ba94b8`에서 시작했다. [ProductCatalog](scripts/systems/product_catalog.gd)의 정의 19개 중 활성 ID는 18개다. [상품별 가격·질량·크기 및 제작 현황](artifacts/prompt14_15/qa/catalog.csv)의 분류는 문서용이다. `is_food`는 플레이어의 섭취 가능 여부에 쓰이므로 판매용 음료와 포장 식재료도 실물을 기준으로 포함했다.
+
+| 상품군 | 14.14 승인 유지 | 14.15 Main 적용 | 남은 ID |
+|---|---|---|---|
+| 음료·유제품 | can, milk | glass_drink, juice | 없음 |
+| 가공식품·포장 식재료 | cereal, chips | bread, instant_noodles, cooking_oil, rice_bag | 없음 |
+| 신선식품 | watermelon | 없음 | 없음 |
+| 생활용품·주방 | 없음 | 없음 | detergent, shampoo, toilet_paper, frying_pan |
+| 가전 | 없음 | 없음 | tv, microwave, vacuum_cleaner |
+| 기타 | 없음 | 없음 | 활성 상품 없음. appliance는 호환 전용 |
+
+- [신규 인쇄 원본](assets/products/print_pantry.py)과 [Blender 생성기](assets/products/build_pantry.py)가 기존 타일 그리기, 면 검사, 내보내기, 스튜디오를 재사용한다. [편집용 원본](assets/products/pantry.blend)과 [게임용 GLB](assets/products/pantry.glb)에 [별도 인쇄 지도](assets/products/pantry_ink.png)를 내장한다. [무결성 기록](artifacts/prompt14_15/qa/integrity.csv)에서 기존 5종의 .blend, GLB와 아틀라스가 HEAD와 동일하고 별도 폴더에서 두 상품군을 각각 다시 만든 GLB와 PNG도 바이트 단위로 일치했다.
+- [ProductPackages](scripts/visuals/product_packages.gd)는 첫 연결 때 두 라이브러리의 Mesh 리소스를 ID로 캐시한다. 같은 상품의 가시 메시와 파지용 도형을 공유하며 6종은 한 개의 불투명 무광 재질과 2048×1024 텍스처를 함께 쓴다. 상품별 단일 표면, 프레임별 추가 처리 없음. Blender의 닫힌 면과 방향, 면적, 부피 검사를 통과했다. [GLB 조사](artifacts/prompt14_15/qa/mesh_report.txt)에서 면적 0인 삼각형은 없었다.
+- 기존 재고 131개 중 승인 5종 55개와 새 6종 44개에 인쇄 외형이 붙었다. 신규 상품별 수량은 병음료 3, 주스 8, 빵 7, 즉석면 14, 식용유 8, 쌀 4개다. 다른 32개는 기존 표시를 유지한다. 상품 등록, 가격, 질량, 물리 형상, 파지 계산, 구매·절도·전투·경제, 진열대 배정이나 생성 규칙은 건드리지 않았다.
+
+### 수정 및 재검사 이력
+
+- 첫 렌더에서 폭이 넓은 포장의 그림이 늘어져 토스트와 이삭의 종횡비를 수정하고 즉석면 윗면 달걀과 옆면의 면발을 분리했다. 주스·식용유·쌀 타일의 좌우 색차 검사 및 식용유 UV 행 수 검사가 초안에서 실패했다. 그림의 반복 위치와 행 수를 고친 뒤 다시 내보냈다. 통합 렌더는 수박 꼭지가 잘려 비교 카메라의 여백을 늘렸다. 최종 정면·45도·옆면·뒷면을 확인했다.
+- 첫 측정의 빵 17.6mm, 즉석면 10.9mm, 쌀 16.4mm 간격을 하단 모서리 보강으로 줄였다. 내보내기와 가져오기가 겹쳐 이전 면 수가 찍힌 중간 실행은 제외하고 최종 GLB를 다시 가져왔다. 안정화 95틱 뒤 [장갑 꼭짓점과 인쇄 삼각형의 최단 거리](artifacts/prompt14_15/qa/contact.csv)는 외부 양손에서 각각 5.76mm 이내였다. [실제 장갑 좌표](artifacts/prompt14_15/qa/contacts.gd)를 [Blender로 재구성](artifacts/prompt14_15/qa/review_contact.py)해 접점을 확인했다. 외부 손의 최근접 면 기준 안쪽 겹침은 최대 약 4mm로 기존 `staff_motion.gd`의 접촉 보정과 일치한다. 1인칭 장갑은 카메라 중심의 축소 투영이므로 이 거리 통계에 섞지 않았다. 이 측정은 움직이는 모든 순간의 무관통을 보장하지 않는다.
+- 첫 대량 진열은 55,360삼각형이었다. 병목·마개와 가려지는 면을 정리해 외형 1개당 병음료 256, 주스 212, 빵 252, 즉석면 120, 식용유 300, 쌀 140개로 합계 1,280개가 됐다. 동일 수량으로 14.14의 완성 5종 예산 이내인지 신규 촬영 검사에서 검증한다. 기존 14.14의 기본 도형 대비 감소 검사는 원래 5종에 그대로 적용한다.
+
+### 실제 Main 및 성능
+
+- Godot 4.7.2, GTX 1660, OpenGL Compatibility, 1280×720, VSync 끔. 기존 촬영용 Main 환경에서 일정과 무작위 고객·배송을 멈추고 플레이어 HP를 10,000으로 둔 상태다. 기본 게임 설정은 유지했다. [같은 구도](artifacts/prompt14_15/comparison/benchmark.png)에서 신규 6종을 40개씩 20×12로 고정했다. 기본 도형과 개별 Tint를 쓰던 방식과 공유 패키지를 A→B→B→A 순서로 교체했다. 워밍업과 캡처를 제외한 구간별 100프레임을 모아 방식당 200개 실제 프레임 간격의 중앙값과 p95를 구했다. [결과](artifacts/prompt14_15/qa/performance.csv) · [원자료](artifacts/prompt14_15/qa/main_capture.txt)
+
+| 240개 구성 | 상품 삼각형 | 가시 / 전체 Draw Calls | 중앙값 / p95 (ms) |
+|---|---:|---:|---:|
+| 이번 6종 기존 기본 도형 | 33,120 | 723 / 750 | 5.865 / 7.516 |
+| 이번 6종 인쇄 모델 | 51,200 | 723 / 750 | 4.9335 / 7.055 |
+| [14.14 당시 완성 5종](artifacts/prompt14_14/qa/performance.csv) | 51,648 | 723 / 750 | 4.047 / 4.753 |
+
+신규 6종은 기존 단순 상자 5종과 원통 1종보다 18,080삼각형 증가했다. 기존 완성 상품 240개 대비 448개 적다. 같은 실행에서 그리기 호출은 늘지 않았다. 프레임 시간은 이 고정 구도에서의 관찰값이며 14.14는 품목과 측정 시점이 달라 직접적인 성능 증감 판단에는 쓰지 않는다.
+
+- [카트 적재](artifacts/prompt14_15/animation/cart.mp4)는 카트 위에서 한 개씩 놓은 6종이 중력으로 안착해 총 10.6kg으로 집계되는 장면이다. [주스 투척](artifacts/prompt14_15/animation/throw.mp4)과 [즉석면 재진열](artifacts/prompt14_15/animation/restock.mp4)은 같은 물리 틱의 1인칭과 외부 카메라다. 원래 진열된 즉석면 실물을 꺼내 같은 중단 안쪽으로 반환했다. 60Hz에서 두 틱마다 캡처해 30fps H.264로 만들었다. [전체 프레임 디코딩](artifacts/prompt14_15/qa/videos.csv)과 주요 프레임 검토를 마쳤다.
+- 매대 및 [측면 파지](artifacts/prompt14_15/comparison/profiles.png)에서 각 상품을 구분할 수 있었고 눈에 띄는 인쇄 경계, 사라지는 면이나 큰 관통은 발견하지 못했다. 1인칭 직사광에서 빵·쌀의 밝은 윗면은 Blender보다 하얗게 보인다. 기존 파지 범위 밖인 깊은 재진열 전환에서는 외부 손이 상품을 끝까지 따라가지 않아 한시적으로 간격이 보인다. 안정 운반과 배치 목표는 분리된 기존 정책을 유지했다.
+
+### 검사
+
+- [상품 검사](tests/prompt14_14_products.gd)는 인쇄 적용 대상 5종을 11종으로 확장했다. 같은 재질과 인쇄 지도를 공유하는지 상품군별로 확인하고 두 지도가 분리됐는지도 검사한다. 다른 7종의 기본 도형 검사, 기존 물리 크기 및 장갑 25mm 조건은 유지했다. [기존 촬영](tests/prompt14_14_film.gd)의 상품 목록·매대·결과물 경로 등을 매개변수화해 [새 촬영](tests/prompt14_15_film.gd)에서 재사용했다.
+- [회귀 결과](artifacts/prompt14_15/qa/regression.csv)는 `tests/run_headless.ps1`의 14.14 관련 76개와 신규 1개를 합쳐 **77/77 스크립트, 4,448 PASS**다. 초기 A·B·C 그룹 이후 최적화된 GLB로 상품·촬영·파지·KING RAT·재진열·절도·카트·경제·재고 등 10개를 D에서 다시 확인했다. 중복은 마지막 결과만 집계했다. [상품 및 공유 검사](artifacts/prompt14_15/qa/products.txt) 574 PASS, [KING RAT 피격](artifacts/prompt14_15/qa/king_rat_ground.txt) 114 PASS. 선반 반복 반환은 12/12, 앞 4개·뒤 8개, 잘못된 단 0개였다. Checkout, 도구, 전투, Day 마감·시간 이동 검사도 포함한다.
+- 격리 복사본의 첫 임포트에서 번들 폰트가 아직 준비되지 않아 기존 runner가 캐시 생성 후 재임포트했다. 최종 프로젝트 임포트, 촬영 스크립트 check-only, [headless 예행](artifacts/prompt14_15/qa/dry_run.txt), [Main 600프레임](artifacts/prompt14_15/qa/main_smoke.txt)과 실제 창 통합 촬영 1회 모두 종료 코드 0, Godot 오류·경고 0건이다. Blender 5.3의 `use_nodes` 폐기 예고는 생성기와 접점 검토 스크립트에서 중복 설정을 제거하고 재확인했다.
+
+### 후속 작업 및 수동 확인
+
+- **인접 매대에 같은 상품이 반복되는 문제**는 전체 상품 디자인을 마친 뒤 별도로 개선한다. 이번에는 초기 재고, 배치, 매대 배정, 등장 확률, 카테고리를 그대로 유지했다. 기존 Known TODO도 유지한다.
+- 실제 플레이에서 음료 간 구분, 감자칩과 즉석면의 원거리 식별, 빵과 쌀의 밝은 윗면, 달리기와 급회전 중 장갑 및 재진열 시 시야를 확인한다. 남은 활성 7종은 이번 작업 범위에서 제외했다.
+
 ## Prompt 14.14 — 상품 시안 C 적용
 
 [시안과 최종 Blender 렌더](artifacts/prompt14_14/comparison/concept_vs_blender.png) · [정면·45도·측면·후면](artifacts/prompt14_14/comparison/turnaround.png) · [매장 진열과 실제 크기](artifacts/prompt14_14/comparison/store.png) · [Main 양 시점](artifacts/prompt14_14/comparison/grips.png) · [최종 장갑 접점](artifacts/prompt14_14/comparison/contact.png)

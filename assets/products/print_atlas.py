@@ -9,9 +9,9 @@ INK = ['#068791','#bdb8b9','#e1dcd9','#888187','#ff94ac','#d93c55',
        '#fff0d7','#ffdfad','#ffcf48','#9c4a30','#d12634','#ff5558',
        '#7ca528','#254323','#56760f','#65921a']
 atlas = Image.new("RGB", (2048*S,1024*S))
-def tile(color):
+def tile(color, width=1024, height=512):
     global img, draw
-    img = Image.new('RGB',(1024*S,512*S),color)
+    img = Image.new('RGB',(width*S,height*S),color)
     draw = ImageDraw.Draw(img)
 
 def pt(x,y):

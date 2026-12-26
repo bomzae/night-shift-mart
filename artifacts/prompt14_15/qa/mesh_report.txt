@@ -1,0 +1,13 @@
+products meshes 5 mat 1 images 1
+Package_can 768 428 27.955 min_mm2 0 degenerate
+Package_cereal 160 88 12.822 min_mm2 0 degenerate
+Package_chips 260 136 17.019 min_mm2 0 degenerate
+Package_milk 192 96 12.938 min_mm2 0 degenerate
+Package_watermelon 628 328 42.966 min_mm2 0 degenerate
+pantry meshes 6 mat 1 images 1
+Package_bread 418 252 34.2 min_mm2 0 degenerate
+Package_cooking_oil 548 300 12.613 min_mm2 0 degenerate
+Package_glass_drink 480 256 106.223 min_mm2 0 degenerate
+Package_instant_noodles 220 120 93.172 min_mm2 0 degenerate
+Package_juice 392 212 43.384 min_mm2 0 degenerate
+Package_rice_bag 260 140 76.758 min_mm2 0 degenerate

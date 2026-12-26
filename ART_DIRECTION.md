@@ -1,5 +1,26 @@
 # NIGHT SHIFT MART — 아트 방향 검토
 
+## 상품 시안 C · Prompt 14.15 음료와 포장 식품
+
+[새 상품 6종](artifacts/prompt14_15/blender/pantry.png) · [실제 크기 기준 11종](artifacts/prompt14_15/blender/all_products.png) · [품목별 정면과 45도](artifacts/prompt14_15/comparison/categories.png) · [옆면](artifacts/prompt14_15/blender/side.png) · [뒷면](artifacts/prompt14_15/blender/back.png)
+
+사용자가 승인한 14.14 다섯 상품을 기준으로 한다. 멀리서 병목, 지붕, 봉합선, 손잡이가 먼저 읽히고 가까이에서 각 상품의 원재료와 식감이 보이도록 한다. 같은 형태의 라벨을 씌우지 않는다. 캐릭터 의상과 별개로 설계하고 문자와 브랜드를 쓰지 않는다.
+
+| ID | 실루엣 | 인쇄 방식 |
+|---|---|---|
+| `glass_drink` | 긴 청색 병, 좁아지는 어깨, 주름진 금색 왕관뚜껑 | 두 체리의 꼭지가 병을 타고 올라가고 옆면은 크기가 다른 기포로 연결한다. |
+| `juice` | 상단 두 귀를 접은 납작한 주스팩, 편심 녹색 뚜껑 | 노란 바탕에 산호색 복숭아와 씨가 보이는 단면을 겹치고 과육이 양쪽 모서리를 넘는다. |
+| `bread` | 세 봉우리로 부푼 식빵, 양 끝을 눌러 접은 청록색 포장 | 폭이 넓은 면에 버터를 얹은 두 장의 토스트를 두고 밀 이삭으로 양 끝을 잡는다. |
+| `instant_noodles` | 낮은 베개형 봉지와 눌린 양옆 접합부 | 붉은 포장을 따라 굽이치는 면과 대파를 두르고 위에서 보이는 달걀은 별도 UV 영역을 쓴다. |
+| `cooking_oil` | 손잡이 안쪽이 뚫린 황금색 용기와 짙은 녹색 마개 | 해바라기 꽃잎은 위 테두리에서 잘리고 녹색 언덕이 옆면을 감싼다. |
+| `rice_bag` | 아랫부분이 묵직한 포대, 안쪽으로 접힌 양옆과 주황 봉합선 | 크림색 바탕에 밥그릇과 낟알을 배치하고 해와 벼 이삭, 논의 수평 색면을 잇는다. |
+
+### 추가 상품군 제작 기준
+
+- `assets/products/`에서 Pillow로 `python print_pantry.py` 실행 후 Blender 5.3의 `-b --factory-startup --python-exit-code 1 -P build_pantry.py -- all`로 재생성한다. `export`는 스튜디오를 생략한다. `proof`는 원본 저장 없이 구도만 확인한다. 통합 사진은 승인된 `products.blend`에서 다섯 물체를 읽어 같은 축척으로 세운다.
+- 각 상품의 형상과 인쇄 위치는 개별 설계한다. `pantry_ink.png`의 2048×1024 공간에 672×464 타일을 3열 2행으로 배치한다. 큰 그림은 절반 둘레마다 반복하고 인쇄 이음새를 양 측면 가운데에 둔다. 닫힌 모서리와 봉합부에는 하단 색상표를 사용한다. 원본 다섯 상품의 UV와 색상표는 독립적으로 유지한다.
+- 하나의 상품에 가시 메시 하나와 단일 표면을 유지한다. 한 상품군은 불투명 무광 재질과 아틀라스를 공유한다. 바닥, 손이 닿는 하단 모서리, 선반 여유와 윗면을 실제 파지 및 진열 각도에서 확인한다. 면을 줄일 때는 뚜껑 속이나 짧은 병목 구간부터 정리한다.
+
 ## 상품 시안 C · Prompt 14.14
 
 [승인 시안과 Blender 비교](artifacts/prompt14_14/comparison/concept_vs_blender.png) · [네 방향](artifacts/prompt14_14/comparison/turnaround.png) · [매장과 인물 크기](artifacts/prompt14_14/comparison/store.png) · [장갑 접점](artifacts/prompt14_14/comparison/contact.png)
@@ -272,22 +293,22 @@ Blender에서 `normal_customer.blend`를 열고 타임라인을 재생하면 Idl
 | ID / 현재 이름 | 크기(m) / 무게(kg) / 형상 | 제안하는 구분 요소 / 영어 포장 |
 |---|---|---|
 | can / Can | .28×.32×.28 / 1 / Cylinder | C안 · 청록색 캔, 은색 테두리와 따개, 오렌지 단면과 잎 |
-| bread / Bread | .50×.22×.24 / .5 / Box | 길쭉한 황갈색 빵, 크림 종이 띠, 큰 빵 그림 / `SOFT LOAF` |
+| bread / Bread | .50×.22×.24 / .5 / Box | C안 · 황금빛 식빵과 청록색 포장, 버터 토스트와 밀 이삭 |
 | milk / Milk | .25×.48×.25 / 1.5 / Box | C안 · 분홍색 딸기 우유팩과 접힌 크림색 상단 |
-| glass_drink / GlassDrink | .20×.45×.20 / 1.2 / Cylinder | 청록 병, 짧은 목과 큰 원형 라벨. 불투명에 가까운 유리 / `FIZZ` |
+| glass_drink / GlassDrink | .20×.45×.20 / 1.2 / Cylinder | C안 · 청색 병과 금색 주름 뚜껑, 체리와 기포 |
 | detergent / Detergent | .36×.50×.30 / 2.5 / Box | 보라색 넓은 용기, 큰 손잡이 그림·거품 패턴 / `BUBBLE WASH` |
 | watermelon / Watermelon | .56×.56×.56 / 4 / Sphere | C안 · 굵은 지그재그 줄무늬와 꼭지 |
 | frying_pan / FryingPan | .85×.12×.48 / 3 / Box | 납작한 짙은 회색 팬·짧은 손잡이. 전체 기존 Box 범위 안에 윤곽 구성 / `PAN` |
 | microwave / Microwave | .68×.50×.45 / 7 / Box | 밝은 회색 몸통, 검은 정사각 문·큰 다이얼 / `QUICK HEAT` |
 | tv / TV | 1.05×.75×.25 / 10 / Box | 넓고 얇은 남색 프레임, 큰 화면·짧은 받침 / `NIGHT VIEW` |
 | chips / Chips | .35×.30×.16 / .3 / Box | C안 · 붉은 밀봉 봉지와 노란 칩 두 장 |
-| instant_noodles / Instant Noodles | .30×.18×.25 / .4 / Box | 노란 낮은 베개형 포장, 붉은 사선 띠·면 그릇 / `QUICK NOODLES` |
+| instant_noodles / Instant Noodles | .30×.18×.25 / .4 / Box | C안 · 붉은 봉지와 양옆 밀봉부, 물결치는 면과 달걀 |
 | cereal / Cereal | .30×.40×.20 / .8 / Box | C안 · 갈색 상자, 노란 링과 우유 물결 |
-| juice / Juice | .24×.38×.24 / 1.5 / Box | 주황 팩, 녹색 뚜껑, 큰 오렌지 단면 / `SUN JUICE` |
-| cooking_oil / Cooking Oil | .28×.40×.25 / 2 / Box | 황금색 용기, 짙은 녹색 라벨, 넓은 유선형 어깨 / `GOLD DROP` |
+| juice / Juice | .24×.38×.24 / 1.5 / Box | C안 · 노란 주스팩과 녹색 뚜껑, 복숭아 단면 |
+| cooking_oil / Cooking Oil | .28×.40×.25 / 2 / Box | C안 · 고리 손잡이가 있는 황금색 용기, 해바라기와 언덕 |
 | shampoo / Shampoo | .20×.35×.20 / 1 / Box | 분홍색 가는 용기, 큰 둥근 뚜껑·물결 패턴 / `SOFT WAVE` |
 | toilet_paper / Toilet Paper | .65×.45×.40 / 1.8 / Box | 흰 롤 묶음 그림, 하늘색 넓은 띠 / `SOFT ROLL` |
-| rice_bag / Rice Bag | .55×.30×.40 / 5 / Box | 낮고 두꺼운 크림 쌀 포대, 빨간 봉합선·큰 벼 그림 / `DAILY RICE` |
+| rice_bag / Rice Bag | .55×.30×.40 / 5 / Box | C안 · 양옆이 접힌 크림색 포대, 밥그릇과 벼 이삭 |
 | vacuum_cleaner / Vacuum Cleaner | .60×.75×.50 / 6 / Box | 세로형 보라/남색 가전 상자, 굵은 청소기 그림 / `DUST BUDDY` |
 | appliance / Appliance (legacy) | .70×.60×.50 / 8 / Box | 테스트용 주황 가전 상자 / `APPLIANCE`. 활성 판매 목록에는 추가하지 않으며 호환 에셋만 유지. |
 

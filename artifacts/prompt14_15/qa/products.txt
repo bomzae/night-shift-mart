@@ -1,0 +1,612 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PASS: one render can
+PASS: carry bounds can
+PASS: physics & data can
+PASS: single local surface can
+MASS 1.0000000000 expected 1.0000000000
+MODEL can [P: (-0.13384, -0.16, -0.13384), S: (0.26768, 0.322368, 0.26768)] collider=(0.28, 0.32, 0.28) triangles=428
+PASS: grounded at physical scale can
+PASS: shared can
+PASS: one render can
+PASS: carry bounds can
+PASS: physics & data can
+PASS: single local surface can
+PASS: shared can
+PASS: one render can
+PASS: carry bounds can
+PASS: physics & data can
+PASS: single local surface can
+PASS: shared can
+PASS: one render watermelon
+PASS: carry bounds watermelon
+PASS: physics & data watermelon
+PASS: single local surface watermelon
+MASS 4.0000000000 expected 4.0000000000
+MODEL watermelon [P: (-0.278652, -0.28, -0.278652), S: (0.557303, 0.61164, 0.557303)] collider=(0.56, 0.56, 0.56) triangles=328
+PASS: grounded at physical scale watermelon
+PASS: shared watermelon
+PASS: one render watermelon
+PASS: carry bounds watermelon
+PASS: physics & data watermelon
+PASS: single local surface watermelon
+PASS: shared watermelon
+PASS: unchanged appliance
+PASS: one render bread
+PASS: carry bounds bread
+PASS: physics & data bread
+PASS: single local surface bread
+MASS 0.5000000000 expected 0.5000000000
+MODEL bread [P: (-0.2485, -0.11, -0.12), S: (0.497, 0.21978, 0.24)] collider=(0.5, 0.22, 0.24) triangles=252
+PASS: grounded at physical scale bread
+PASS: shared bread
+PASS: one render bread
+PASS: carry bounds bread
+PASS: physics & data bread
+PASS: single local surface bread
+PASS: shared bread
+PASS: one render bread
+PASS: carry bounds bread
+PASS: physics & data bread
+PASS: single local surface bread
+PASS: shared bread
+PASS: one render milk
+PASS: carry bounds milk
+PASS: physics & data milk
+PASS: single local surface milk
+MASS 1.5000000000 expected 1.5000000000
+MODEL milk [P: (-0.125, -0.24, -0.125), S: (0.25, 0.48, 0.25)] collider=(0.25, 0.48, 0.25) triangles=96
+PASS: grounded at physical scale milk
+PASS: shared milk
+PASS: one render milk
+PASS: carry bounds milk
+PASS: physics & data milk
+PASS: single local surface milk
+PASS: shared milk
+PASS: one render milk
+PASS: carry bounds milk
+PASS: physics & data milk
+PASS: single local surface milk
+PASS: shared milk
+PASS: one render glass_drink
+PASS: carry bounds glass_drink
+PASS: physics & data glass_drink
+PASS: single local surface glass_drink
+MASS 1.2000000477 expected 1.2000000000
+MODEL glass_drink [P: (-0.1, -0.225, -0.1), S: (0.2, 0.45, 0.2)] collider=(0.2, 0.45, 0.2) triangles=256
+PASS: grounded at physical scale glass_drink
+PASS: shared glass_drink
+PASS: one render glass_drink
+PASS: carry bounds glass_drink
+PASS: physics & data glass_drink
+PASS: single local surface glass_drink
+PASS: shared glass_drink
+PASS: one render glass_drink
+PASS: carry bounds glass_drink
+PASS: physics & data glass_drink
+PASS: single local surface glass_drink
+PASS: shared glass_drink
+PASS: unchanged detergent
+PASS: unchanged detergent
+PASS: unchanged frying_pan
+PASS: unchanged frying_pan
+PASS: unchanged microwave
+PASS: unchanged tv
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+MASS 0.3000000119 expected 0.3000000000
+MODEL chips [P: (-0.1743, -0.147288, -0.08), S: (0.3486, 0.2967, 0.16)] collider=(0.35, 0.3, 0.16) triangles=136
+PASS: grounded at physical scale chips
+PASS: shared chips
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render instant_noodles
+PASS: carry bounds instant_noodles
+PASS: physics & data instant_noodles
+PASS: single local surface instant_noodles
+MASS 0.4000000060 expected 0.4000000000
+MODEL instant_noodles [P: (-0.15, -0.09, -0.125), S: (0.3, 0.17928, 0.25)] collider=(0.3, 0.18, 0.25) triangles=120
+PASS: grounded at physical scale instant_noodles
+PASS: shared instant_noodles
+PASS: one render instant_noodles
+PASS: carry bounds instant_noodles
+PASS: physics & data instant_noodles
+PASS: single local surface instant_noodles
+PASS: shared instant_noodles
+PASS: one render instant_noodles
+PASS: carry bounds instant_noodles
+PASS: physics & data instant_noodles
+PASS: single local surface instant_noodles
+PASS: shared instant_noodles
+PASS: one render cereal
+PASS: carry bounds cereal
+PASS: physics & data cereal
+PASS: single local surface cereal
+MASS 0.8000000119 expected 0.8000000000
+MODEL cereal [P: (-0.15, -0.2, -0.1), S: (0.3, 0.4024, 0.2)] collider=(0.3, 0.4, 0.2) triangles=88
+PASS: grounded at physical scale cereal
+PASS: shared cereal
+PASS: one render cereal
+PASS: carry bounds cereal
+PASS: physics & data cereal
+PASS: single local surface cereal
+PASS: shared cereal
+PASS: one render cereal
+PASS: carry bounds cereal
+PASS: physics & data cereal
+PASS: single local surface cereal
+PASS: shared cereal
+PASS: one render juice
+PASS: carry bounds juice
+PASS: physics & data juice
+PASS: single local surface juice
+MASS 1.5000000000 expected 1.5000000000
+MODEL juice [P: (-0.12, -0.19, -0.12), S: (0.24, 0.38, 0.24)] collider=(0.24, 0.38, 0.24) triangles=212
+PASS: grounded at physical scale juice
+PASS: shared juice
+PASS: one render juice
+PASS: carry bounds juice
+PASS: physics & data juice
+PASS: single local surface juice
+PASS: shared juice
+PASS: one render juice
+PASS: carry bounds juice
+PASS: physics & data juice
+PASS: single local surface juice
+PASS: shared juice
+PASS: one render cooking_oil
+PASS: carry bounds cooking_oil
+PASS: physics & data cooking_oil
+PASS: single local surface cooking_oil
+MASS 2.0000000000 expected 2.0000000000
+MODEL cooking_oil [P: (-0.14, -0.2, -0.125), S: (0.28, 0.4, 0.25)] collider=(0.28, 0.4, 0.25) triangles=300
+PASS: grounded at physical scale cooking_oil
+PASS: shared cooking_oil
+PASS: one render cooking_oil
+PASS: carry bounds cooking_oil
+PASS: physics & data cooking_oil
+PASS: single local surface cooking_oil
+PASS: shared cooking_oil
+PASS: one render cooking_oil
+PASS: carry bounds cooking_oil
+PASS: physics & data cooking_oil
+PASS: single local surface cooking_oil
+PASS: shared cooking_oil
+PASS: unchanged shampoo
+PASS: unchanged shampoo
+PASS: unchanged shampoo
+PASS: unchanged toilet_paper
+PASS: unchanged toilet_paper
+PASS: one render rice_bag
+PASS: carry bounds rice_bag
+PASS: physics & data rice_bag
+PASS: single local surface rice_bag
+MASS 5.0000000000 expected 5.0000000000
+MODEL rice_bag [P: (-0.275, -0.15, -0.2), S: (0.55, 0.2982, 0.4)] collider=(0.55, 0.3, 0.4) triangles=140
+PASS: grounded at physical scale rice_bag
+PASS: shared rice_bag
+PASS: one render rice_bag
+PASS: carry bounds rice_bag
+PASS: physics & data rice_bag
+PASS: single local surface rice_bag
+PASS: shared rice_bag
+PASS: unchanged vacuum_cleaner
+PASS: unchanged vacuum_cleaner
+PASS: one render rice_bag
+PASS: carry bounds rice_bag
+PASS: physics & data rice_bag
+PASS: single local surface rice_bag
+PASS: shared rice_bag
+PASS: one render rice_bag
+PASS: carry bounds rice_bag
+PASS: physics & data rice_bag
+PASS: single local surface rice_bag
+PASS: shared rice_bag
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render instant_noodles
+PASS: carry bounds instant_noodles
+PASS: physics & data instant_noodles
+PASS: single local surface instant_noodles
+PASS: shared instant_noodles
+PASS: one render instant_noodles
+PASS: carry bounds instant_noodles
+PASS: physics & data instant_noodles
+PASS: single local surface instant_noodles
+PASS: shared instant_noodles
+PASS: one render bread
+PASS: carry bounds bread
+PASS: physics & data bread
+PASS: single local surface bread
+PASS: shared bread
+PASS: one render bread
+PASS: carry bounds bread
+PASS: physics & data bread
+PASS: single local surface bread
+PASS: shared bread
+PASS: unchanged frying_pan
+PASS: unchanged frying_pan
+PASS: unchanged microwave
+PASS: unchanged tv
+PASS: unchanged vacuum_cleaner
+PASS: unchanged vacuum_cleaner
+PASS: one render cereal
+PASS: carry bounds cereal
+PASS: physics & data cereal
+PASS: single local surface cereal
+PASS: shared cereal
+PASS: one render cereal
+PASS: carry bounds cereal
+PASS: physics & data cereal
+PASS: single local surface cereal
+PASS: shared cereal
+PASS: one render can
+PASS: carry bounds can
+PASS: physics & data can
+PASS: single local surface can
+PASS: shared can
+PASS: one render can
+PASS: carry bounds can
+PASS: physics & data can
+PASS: single local surface can
+PASS: shared can
+PASS: one render milk
+PASS: carry bounds milk
+PASS: physics & data milk
+PASS: single local surface milk
+PASS: shared milk
+PASS: one render milk
+PASS: carry bounds milk
+PASS: physics & data milk
+PASS: single local surface milk
+PASS: shared milk
+PASS: one render juice
+PASS: carry bounds juice
+PASS: physics & data juice
+PASS: single local surface juice
+PASS: shared juice
+PASS: one render juice
+PASS: carry bounds juice
+PASS: physics & data juice
+PASS: single local surface juice
+PASS: shared juice
+PASS: unchanged detergent
+PASS: unchanged detergent
+PASS: unchanged shampoo
+PASS: unchanged shampoo
+PASS: unchanged toilet_paper
+PASS: unchanged toilet_paper
+PASS: one render cooking_oil
+PASS: carry bounds cooking_oil
+PASS: physics & data cooking_oil
+PASS: single local surface cooking_oil
+PASS: shared cooking_oil
+PASS: one render cooking_oil
+PASS: carry bounds cooking_oil
+PASS: physics & data cooking_oil
+PASS: single local surface cooking_oil
+PASS: shared cooking_oil
+PASS: one render watermelon
+PASS: carry bounds watermelon
+PASS: physics & data watermelon
+PASS: single local surface watermelon
+PASS: shared watermelon
+PASS: one render watermelon
+PASS: carry bounds watermelon
+PASS: physics & data watermelon
+PASS: single local surface watermelon
+PASS: shared watermelon
+PASS: one render milk
+PASS: carry bounds milk
+PASS: physics & data milk
+PASS: single local surface milk
+PASS: shared milk
+PASS: one render milk
+PASS: carry bounds milk
+PASS: physics & data milk
+PASS: single local surface milk
+PASS: shared milk
+PASS: one render bread
+PASS: carry bounds bread
+PASS: physics & data bread
+PASS: single local surface bread
+PASS: shared bread
+PASS: one render bread
+PASS: carry bounds bread
+PASS: physics & data bread
+PASS: single local surface bread
+PASS: shared bread
+PASS: one render can
+PASS: carry bounds can
+PASS: physics & data can
+PASS: single local surface can
+PASS: shared can
+PASS: one render can
+PASS: carry bounds can
+PASS: physics & data can
+PASS: single local surface can
+PASS: shared can
+PASS: unchanged detergent
+PASS: unchanged detergent
+PASS: unchanged tv
+PASS: one render instant_noodles
+PASS: carry bounds instant_noodles
+PASS: physics & data instant_noodles
+PASS: single local surface instant_noodles
+PASS: shared instant_noodles
+PASS: one render instant_noodles
+PASS: carry bounds instant_noodles
+PASS: physics & data instant_noodles
+PASS: single local surface instant_noodles
+PASS: shared instant_noodles
+PASS: one render instant_noodles
+PASS: carry bounds instant_noodles
+PASS: physics & data instant_noodles
+PASS: single local surface instant_noodles
+PASS: shared instant_noodles
+PASS: one render can
+PASS: carry bounds can
+PASS: physics & data can
+PASS: single local surface can
+PASS: shared can
+PASS: one render can
+PASS: carry bounds can
+PASS: physics & data can
+PASS: single local surface can
+PASS: shared can
+PASS: one render can
+PASS: carry bounds can
+PASS: physics & data can
+PASS: single local surface can
+PASS: shared can
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render can
+PASS: carry bounds can
+PASS: physics & data can
+PASS: single local surface can
+PASS: shared can
+PASS: one render can
+PASS: carry bounds can
+PASS: physics & data can
+PASS: single local surface can
+PASS: shared can
+PASS: one render can
+PASS: carry bounds can
+PASS: physics & data can
+PASS: single local surface can
+PASS: shared can
+PASS: one render cereal
+PASS: carry bounds cereal
+PASS: physics & data cereal
+PASS: single local surface cereal
+PASS: shared cereal
+PASS: one render cereal
+PASS: carry bounds cereal
+PASS: physics & data cereal
+PASS: single local surface cereal
+PASS: shared cereal
+PASS: one render cereal
+PASS: carry bounds cereal
+PASS: physics & data cereal
+PASS: single local surface cereal
+PASS: shared cereal
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render instant_noodles
+PASS: carry bounds instant_noodles
+PASS: physics & data instant_noodles
+PASS: single local surface instant_noodles
+PASS: shared instant_noodles
+PASS: one render instant_noodles
+PASS: carry bounds instant_noodles
+PASS: physics & data instant_noodles
+PASS: single local surface instant_noodles
+PASS: shared instant_noodles
+PASS: one render instant_noodles
+PASS: carry bounds instant_noodles
+PASS: physics & data instant_noodles
+PASS: single local surface instant_noodles
+PASS: shared instant_noodles
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render juice
+PASS: carry bounds juice
+PASS: physics & data juice
+PASS: single local surface juice
+PASS: shared juice
+PASS: one render juice
+PASS: carry bounds juice
+PASS: physics & data juice
+PASS: single local surface juice
+PASS: shared juice
+PASS: one render juice
+PASS: carry bounds juice
+PASS: physics & data juice
+PASS: single local surface juice
+PASS: shared juice
+PASS: one render milk
+PASS: carry bounds milk
+PASS: physics & data milk
+PASS: single local surface milk
+PASS: shared milk
+PASS: one render milk
+PASS: carry bounds milk
+PASS: physics & data milk
+PASS: single local surface milk
+PASS: shared milk
+PASS: one render milk
+PASS: carry bounds milk
+PASS: physics & data milk
+PASS: single local surface milk
+PASS: shared milk
+PASS: unchanged shampoo
+PASS: unchanged shampoo
+PASS: unchanged shampoo
+PASS: one render instant_noodles
+PASS: carry bounds instant_noodles
+PASS: physics & data instant_noodles
+PASS: single local surface instant_noodles
+PASS: shared instant_noodles
+PASS: one render instant_noodles
+PASS: carry bounds instant_noodles
+PASS: physics & data instant_noodles
+PASS: single local surface instant_noodles
+PASS: shared instant_noodles
+PASS: one render instant_noodles
+PASS: carry bounds instant_noodles
+PASS: physics & data instant_noodles
+PASS: single local surface instant_noodles
+PASS: shared instant_noodles
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render chips
+PASS: carry bounds chips
+PASS: physics & data chips
+PASS: single local surface chips
+PASS: shared chips
+PASS: one render cereal
+PASS: carry bounds cereal
+PASS: physics & data cereal
+PASS: single local surface cereal
+PASS: shared cereal
+PASS: one render cereal
+PASS: carry bounds cereal
+PASS: physics & data cereal
+PASS: single local surface cereal
+PASS: shared cereal
+PASS: one render cereal
+PASS: carry bounds cereal
+PASS: physics & data cereal
+PASS: single local surface cereal
+PASS: shared cereal
+PASS: one render cooking_oil
+PASS: carry bounds cooking_oil
+PASS: physics & data cooking_oil
+PASS: single local surface cooking_oil
+PASS: shared cooking_oil
+PASS: one render cooking_oil
+PASS: carry bounds cooking_oil
+PASS: physics & data cooking_oil
+PASS: single local surface cooking_oil
+PASS: shared cooking_oil
+PASS: one render cooking_oil
+PASS: carry bounds cooking_oil
+PASS: physics & data cooking_oil
+PASS: single local surface cooking_oil
+PASS: shared cooking_oil
+PASS: multiple starter instances can
+PASS: multiple starter instances milk
+PASS: multiple starter instances cereal
+PASS: multiple starter instances chips
+PASS: multiple starter instances watermelon
+PASS: multiple starter instances glass_drink
+PASS: multiple starter instances juice
+PASS: multiple starter instances bread
+PASS: multiple starter instances instant_noodles
+PASS: multiple starter instances cooking_oil
+PASS: multiple starter instances rice_bag
+PASS: two independent print sheets
+PASS: one opaque matte atlas original
+PASS: one opaque matte atlas pantry
+STARTER { &"can": 13, &"watermelon": 4, &"bread": 7, &"milk": 10, &"glass_drink": 3, &"chips": 17, &"instant_noodles": 14, &"cereal": 11, &"juice": 8, &"cooking_oil": 8, &"rice_bag": 4 }
+PASS: physical hold can
+PASS: both gloves within 25 mm of printed surface can
+GLOVES can surface=(0.003328, 0.002957) physical=(-0.003998, -0.004)
+PASS: physical hold milk
+PASS: both gloves within 25 mm of printed surface milk
+GLOVES milk surface=(0.004, 0.004) physical=(-0.004, -0.004)
+PASS: physical hold cereal
+PASS: both gloves within 25 mm of printed surface cereal
+GLOVES cereal surface=(0.003999, 0.003999) physical=(-0.003999, -0.003999)
+PASS: physical hold chips
+PASS: both gloves within 25 mm of printed surface chips
+GLOVES chips surface=(0.005992, 0.002869) physical=(-0.003999, -0.004)
+PASS: physical hold watermelon
+PASS: both gloves within 25 mm of printed surface watermelon
+GLOVES watermelon surface=(0.00205, 0.007533) physical=(-0.004, -0.004)
+PASS: physical hold glass_drink
+PASS: both gloves within 25 mm of printed surface glass_drink
+GLOVES glass_drink surface=(0.003835, 0.002223) physical=(-0.004001, -0.003999)
+PASS: physical hold juice
+PASS: both gloves within 25 mm of printed surface juice
+GLOVES juice surface=(0.004, 0.003998) physical=(-0.004, -0.003998)
+PASS: physical hold bread
+PASS: both gloves within 25 mm of printed surface bread
+GLOVES bread surface=(0.004816, 0.000598) physical=(-0.003572, -0.004)
+PASS: physical hold instant_noodles
+PASS: both gloves within 25 mm of printed surface instant_noodles
+GLOVES instant_noodles surface=(0.002208, 0.000967) physical=(-0.000492, -0.001806)
+PASS: physical hold cooking_oil
+PASS: both gloves within 25 mm of printed surface cooking_oil
+GLOVES cooking_oil surface=(0.003982, 0.001784) physical=(-0.004001, -0.003999)
+PASS: physical hold rice_bag
+PASS: both gloves within 25 mm of printed surface rice_bag
+GLOVES rice_bag surface=(0.005758, 0.002531) physical=(-0.002439, -0.003999)
+HEADLESS TEST completed

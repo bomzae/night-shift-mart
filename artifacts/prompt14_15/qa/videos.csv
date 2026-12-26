@@ -1,0 +1,4 @@
+file,width,height,fps,decoded_frames,seconds
+cart.mp4,1280,720,30.0,116,3.867
+throw.mp4,2560,720,30.0,48,1.600
+restock.mp4,2560,720,30.0,113,3.767

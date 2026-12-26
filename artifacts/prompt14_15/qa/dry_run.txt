@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PASS: Main grab glass_drink
+PASS: Main grab juice
+PASS: juice throw
+PASS: Main grab bread
+PASS: Main grab instant_noodles
+PASS: Main grab cooking_oil
+PASS: Main grab rice_bag
+PASS: starter shelf ray
+PASS: starter stock picked up
+EXTRACT (0.312496, 1.081307, 1.0882)
+PASS: starter product actually withdrawn
+RESTOCK at 135 (0.312496, 1.315013, -0.39993)
+PASS: same physical product placed in recessed tier
+PASS: physical cart cargo glass_drink
+PASS: physical cart cargo juice
+PASS: physical cart cargo bread
+PASS: physical cart cargo instant_noodles
+PASS: physical cart cargo cooking_oil
+PASS: physical cart cargo rice_bag
+TRIANGLES 240 old 33120 new 51200
+PASS: 240 packages at or below approved 51648-triangle reference
+completed res://artifacts/prompt14_15/godot/ Main reel, failures=0
+HEADLESS TEST completed
