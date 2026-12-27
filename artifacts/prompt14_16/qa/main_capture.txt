@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+AUTO STOCK COMPLETE: 131 products
+PASS: Main grab detergent
+PASS: Main grab frying_pan
+PASS: frying_pan throw
+PASS: Main grab shampoo
+PASS: Main grab toilet_paper
+PASS: starter shelf ray
+PASS: starter stock picked up
+EXTRACT (0.624999, 1.408778, 1.015484)
+PASS: starter product actually withdrawn
+RESTOCK at 135 (0.624999, 0.73509, -0.364974)
+PASS: same physical product placed on source shelf
+PASS: physical cart cargo detergent
+PASS: physical cart cargo frying_pan
+PASS: physical cart cargo shampoo
+PASS: physical cart cargo toilet_paper
+PASS: grabbable pan with normal product controls
+PASS: original HP and full-charge price scaling
+PAN hits=1 damage=10.2 HP=289.8 peak_y=0.11278723925352
+PASS: one real pan hit with expected damage
+PASS: boss stays grounded through the hit
+TRIANGLES 240 old 2880 new 50400
+PASS: baseline is 240 original box products
+PASS: 240 household meshes within the 14.15 triangle count
+PASS: adjacent benchmark items fit detergent
+PASS: adjacent benchmark items fit frying_pan
+PASS: adjacent benchmark items fit shampoo
+PASS: adjacent benchmark items fit toilet_paper
+SAMPLES 0 [7221, 6929, 6849, 8802, 6969, 6895, 6653, 9118, 7034, 6903, 7472, 6572, 9221, 6767, 8673, 6997, 6872, 6652, 8412, 6954, 7166, 6844, 7331, 8232, 5921, 5571, 5509, 5383, 5472, 5687, 5363, 5193, 6563, 5774, 6469, 6150, 5336, 5367, 5498, 5049, 5286, 5435, 5036, 5524, 5534, 5027, 5382, 5762, 5081, 5528, 5304, 5066, 5377, 5153, 5070, 5725, 7009, 5526, 5689, 5409, 5140, 5389, 6648, 6178, 5334, 5394, 5270, 5069, 5252, 5171, 5089, 5623, 5668, 5255, 6878, 6064, 5265, 5517, 5174, 5180, 5867, 5215, 5003, 5258, 5085, 5248, 5266, 5009, 4898, 5422, 5197, 5678, 5782, 5429, 5137, 6268, 5469, 5277, 5416, 5930]
+BENCH 0 viewport=(1280, 720) median_us=5524 p95_us=8232 visible_calls=723 primitives=3040 total_calls=750 total_primitives=9372
+SAMPLES 1 [4905, 5196, 4978, 5079, 5290, 5007, 4891, 5379, 5268, 4753, 5212, 5148, 4854, 5199, 5057, 4830, 5359, 6590, 5282, 5338, 6492, 5041, 5160, 5063, 4810, 5267, 5084, 4877, 4931, 5070, 4833, 4948, 5423, 6195, 5131, 5333, 5133, 5148, 5282, 4798, 4876, 4835, 5249, 5282, 4994, 5041, 5089, 4899, 4960, 5043, 4946, 4714, 5292, 5369, 4889, 5130, 5040, 4781, 5099, 6195, 5061, 5418, 4837, 4743, 5569, 4990, 4803, 4810, 4904, 4997, 4991, 5142, 5125, 5265, 5018, 6067, 5076, 4762, 4972, 5099, 4918, 5049, 5895, 5270, 5261, 6108, 5171, 5303, 5168, 5012, 5233, 6044, 5028, 5308, 5271, 5033, 4697, 5533, 5291, 4870]
+BENCH 1 viewport=(1280, 720) median_us=5084 p95_us=6067 visible_calls=723 primitives=50560 total_calls=750 total_primitives=147972
+SAMPLES 1 [4127, 4254, 3781, 3611, 3867, 4208, 3863, 3634, 3688, 4175, 3791, 3747, 3588, 4182, 3919, 3872, 3630, 4637, 4114, 3592, 3645, 4329, 4138, 3958, 4495, 4636, 4271, 4109, 3940, 4264, 3945, 3644, 3827, 3844, 3714, 3488, 3445, 4629, 4309, 3967, 3863, 3897, 4015, 3990, 3900, 3782, 4424, 3968, 4011, 3935, 3835, 4235, 4076, 4032, 4162, 3979, 3948, 3701, 3726, 3754, 3957, 3834, 3903, 4129, 4179, 3868, 3509, 3964, 4336, 4093, 3570, 3861, 4210, 3831, 3600, 3547, 4310, 3925, 3688, 3628, 4308, 3952, 3636, 3609, 4677, 4210, 3793, 3652, 4190, 4887, 4158, 4081, 4017, 4087, 4135, 3953, 4080, 4685, 3694, 3964]
+BENCH 1 viewport=(1280, 720) median_us=3953 p95_us=4629 visible_calls=723 primitives=50560 total_calls=750 total_primitives=147972
+SAMPLES 0 [4303, 4218, 4821, 4506, 4224, 4453, 4136, 4112, 4020, 4538, 4778, 4989, 4527, 4697, 4330, 4814, 4465, 4191, 4519, 4718, 4618, 4317, 4747, 4414, 4015, 3953, 4421, 4545, 3953, 4163, 4719, 4297, 4227, 4779, 4514, 4191, 4227, 4976, 4627, 4332, 5078, 4887, 4042, 4147, 4318, 4163, 3999, 4399, 4900, 4225, 4381, 5262, 5137, 4608, 4528, 4281, 4704, 4485, 4703, 4528, 4696, 5079, 4868, 4778, 4453, 4359, 4178, 4737, 4689, 4542, 5600, 4582, 4565, 4415, 4758, 4494, 5000, 5534, 4682, 4599, 5032, 4583, 3978, 4374, 4776, 4226, 4038, 4666, 4433, 4043, 4074, 5174, 4730, 4406, 4489, 4598, 4258, 4299, 4458, 6199]
+BENCH 0 viewport=(1280, 720) median_us=4514 p95_us=5137 visible_calls=723 primitives=3040 total_calls=750 total_primitives=9372
+completed res://artifacts/prompt14_16/godot/ Main reel, failures=0

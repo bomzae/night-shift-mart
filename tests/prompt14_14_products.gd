@@ -2,7 +2,8 @@ extends "res://tests/prompt14_12_1_carry.gd"
 
 const ORIGINAL := [&"can", &"milk", &"cereal", &"chips", &"watermelon"]
 const PANTRY := [&"glass_drink", &"juice", &"bread", &"instant_noodles", &"cooking_oil", &"rice_bag"]
-const PRINTED := ORIGINAL + PANTRY
+const HOUSEHOLD := [&"detergent", &"shampoo", &"toilet_paper", &"frying_pan"]
+const PRINTED := ORIGINAL + PANTRY + HOUSEHOLD
 
 func run_checks() -> void:
 	await starter_main()
@@ -37,15 +38,18 @@ func run_checks() -> void:
 			check(absf(bounds.position.y+size.y*.5)<.005 and bounds.end.y < size.y*.5+(.052 if key==&"watermelon" else .01) and
 				bounds.size.x <= size.x+.002 and bounds.size.z <= size.z+.002 and
 				bounds.size.x > size.x*.79 and bounds.size.z > size.z*.87, "grounded at physical scale "+key)
-		var group := "original" if key in ORIGINAL else "pantry"
+		var group := "original" if key in ORIGINAL else ("pantry" if key in PANTRY else "household")
 		if not inks.has(group): inks[group] = art.mesh.surface_get_material(0)
 		var ink := inks[group]
 		check(ink != null and ink == art.mesh.surface_get_material(0) and meshes[key] == art.mesh and grips[key] == grip.mesh, "shared "+key)
 		counts[key] = counts.get(key,0)+1
 	for key in PRINTED:
 		check(counts.get(key,0) >= 2,"multiple starter instances "+key)
-	check(inks.size() == 2 and inks.original != inks.pantry and
-		inks.original.albedo_texture != inks.pantry.albedo_texture, "two independent print sheets")
+	check(inks.size() == 3, "three product libraries")
+	for pair in [["original","pantry"], ["pantry","household"], ["original","household"]]:
+		var a := inks[pair[0]]
+		var b := inks[pair[1]]
+		check(a != b and a.albedo_texture != b.albedo_texture, "independent print sheets "+str(pair))
 	for group in inks:
 		var ink := inks[group]
 		check(ink != null and ink.albedo_texture != null and ink.albedo_texture.get_size() == Vector2(2048,1024) and

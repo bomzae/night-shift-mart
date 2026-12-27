@@ -6,11 +6,19 @@ import sys
 from imageio_ffmpeg import get_ffmpeg_exe
 
 base = Path(__file__).resolve().parents[1]
-pantry = "--pantry" in sys.argv
-raw = base / (".godot/pantryFilm" if pantry else ".godot/marketFilm")
-out = base / "artifacts" / ("prompt14_15" if pantry else "prompt14_14") / "animation"
+if "--household" in sys.argv:
+    folder, film, cart_count = "prompt14_16", "householdFilm", 86
+elif "--pantry" in sys.argv:
+    folder, film, cart_count = "prompt14_15", "pantryFilm", 116
+else:
+    folder, film, cart_count = "prompt14_14", "marketFilm", 101
+raw = base / ".godot" / film
+out = base / "artifacts" / folder / "animation"
 out.mkdir(exist_ok=True, parents=True)
-for key, count in [("cart", 116 if pantry else 101), ("throw", 48), ("restock", 113)]:
+clips = [("cart", cart_count), ("throw", 48), ("restock", 113)]
+if "--household" in sys.argv:
+    clips.append(("pan_hit", 84))
+for key, count in clips:
     cmd = [get_ffmpeg_exe(), "-v", "error", "-y"]
     for suffix in (["_player", ""] if key != "cart" else [""]):
         for index in range(count):

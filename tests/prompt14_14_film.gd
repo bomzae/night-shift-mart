@@ -5,6 +5,7 @@ var frames_dir := "res://.godot/marketFilm/"
 var goods := ["can","milk","cereal","chips","watermelon"]
 var throw_key := "can"
 var return_shelf := "CerealShelf"
+var withdrawal_height := .85
 var scale_positions := [1.02,.61,.16,-.32,-.94]
 var film := DisplayServer.get_name() != "headless"
 var view: SubViewport
@@ -227,17 +228,18 @@ func restock() -> void:
 	var returned := false
 	for tick in 225:
 		if tick<29:
-			interaction.camera.look_at(start.lerp(shelf.to_global(Vector3(x,.85,0)),tick/29.0))
+			interaction.camera.look_at(start.lerp(shelf.to_global(Vector3(x,withdrawal_height,0)),tick/29.0))
 		if tick==64:
 			print("EXTRACT ",shelf.to_local(item.global_position))
-			check(shelf.to_local(item.global_position).z>.6,"starter product actually withdrawn")
+			var clear_z: float = .6 if shelf.tier_height > 0 else .7 + item.definition.size.z*.5
+			check(shelf.to_local(item.global_position).z > clear_z,"starter product actually withdrawn")
 		if tick>=64:
 			var aim := shelf.to_global(Vector3(x,.65+shelf.tier_height+item.definition.size.y/2+.025,-.4))
-			interaction.camera.look_at(shelf.to_global(Vector3(x,.85,0)).lerp(aim,minf(1,(tick-64)/22.0)))
+			interaction.camera.look_at(shelf.to_global(Vector3(x,withdrawal_height,0)).lerp(aim,minf(1,(tick-64)/22.0)))
 		if tick>=135 and not returned and interaction.placement_shelf==shelf:
 			print("RESTOCK at ",tick," ",shelf.to_local(item.global_position))
 			interaction.toggle_grab()
 			returned = true
 		await shot("restock",tick)
 	await frames(60)
-	check(returned and shelf.has_stock(item),"same physical product placed in recessed tier")
+	check(returned and shelf.has_stock(item),"same physical product placed on source shelf")

@@ -3,6 +3,7 @@ extends RefCounted
 const LIBRARIES := [
 	preload("res://assets/products/products.glb"),
 	preload("res://assets/products/pantry.glb"),
+	preload("res://assets/products/household.glb"),
 ]
 static var packages: Dictionary[StringName, Mesh] = {}
 static var envelopes: Dictionary[ProductDefinition, PrimitiveMesh] = {}

@@ -1,0 +1,5 @@
+id,surfaces,vertices_glb,triangles,min_area_mm2,degenerates,w,h,d
+detergent,1,384,212,90.266,0,0.36,0.5,0.3
+frying_pan,1,388,220,171.541,0,0.846558,0.111,0.48
+shampoo,1,304,168,39.22,0,0.2,0.35,0.2
+toilet_paper,1,372,240,579.149,0,0.65,0.45,0.4

@@ -1,5 +1,53 @@
 # NIGHT SHIFT MART — 개발 메모
 
+## Prompt 14.16 — 생활용품·주방용품 4종
+
+[Blender 4종](artifacts/prompt14_16/blender/household.png) · [네 방향](artifacts/prompt14_16/comparison/turnaround.png) · [식용유와 용기 비교](artifacts/prompt14_16/blender/bottles.png) · [15종 통합](artifacts/prompt14_16/blender/all_products.png) · [실제 매장 진열](artifacts/prompt14_16/comparison/shelves.png) · [통로와 인물 크기](artifacts/prompt14_16/comparison/aisles.png)
+
+### 제작과 보존 범위
+
+기준은 `develop`의 `64c2d79`다. [19개 정의와 제작 현황](artifacts/prompt14_16/qa/catalog.csv) 중 활성 18종, 14.14~14.15 승인 11종, 이번 적용 4종, 남은 가전 3종이다. 레거시 `appliance`는 활성 목록에서 계속 제외한다.
+
+| ID | 실제 Box 폭×높이×깊이 (m) | 가격 / 질량 | 초기 수량 | 삼각형 |
+|---|---|---|---:|---:|
+| detergent | 0.36×0.50×0.30 | $30 / 2.5kg | 6 | 212 |
+| shampoo | 0.20×0.35×0.20 | $25 / 1kg | 8 | 168 |
+| toilet_paper | 0.65×0.45×0.40 | $22 / 1.8kg | 4 | 240 |
+| frying_pan | 0.85×0.12×0.48 | $120 / 3kg | 4 | 220 |
+
+- [Blender 원본](assets/products/household.blend)과 [GLB](assets/products/household.glb)는 [생성기](assets/products/build_household.py)와 [인쇄 스크립트](assets/products/print_household.py)로 만든다. [무결성](artifacts/prompt14_16/qa/integrity.csv)에서 승인 11종의 원본·GLB·PNG가 HEAD와 바이트 단위로 일치했다. 신규 GLB와 아틀라스도 별도 폴더에서 재생성해 일치를 확인했다.
+- 실행 코드 변경은 [ProductPackages](scripts/visuals/product_packages.gd)에 새 라이브러리를 등록한 한 줄이다. 가시 메시 한 개와 표면 하나, 동일 ID 메시 공유, 신규 네 상품이 같은 불투명 무광 재질·아틀라스 한 장을 공유한다. 프레임별 처리나 충돌체를 추가하지 않았다. [GLB 검사](artifacts/prompt14_16/qa/geometry.csv)에서 삼각형 840개, 퇴화 삼각형 0개, UV 범위 정상이다. Blender의 닫힌 면, 법선 일관성과 양의 부피 검사를 통과했다. 세 인쇄 영역의 반복 경계에서 양쪽 픽셀도 확인했다.
+- 기존 초기 재고 131개 중 신규 22개, 앞서 승인된 99개에 인쇄 외형이 붙는다. 카탈로그, 가격·질량, 충돌체, 파지, 전투, 인물, 진열 규칙, 초기 수량과 매대 배정, 등장 확률은 유지했다. **인접 매대의 같은 상품 반복은 전체 디자인 완료 후 별도 작업**이다. 남은 항목은 `tv`, `microwave`, `vacuum_cleaner`다. 기존 Known TODO를 그대로 유지한다.
+
+### 시각 검토와 재검사
+
+1. 초기 렌더에서 세제의 그림이 어깨에서 꺾였다. 앞면에 맞춰 물방울의 인쇄 범위를 다시 설정하고 손잡이 구멍을 넓혔다. 화장지는 민트색 종이 포장 안을 비워 심지가 막히지 않도록 했다. 셰이더에 투명도를 쓰지 않았다. 프라이팬은 짙은 몸체의 바닥과 내벽을 파고 입구와 주황색 손잡이를 분리해 읽히도록 했다. [최종 팬 확대](artifacts/prompt14_16/blender/skillet.png)
+2. 첫 프라이팬은 장갑 꼭짓점과 가장자리가 약 27.6mm 떨어졌다. 손잡이의 진행 방향, 끝 단면과 옆벽 하단을 기존 박스 안에서 조정했다. [15종 자동 검사](artifacts/prompt14_16/qa/products.txt)의 안정화 95틱 뒤 양손 각각에서 장갑 꼭짓점과 인쇄 면 사이 최단 거리 중 큰 값은 세제 3.2mm, 샴푸 3.2mm, 화장지 1.6mm, 팬 23.7mm다. 기존 25mm 기준을 유지한다.
+3. [신규 4종만 따로 파지](artifacts/prompt14_16/qa/contacts.gd)한 다음 실제 외부 손 메시와 상품의 [삼각형·모서리 간 최소 거리](artifacts/prompt14_16/qa/measure_contact.py)를 추가로 계산했다. [별도 측정 결과](artifacts/prompt14_16/qa/surface_gaps.csv)에서 팬 손잡이 쪽은 접촉, 받치는 쪽은 약 1.84mm, 세제는 몸통 0~3.39mm와 손잡이 최단 약 99.45mm다. 0은 두 표면이 만나는 경우로 미세한 겹침을 포함한다. 두 검사는 샘플 범위와 대기 자세가 달라 구분한다. 1인칭은 투영된 장갑으로 화면상 접점만 검토했다. [접점 확대](artifacts/prompt14_16/comparison/contact.png) · [양 시점](artifacts/prompt14_16/comparison/grips.png) · [반대편과 측면](artifacts/prompt14_16/comparison/profiles.png)
+4. 촬영 스크립트의 피해량 타입 추론 오류를 명시적 float로 고쳤다. 처음에는 다단 매대에서 쓰던 0.85m 조준점으로 낮은 팬 매대의 배치 의도가 계속 유지돼 상품 추출 검사가 실패했다. 1.58m도 개구부 안에 머물렀다. 촬영에서 조준점을 2.26m로 올려 매대 전면의 1.85m 높이를 벗어나게 한 뒤 다시 조준했다. 기존 다단 촬영은 원래 높이를 유지한다. 낮은 매대의 추출 기준은 상품 절반 깊이까지 포함해 0.94m로 강화했고 실제 중심은 약 1.015m까지 나왔다. 이후 같은 실물을 원래 선반 안쪽 약 −0.365m에 반환했다.
+5. [프라이팬 장면](scenes/interactables/products/frying_pan.tscn)은 `GrabbableBody` 판매 상품이다. `WeaponBody` 전용 근접 휘두르기나 손잡이 전용 히트박스는 없다. 기존 3kg 박스와 가격·충전 비례의 상품 투척을 유지했다. 가시 팬은 약 0.847×0.111×0.480m다. 깊게 파인 내부와 손잡이 주변 빈 곳에도 기존 Box 판정이 남는다. 세제 손잡이와 화장지 심지 역시 장식 형상이다.
+
+
+### Main과 성능
+
+- Godot 4.7.2에서 [통합 촬영](tests/prompt14_16_film.gd)을 창 모드 한 번으로 진행했다. [실행 기록](artifacts/prompt14_16/qa/main_capture.txt)의 실패 수는 0이다. 실제 초기 매대, 양 시점 파지와 MP4 4개의 주요 프레임을 열어 확인했다. 겉면이 사라지거나 무늬가 끊어진 곳은 보이지 않았다. 프라이팬 확대용 보조 카메라 한 곳은 매대 뒤판에 가려 제외했다. 매대 정면과 통로, 파지와 위쪽에서 본 팬은 별도 구도에서 확인했다.
+- 기존 테스트의 Main에서는 자동 일정·고객 생성·배송을 중지하고 진열과 조작 촬영 중 직원 HP를 10,000으로 둔다. 크기 비교용 상품과 고객만 정지시켰다. [카트](artifacts/prompt14_16/animation/cart.mp4)는 바로 위에서 실물 4개를 순서대로 떨어뜨려 적재 목록과 합계 8.3kg을 확인했다. [낮은 매대 재진열](artifacts/prompt14_16/animation/restock.mp4)과 [일반 투척](artifacts/prompt14_16/animation/throw.mp4)은 1인칭과 같은 틱의 외부 시점이다.
+- [프라이팬 실전 투척](artifacts/prompt14_16/animation/pan_hit.mp4)에서는 직원 HP를 기본 100으로 되돌리고 Main에서 KING RAT을 생성해 접근시켰다. 최대 충전 투척 1회로 10.2 피해, HP 300 → 289.8, 관찰 구간 Actor 최고 Y 0.113m로 기존 지상 반응을 유지했다. [주요 프레임](artifacts/prompt14_16/comparison/pan_hit.jpg) · [영상 디코딩 검사](artifacts/prompt14_16/qa/videos.csv) 30fps 총 331프레임
+- [240개 비교 화면](artifacts/prompt14_16/comparison/benchmark.png)과 [성능 기록](artifacts/prompt14_16/qa/performance.csv)은 GTX 1660, Compatibility, 1280×720, VSync 해제 조건이다. 기존 20×12 배치에 각 60개를 고정하고 팬 옆에는 세제와 샴푸가 오도록 했다. 동일 Main과 카메라에서 기존 → 신규 → 신규 → 기존 순으로 워밍업 후 구간별 100프레임씩 측정했다.
+
+| 240개 | 상품 삼각형 | 가시 / 전체 Draw Calls | 프레임 중앙값 | P95 |
+|---|---:|---:|---:|---:|
+| 기존 4종 박스 | 2,880 | 723 / 750 | 5.07ms | 7.03ms |
+| 생활·주방용품 | 50,400 | 723 / 750 | 4.71ms | 5.42ms |
+
+신규 삼각형 수는 14.15의 240개 기준인 51,200개 안에 있다. 그림자 등을 포함한 전체 프리미티브는 9,372개에서 147,972개로 증가했다. 구간 중앙값이 기존 5.52·4.51ms, 신규 5.08·3.95ms로 시간대에 따라 함께 내려갔다. 호출 수는 같지만 이 측정에서 일반적인 성능 향상을 결론 내리기 어렵다.
+
+### 회귀 결과와 수동 확인
+
+- 상품 검사의 대상 ID를 11종에서 15종으로 늘렸다. 기존 두 인쇄군 사이의 독립성 검사를 유지하고 신규 재질과 기존 두 재질도 각각 비교한다. 손 간격, 크기, 반복 배치, 물리 인스턴스 검사를 그대로 적용했다.
+- 프로젝트 임포트와 촬영 스크립트 사전 구문 검사 통과. `tests/run_headless.ps1`의 격리 복사본 세 곳은 첫 임포트에서 폰트 캐시를 찾지 못했으며 러너의 1회 재임포트로 모두 정상화됐다. [관련 회귀 80/80, 4,651 PASS](artifacts/prompt14_16/qa/regression.csv). 상품·선반·파지·물리·무기·카트·고객·계산·절도·전투 등으로, 상품 682개와 [14.13.1 접지 114개](artifacts/prompt14_16/qa/ground.txt)를 포함한다. 기존 13.7 반복 진열 12/12, 앞 4개·뒤 8개, 잘못된 단 0개. [촬영 사전 검사](artifacts/prompt14_16/qa/dry_run.txt)와 [Main 600프레임](artifacts/prompt14_16/qa/main_smoke.txt) 통과. 최종 임포트, Main 및 창 촬영 로그에 오류·경고 0건.
+- 수동 확인 시 세제의 양손 받침과 프라이팬의 손잡이·테두리 접촉을 이동 중에도 본다. 선반 깊이 조준 중 상품은 손이 닿는 거리보다 더 멀리 나갈 수 있다. 밝은 곳에서 샴푸의 연보라색 어깨와 흰 화장지 윗면이 밝게 보이는 정도, 낮은 매대에서 팬을 꺼낼 때 시선을 올렸다가 다시 내려놓는 조작감도 점검한다.
+
 ## Prompt 14.15 — 음료·가공식품 6종
 
 [신규 Blender 라인업](artifacts/prompt14_15/blender/pantry.png) · [완성한 11종](artifacts/prompt14_15/blender/all_products.png) · [정면과 45도](artifacts/prompt14_15/comparison/categories.png) · [Main 매대](artifacts/prompt14_15/comparison/shelves.png) · [매장 거리와 인물 크기](artifacts/prompt14_15/comparison/aisles.png) · [양 시점 파지](artifacts/prompt14_15/comparison/grips.png) · [장갑 접점 확대](artifacts/prompt14_15/comparison/contact.png)

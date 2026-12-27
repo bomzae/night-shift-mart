@@ -1,5 +1,24 @@
 # NIGHT SHIFT MART — 아트 방향 검토
 
+## 상품 시안 C · Prompt 14.16 생활용품과 주방용품
+
+사용자가 14.15의 음료·포장 식품 6종을 승인했다. 14.14의 5종과 합쳐 11종을 원본 기준으로 보존한다. 이번에 4종을 더해 활성 18종 중 15종에 시안 C를 적용했다. 남은 3종은 전자레인지, TV, 진공청소기다.
+
+[신규 4종](artifacts/prompt14_16/blender/household.png) · [네 방향](artifacts/prompt14_16/comparison/turnaround.png) · [식용유·세제·샴푸](artifacts/prompt14_16/blender/bottles.png) · [팬 내부와 손잡이](artifacts/prompt14_16/blender/skillet.png) · [같은 축척의 15종](artifacts/prompt14_16/blender/all_products.png)
+
+| 상품 | 멀리서 읽히는 형태 | 인쇄와 표면 |
+|---|---|---|
+| 세제 `detergent` | 하늘색 몸통의 한쪽 어깨를 낮춰 손잡이 안을 비운다. 반대쪽에는 위가 벌어진 짙은 파란색 계량컵을 둔다. | 앞면에 물방울을 크게 배치한다. 물결과 거품은 옆으로 감고 경사가 큰 어깨에는 인쇄를 올리지 않는다. |
+| 샴푸 `shampoo` | 아래가 넓은 연보라색 용기에 짧은 목과 밝은 피스톤을 두고 진보라색 펌프 끝을 아래로 꺾는다. | 중심을 살짝 벗어난 크림색 꽃 한 송이, 분홍색 꽃술 주변과 양옆의 녹색 잎으로 식별한다. |
+| 화장지 `toilet_paper` | 흰 롤 두 개가 민트색 종이 포장 위아래로 드러난다. 갈색 심지에는 실제로 구멍을 뚫는다. | 바깥 둘레에 흰 깃털, 작은 구름과 민트색 물결을 인쇄한다. 포장 안에는 불투명한 벽을 한 겹 더 두어 위에서 보아도 구멍이 막히지 않는다. |
+| 프라이팬 `frying_pan` | 넓고 얕은 14각 팬의 바닥과 내벽, 두꺼운 가장자리를 구분한다. 연결부에서 주황색 손잡이로 이어진다. | 포장을 생략하고 무광 짙은 회색에 밝은 테두리와 따뜻한 손잡이 끝으로 면을 구분한다. |
+
+### 제작 기준
+
+- [인쇄 스크립트](assets/products/print_household.py)와 [Blender 생성기](assets/products/build_household.py)는 기존 `print_atlas` 및 `build_products`를 재사용한다. `assets/products/`에서 Pillow로 `python print_household.py`를 실행한 뒤 Blender 5.3에 `-b --factory-startup --python-exit-code 1 -P build_household.py -- all`을 전달한다. `export`는 원본과 GLB만 저장하며 `proof`는 미리보기만 만든다. 통합 렌더는 앞선 두 Blender 원본에서 메시를 읽는다.
+- [공유 아틀라스](assets/products/household_ink.png)는 2048×1024다. 위쪽은 두 용기의 인쇄, 아래쪽은 긴 종이 포장과 무광 색상표에 쓴다. 인쇄의 좌우 끝 32픽셀을 맞춰 측면에서 이음새가 드러나지 않게 한다. 팬도 이 색상표를 사용해 상품 4종에 하나의 불투명 재질을 쓴다.
+- 기존 박스와 같은 중심과 축을 기준으로 바닥·폭·높이·장갑 위치를 잡는다. 외형을 보고 닿는다고 추정하지 않고 [두 시점](artifacts/prompt14_16/comparison/grips.png), [장갑 접점](artifacts/prompt14_16/comparison/contact.png)과 실제 삼각형 간격을 함께 검토한다. 세제는 용기 양옆을 받치고, 팬은 한쪽 장갑에 손잡이, 반대쪽에 팬 몸체가 오도록 조형했다. 손잡이와 심지는 시각 메시 안의 형상이다. 별도 충돌체나 파지점을 추가하지 않는다.
+
 ## 상품 시안 C · Prompt 14.15 음료와 포장 식품
 
 [새 상품 6종](artifacts/prompt14_15/blender/pantry.png) · [실제 크기 기준 11종](artifacts/prompt14_15/blender/all_products.png) · [품목별 정면과 45도](artifacts/prompt14_15/comparison/categories.png) · [옆면](artifacts/prompt14_15/blender/side.png) · [뒷면](artifacts/prompt14_15/blender/back.png)
@@ -296,9 +315,9 @@ Blender에서 `normal_customer.blend`를 열고 타임라인을 재생하면 Idl
 | bread / Bread | .50×.22×.24 / .5 / Box | C안 · 황금빛 식빵과 청록색 포장, 버터 토스트와 밀 이삭 |
 | milk / Milk | .25×.48×.25 / 1.5 / Box | C안 · 분홍색 딸기 우유팩과 접힌 크림색 상단 |
 | glass_drink / GlassDrink | .20×.45×.20 / 1.2 / Cylinder | C안 · 청색 병과 금색 주름 뚜껑, 체리와 기포 |
-| detergent / Detergent | .36×.50×.30 / 2.5 / Box | 보라색 넓은 용기, 큰 손잡이 그림·거품 패턴 / `BUBBLE WASH` |
+| detergent / Detergent | .36×.50×.30 / 2.5 / Box | C안 · 하늘색 통과 계량컵, 뚫린 손잡이, 물방울과 거품 |
 | watermelon / Watermelon | .56×.56×.56 / 4 / Sphere | C안 · 굵은 지그재그 줄무늬와 꼭지 |
-| frying_pan / FryingPan | .85×.12×.48 / 3 / Box | 납작한 짙은 회색 팬·짧은 손잡이. 전체 기존 Box 범위 안에 윤곽 구성 / `PAN` |
+| frying_pan / FryingPan | .85×.12×.48 / 3 / Box | C안 · 포장 없는 짙은 회색 팬, 두꺼운 테두리와 주황색 손잡이 |
 | microwave / Microwave | .68×.50×.45 / 7 / Box | 밝은 회색 몸통, 검은 정사각 문·큰 다이얼 / `QUICK HEAT` |
 | tv / TV | 1.05×.75×.25 / 10 / Box | 넓고 얇은 남색 프레임, 큰 화면·짧은 받침 / `NIGHT VIEW` |
 | chips / Chips | .35×.30×.16 / .3 / Box | C안 · 붉은 밀봉 봉지와 노란 칩 두 장 |
@@ -306,8 +325,8 @@ Blender에서 `normal_customer.blend`를 열고 타임라인을 재생하면 Idl
 | cereal / Cereal | .30×.40×.20 / .8 / Box | C안 · 갈색 상자, 노란 링과 우유 물결 |
 | juice / Juice | .24×.38×.24 / 1.5 / Box | C안 · 노란 주스팩과 녹색 뚜껑, 복숭아 단면 |
 | cooking_oil / Cooking Oil | .28×.40×.25 / 2 / Box | C안 · 고리 손잡이가 있는 황금색 용기, 해바라기와 언덕 |
-| shampoo / Shampoo | .20×.35×.20 / 1 / Box | 분홍색 가는 용기, 큰 둥근 뚜껑·물결 패턴 / `SOFT WAVE` |
-| toilet_paper / Toilet Paper | .65×.45×.40 / 1.8 / Box | 흰 롤 묶음 그림, 하늘색 넓은 띠 / `SOFT ROLL` |
+| shampoo / Shampoo | .20×.35×.20 / 1 / Box | C안 · 연보라색 용기, 보라색 펌프, 꽃과 잎 |
+| toilet_paper / Toilet Paper | .65×.45×.40 / 1.8 / Box | C안 · 심지가 보이는 흰 롤 두 개, 민트색 포장과 흰 깃털 |
 | rice_bag / Rice Bag | .55×.30×.40 / 5 / Box | C안 · 양옆이 접힌 크림색 포대, 밥그릇과 벼 이삭 |
 | vacuum_cleaner / Vacuum Cleaner | .60×.75×.50 / 6 / Box | 세로형 보라/남색 가전 상자, 굵은 청소기 그림 / `DUST BUDDY` |
 | appliance / Appliance (legacy) | .70×.60×.50 / 8 / Box | 테스트용 주황 가전 상자 / `APPLIANCE`. 활성 판매 목록에는 추가하지 않으며 호환 에셋만 유지. |

@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PASS: Main grab detergent
+PASS: Main grab frying_pan
+PASS: frying_pan throw
+PASS: Main grab shampoo
+PASS: Main grab toilet_paper
+PASS: starter shelf ray
+PASS: starter stock picked up
+EXTRACT (0.624999, 1.408778, 1.015484)
+PASS: starter product actually withdrawn
+RESTOCK at 135 (0.624999, 0.73509, -0.364974)
+PASS: same physical product placed on source shelf
+PASS: physical cart cargo detergent
+PASS: physical cart cargo frying_pan
+PASS: physical cart cargo shampoo
+PASS: physical cart cargo toilet_paper
+PASS: grabbable pan with normal product controls
+PASS: original HP and full-charge price scaling
+PAN hits=1 damage=10.2 HP=289.8 peak_y=0.11278723925352
+PASS: one real pan hit with expected damage
+PASS: boss stays grounded through the hit
+TRIANGLES 240 old 2880 new 50400
+PASS: baseline is 240 original box products
+PASS: 240 household meshes within the 14.15 triangle count
+PASS: adjacent benchmark items fit detergent
+PASS: adjacent benchmark items fit frying_pan
+PASS: adjacent benchmark items fit shampoo
+PASS: adjacent benchmark items fit toilet_paper
+completed res://artifacts/prompt14_16/godot/ Main reel, failures=0
+HEADLESS TEST completed

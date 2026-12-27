@@ -1,0 +1,13 @@
+id,item_local_side,part,min_surface_mm
+detergent,+X,full,3.387
+detergent,+X,handle,99.451
+detergent,-X,full,0.0
+detergent,-X,handle,181.379
+frying_pan,+X,full,0.0
+frying_pan,+X,handle,0.0
+frying_pan,-X,full,1.839
+frying_pan,-X,handle,227.894
+shampoo,+X,full,0.0
+shampoo,-X,full,0.0
+toilet_paper,+X,full,0.0
+toilet_paper,-X,full,0.0
