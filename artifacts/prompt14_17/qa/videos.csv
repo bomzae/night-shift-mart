@@ -1,0 +1,9 @@
+file,width,height,fps,decoded_frames,seconds
+cart.mp4,1280,720,30.0,120,4.000
+thief.mp4,1280,720,30.0,35,1.167
+bump.mp4,1280,720,30.0,105,3.500
+restock.mp4,2560,720,30.0,113,3.767
+throw.mp4,2560,720,30.0,48,1.600
+hit_tv.mp4,2560,720,30.0,60,2.000
+hit_microwave.mp4,2560,720,30.0,60,2.000
+hit_vacuum_cleaner.mp4,2560,720,30.0,60,2.000

@@ -4,8 +4,10 @@ var output_dir := "res://artifacts/prompt14_14/godot/"
 var frames_dir := "res://.godot/marketFilm/"
 var goods := ["can","milk","cereal","chips","watermelon"]
 var throw_key := "can"
+var throw_charge := .67
 var return_shelf := "CerealShelf"
 var withdrawal_height := .85
+var grid_pitch := Vector2(.61,.61)
 var scale_positions := [1.02,.61,.16,-.32,-.94]
 var film := DisplayServer.get_name() != "headless"
 var view: SubViewport
@@ -98,7 +100,7 @@ func hold(key: String) -> void:
 	await still("profile_"+key,target,Vector3(2.23,.25,.24))
 	if key == throw_key:
 		for tick in 96:
-			if tick==30: interaction.throw_held(.67)
+			if tick==30: interaction.throw_held(throw_charge)
 			await frames(1)
 			if tick==31: check(item.linear_velocity.z < -10,throw_key+" throw")
 			if tick%2 == 0:
@@ -155,7 +157,7 @@ func performance() -> void:
 	camera.fov = 40
 	camera.set_cull_mask_value(StaffUniform.HAND_LAYER,false)
 	mart.add_child(camera)
-	camera.position = Vector3(0,3.89,25)
+	camera.position = Vector3(0,.52+5.5*grid_pitch.y,35.6-10.6*maxf(grid_pitch.x,grid_pitch.y)/.61)
 	camera.rotation.y = PI
 	camera.make_current()
 	var rows := []
@@ -164,7 +166,7 @@ func performance() -> void:
 	for i in 240:
 		var item := make_item(goods[i%goods.size()]) as GrabbableBody
 		item.freeze = true
-		item.position = Vector3((9.5-i%20)*.61,.52+int(i/20)*.61,35.6)
+		item.position = Vector3((9.5-i%20)*grid_pitch.x,.52+int(i/20)*grid_pitch.y,35.6)
 		item.rotation.y = PI
 		var grip: MeshInstance3D = item.get_node("Mesh")
 		var art: MeshInstance3D = grip.get_node("Package")

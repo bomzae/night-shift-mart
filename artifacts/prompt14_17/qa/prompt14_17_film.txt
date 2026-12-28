@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PASS: Main grab tv
+PASS: Main grab microwave
+PASS: Main grab vacuum_cleaner
+PASS: vacuum_cleaner throw
+PASS: starter shelf ray
+PASS: starter stock picked up
+EXTRACT (-0.833341, 1.35723, 1.033372)
+PASS: starter product actually withdrawn
+RESTOCK at 135 (-0.833341, 0.925002, -0.379997)
+PASS: same physical product placed on source shelf
+PASS: engage loaded cart handle
+TRACE17 cart 23.0 kg moved 6.52314424514771
+PASS: move 23 kg of loose cargo
+PASS: upright after braking tv
+PASS: upright after braking microwave
+PASS: upright after braking vacuum_cleaner
+AUTO STOCK COMPLETE: 131 products
+PASS: grab for impact tv
+TRACE17 hit tv damage=51.0 hp=249.0 y=0.00082618929446 vy=0.0 air=0
+PASS: actual single charged hit tv
+PASS: 14.13.1 ground limits tv
+AUTO STOCK COMPLETE: 131 products
+PASS: grab for impact microwave
+TRACE17 hit microwave damage=21.0 hp=279.0 y=0.00092881667661 vy=0.0 air=0
+PASS: actual single charged hit microwave
+PASS: 14.13.1 ground limits microwave
+AUTO STOCK COMPLETE: 131 products
+PASS: grab for impact vacuum_cleaner
+TRACE17 hit vacuum_cleaner damage=18.0 hp=282.0 y=0.00082618929446 vy=0.0 air=1
+PASS: actual single charged hit vacuum_cleaner
+PASS: 14.13.1 ground limits vacuum_cleaner
+AUTO STOCK COMPLETE: 131 products
+TRACE17 approach (12.38484, 0.00084, 14.80316) state=2
+PASS: theft completes on TV shelf
+TRACE17 theft tv scale=(0.342857, 0.342857, 0.342857) travel=4.81334686279297
+PASS: escape holding same TV at existing display width
+PASS: full-sized TV returned
+AUTO STOCK COMPLETE: 131 products
+TRACE17 rear { "shelf": &"TVShelf", "point": (14.75862, 1.173685, 16.06379), "normal": (1.0, 0.0, 0.0), "speed": 1.47788453102112, "impulse": 37.9473304748535, "products": 1, "rear": true, "impulses": [{ "id": 882750000235, "mass": 10.0, "impulse": (-37.47074, 5.995318, -0.000002) }] } fall=true
+PASS: rear contact dislodges real TV towards aisle
+AUTO STOCK COMPLETE: 131 products
+TRIANGLES 240 old 2880 new 81920
+PASS: original 240 box products
+PASS: appliances average under 360 triangles
+PASS: no benchmark overlap tv
+PASS: no benchmark overlap microwave
+PASS: no benchmark overlap vacuum_cleaner
+completed res://artifacts/prompt14_17/godot/ Main reel, failures=0
+HEADLESS TEST completed

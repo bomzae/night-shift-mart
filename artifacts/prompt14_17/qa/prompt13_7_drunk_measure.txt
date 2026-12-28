@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+LOW137 {"falls":0,"impact":{"impulse":3.125,"impulses":[{"id":136583320307,"impulse":"(-2.344454, 0.375113, 2.03186)","mass":10.0}],"normal":"(-1.0, 0.0, 0.0)","point":"(13.3133, 0.65, 14.95136)","products":1,"rear":false,"shelf":"TVShelf","speed":1.48421883583069},"max_contact":0.433333333333333,"moved":0,"peak":0.195534348487854,"products":[{"distance":0.00207635900005698,"end":"(-0.623339, 1.024845, 0.000995)","mass":10.0,"start":"(-0.625, 1.024095, 0.000001)"}],"rack":"TVShelf","rear":false,"yaw":-1.57079637050629}
+PASS: brief shelf collision TVShelf
+AUTO STOCK COMPLETE: 131 products
+LOW137 {"falls":1,"impact":{"impulse":37.9473304748535,"impulses":[{"id":336014085905,"impulse":"(-37.47074, 5.995318, -0.000002)","mass":10.0}],"normal":"(1.0, 0.0, 0.0)","point":"(14.75862, 1.173685, 16.06379)","products":1,"rear":true,"shelf":"TVShelf","speed":1.47788453102112},"max_contact":0.383333333333333,"moved":1,"peak":4.46774387359619,"products":[{"distance":2.03034567832947,"end":"(-0.624992, 0.374509, 1.923625)","mass":10.0,"start":"(-0.625002, 1.024099, -0.000001)"}],"rack":"TVShelf","rear":true,"yaw":-1.57079637050629}
+PASS: starter heavy product can physically fall after real rear impact
+PASS: brief shelf collision TVShelf
+AUTO STOCK COMPLETE: 131 products
+LOW137 {"falls":0,"impact":{"impulse":3.12500023841858,"impulses":[{"id":533230258892,"impulse":"(-2.344454, 0.375113, -2.03186)","mass":7.0}],"normal":"(-1.0, 0.0, -0.0)","point":"(13.3133, 0.65, 8.651356)","products":1,"rear":false,"shelf":"MicrowaveShelf","speed":1.48421883583069},"max_contact":0.433333333333333,"moved":0,"peak":0.353284865617752,"products":[{"distance":0.0110681755468249,"end":"(-0.840573, 0.899106, 0.008368)","mass":7.0,"start":"(-0.833327, 0.899103, 0.000001)"}],"rack":"MicrowaveShelf","rear":false,"yaw":-1.57079637050629}
+PASS: brief shelf collision MicrowaveShelf
+AUTO STOCK COMPLETE: 131 products
+LOW137 {"falls":1,"impact":{"impulse":31.7490177154541,"impulses":[{"id":732191266465,"impulse":"(-31.35027, 5.016043, -0.000001)","mass":7.0}],"normal":"(1.0, 0.0, 0.0)","point":"(14.75862, 1.173685, 9.763785)","products":1,"rear":true,"shelf":"MicrowaveShelf","speed":1.47788453102112},"max_contact":0.383333333333333,"moved":1,"peak":4.49998950958252,"products":[{"distance":2.65916848182678,"end":"(-0.833358, 0.217863, 2.570425)","mass":7.0,"start":"(-0.83334, 0.899103, -0.000001)"}],"rack":"MicrowaveShelf","rear":true,"yaw":-1.57079637050629}
+PASS: starter heavy product can physically fall after real rear impact
+PASS: brief shelf collision MicrowaveShelf
+AUTO STOCK COMPLETE: 131 products
+LOW137 {"falls":0,"impact":{"impulse":3.125,"impulses":[{"id":948080480912,"impulse":"(-2.03186, 0.375113, -2.344454)","mass":10.0}],"normal":"(0.0, 0.0, -1.0)","point":"(21.64865, 0.65, 23.3133)","products":1,"rear":false,"shelf":"ZoneSection0_6","speed":1.48421907424927},"max_contact":0.433333333333333,"moved":0,"peak":0.195525318384171,"products":[{"distance":0.0020844554528594,"end":"(-0.623335, 1.024838, 0.001003)","mass":10.0,"start":"(-0.625, 1.024091, -0.000004)"}],"rack":"ZoneSection0_6","rear":false,"yaw":3.14159274101257}
+PASS: brief shelf collision ZoneSection0_6
+AUTO STOCK COMPLETE: 131 products
+LOW137 {"falls":1,"impact":{"impulse":37.9473304748535,"impulses":[{"id":1149306408627,"impulse":"(-0.000003, 5.995318, -37.47074)","mass":10.0}],"normal":"(0.0, 0.0, 1.0)","point":"(20.53621, 1.173685, 24.75862)","products":1,"rear":true,"shelf":"ZoneSection0_6","speed":1.47788453102112},"max_contact":0.383333333333333,"moved":1,"peak":4.46786022186279,"products":[{"distance":2.02900958061218,"end":"(-0.624992, 0.374294, 1.922142)","mass":10.0,"start":"(-0.625, 1.024091, -0.000004)"}],"rack":"ZoneSection0_6","rear":true,"yaw":3.14159274101257}
+PASS: starter heavy product can physically fall after real rear impact
+PASS: brief shelf collision ZoneSection0_6
+AUTO STOCK COMPLETE: 131 products
+LOW137 {"falls":0,"impact":{"impulse":2.5,"impulses":[{"id":1330299015428,"impulse":"(-0.0, 0.370851, -2.472341)","mass":1.0},{"id":1330114466053,"impulse":"(-0.0, 0.370851, -2.472341)","mass":1.0},{"id":1329929917232,"impulse":"(-0.0, 0.370851, -2.472341)","mass":1.0}],"normal":"(-0.0, 0.0, -1.0)","point":"(-6.351354, 0.65, 5.313303)","products":3,"rear":false,"shelf":"CanShelf","speed":1.48421907424927},"max_contact":0.433333333333333,"moved":3,"peak":2.47444748878479,"products":[{"distance":0.268729478120804,"end":"(0.302563, 0.853412, -0.038328)","mass":1.0,"start":"(0.310651, 0.799258, -0.30142)"},{"distance":0.273031294345856,"end":"(-0.308398, 0.85394, -0.031598)","mass":1.0,"start":"(-0.311986, 0.79925, -0.299072)"},{"distance":0.15524822473526,"end":"(-0.872294, 0.799257, -0.161565)","mass":1.0,"start":"(-0.937082, 0.799246, -0.302649)"}],"rack":"CanShelf","rear":false,"yaw":3.14159274101257}
+PASS: brief shelf collision CanShelf
+AUTO STOCK COMPLETE: 131 products
+LOW137 {"falls":0,"impact":{},"max_contact":0.383333333333333,"moved":0,"peak":0.0521873980760574,"products":[{"distance":0.029147744178772,"end":"(0.300127, 0.799259, -0.328602)","mass":1.0,"start":"(0.310651, 0.799258, -0.30142)"},{"distance":0.00093560409732163,"end":"(-0.312123, 0.79925, -0.299997)","mass":1.0,"start":"(-0.311986, 0.79925, -0.299072)"},{"distance":0.0402388572692871,"end":"(-0.949104, 0.799286, -0.34105)","mass":1.0,"start":"(-0.937082, 0.799246, -0.302649)"}],"rack":"CanShelf","rear":true,"yaw":3.14159274101257}
+PASS: brief shelf collision CanShelf
+HEADLESS TEST completed

@@ -1,0 +1,11 @@
+id,item_local_side,part,min_surface_mm
+microwave,+X,full,0.0
+microwave,+X,handle,30.322
+microwave,-X,full,5.001
+microwave,-X,handle,214.891
+tv,+X,full,0.0
+tv,-X,full,0.0
+vacuum_cleaner,+X,full,5.343
+vacuum_cleaner,+X,handle,262.443
+vacuum_cleaner,-X,full,5.119
+vacuum_cleaner,-X,handle,264.562

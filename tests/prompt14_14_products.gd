@@ -3,10 +3,13 @@ extends "res://tests/prompt14_12_1_carry.gd"
 const ORIGINAL := [&"can", &"milk", &"cereal", &"chips", &"watermelon"]
 const PANTRY := [&"glass_drink", &"juice", &"bread", &"instant_noodles", &"cooking_oil", &"rice_bag"]
 const HOUSEHOLD := [&"detergent", &"shampoo", &"toilet_paper", &"frying_pan"]
-const PRINTED := ORIGINAL + PANTRY + HOUSEHOLD
+const APPLIANCES := [&"tv", &"microwave", &"vacuum_cleaner"]
+const PRINTED := ORIGINAL + PANTRY + HOUSEHOLD + APPLIANCES
 
 func run_checks() -> void:
 	await starter_main()
+	check(ProductCatalog.ids().size()==PRINTED.size() and PRINTED.all(func(id): return id in ProductCatalog.ids()), "all active IDs covered")
+	var legacy_count := 0
 	var meshes := {}
 	var grips := {}
 	var counts := {}
@@ -16,11 +19,19 @@ func run_checks() -> void:
 		var grip: MeshInstance3D = item.get_node("Mesh")
 		var art := grip.get_node_or_null("Package") as MeshInstance3D
 		if key not in PRINTED:
+			var shelf: StockShelf = mart.get_node("Shelves/ApplianceShelf")
+			check(key == &"appliance" and item.definition.legacy and key not in ProductCatalog.ids() and
+				shelf.has_stock(item), "only the placed legacy shelf can show a primitive")
+			legacy_count += 1
 			check(art == null and grip.layers == 1 and grip.material_override.albedo_color == item.tint, "unchanged "+key)
 			continue
 		check(art != null and art.is_visible_in_tree() and art.layers == 1 and grip.layers == 0, "one render "+key)
 		if art == null: continue
 		var data := item.definition
+		if key in APPLIANCES:
+			var hit_box: BoxShape3D = item.get_node("CollisionShape3D").shape
+			check(hit_box.size == data.size and grip.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF and
+				art.mesh.get_aabb().size.y <= data.size.y+.002, "appliance dimensions and no primitive shadow "+key)
 		var old := data.mesh()
 		var collider: Shape3D = item.get_node("CollisionShape3D").shape
 		check(grip.mesh.get_class() == old.get_class() and grip.get_aabb().is_equal_approx(old.get_aabb()), "carry bounds "+key)
@@ -39,14 +50,16 @@ func run_checks() -> void:
 				bounds.size.x <= size.x+.002 and bounds.size.z <= size.z+.002 and
 				bounds.size.x > size.x*.79 and bounds.size.z > size.z*.87, "grounded at physical scale "+key)
 		var group := "original" if key in ORIGINAL else ("pantry" if key in PANTRY else "household")
+		if key in APPLIANCES: group = "appliances"
 		if not inks.has(group): inks[group] = art.mesh.surface_get_material(0)
 		var ink := inks[group]
 		check(ink != null and ink == art.mesh.surface_get_material(0) and meshes[key] == art.mesh and grips[key] == grip.mesh, "shared "+key)
 		counts[key] = counts.get(key,0)+1
 	for key in PRINTED:
 		check(counts.get(key,0) >= 2,"multiple starter instances "+key)
-	check(inks.size() == 3, "three product libraries")
-	for pair in [["original","pantry"], ["pantry","household"], ["original","household"]]:
+	check(inks.size() == 4, "four product libraries")
+	for pair in [["original","pantry"], ["pantry","household"], ["original","household"],
+		["appliances","original"], ["appliances","pantry"], ["appliances","household"]]:
 		var a := inks[pair[0]]
 		var b := inks[pair[1]]
 		check(a != b and a.albedo_texture != b.albedo_texture, "independent print sheets "+str(pair))
@@ -54,7 +67,10 @@ func run_checks() -> void:
 		var ink := inks[group]
 		check(ink != null and ink.albedo_texture != null and ink.albedo_texture.get_size() == Vector2(2048,1024) and
 			ink.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED and ink.roughness > .8, "one opaque matte atlas "+group)
-	print("STARTER ", counts)
+	var total := 0
+	for key in counts: total += counts[key]
+	check(legacy_count == 1 and total == 130, "130 printed starters and one legacy appliance")
+	print("STARTER ", counts," active=",total," legacy=",legacy_count)
 	await check_gloves()
 	main.queue_free()
 	await frames(4)

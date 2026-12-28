@@ -1,0 +1,61 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+AUTO STOCK COMPLETE: 131 products
+PASS: three scale props
+PASS: Main grab tv
+PASS: Main grab microwave
+PASS: Main grab vacuum_cleaner
+PASS: vacuum_cleaner throw
+PASS: starter shelf ray
+PASS: starter stock picked up
+EXTRACT (-0.833341, 1.35723, 1.033372)
+PASS: starter product actually withdrawn
+RESTOCK at 135 (-0.833341, 0.925002, -0.379997)
+PASS: same physical product placed on source shelf
+PASS: engage loaded cart handle
+TRACE17 cart 23.0 kg moved 6.52314424514771
+PASS: move 23 kg of loose cargo
+PASS: upright after braking tv
+PASS: upright after braking microwave
+PASS: upright after braking vacuum_cleaner
+AUTO STOCK COMPLETE: 131 products
+PASS: grab for impact tv
+TRACE17 hit tv damage=51.0 hp=249.0 y=0.00082618929446 vy=0.0 air=0
+PASS: actual single charged hit tv
+PASS: 14.13.1 ground limits tv
+AUTO STOCK COMPLETE: 131 products
+PASS: grab for impact microwave
+TRACE17 hit microwave damage=21.0 hp=279.0 y=0.00092881667661 vy=0.0 air=0
+PASS: actual single charged hit microwave
+PASS: 14.13.1 ground limits microwave
+AUTO STOCK COMPLETE: 131 products
+PASS: grab for impact vacuum_cleaner
+TRACE17 hit vacuum_cleaner damage=18.0 hp=282.0 y=0.00082618929446 vy=0.0 air=1
+PASS: actual single charged hit vacuum_cleaner
+PASS: 14.13.1 ground limits vacuum_cleaner
+AUTO STOCK COMPLETE: 131 products
+TRACE17 approach (12.38484, 0.00084, 14.80316) state=2
+PASS: theft completes on TV shelf
+TRACE17 theft tv scale=(0.342857, 0.342857, 0.342857) travel=4.87668037414551
+PASS: escape holding same TV at existing display width
+PASS: full-sized TV returned
+AUTO STOCK COMPLETE: 131 products
+TRACE17 rear { "shelf": &"TVShelf", "point": (14.75862, 1.173685, 16.06379), "normal": (1.0, 0.0, 0.0), "speed": 1.47788453102112, "impulse": 37.9473304748535, "products": 1, "rear": true, "impulses": [{ "id": 943483522143, "mass": 10.0, "impulse": (-37.47074, 5.995318, -0.000002) }] } fall=true
+PASS: rear contact dislodges real TV towards aisle
+AUTO STOCK COMPLETE: 131 products
+TRIANGLES 240 old 2880 new 81920
+PASS: original 240 box products
+PASS: appliances average under 360 triangles
+PASS: no benchmark overlap tv
+PASS: no benchmark overlap microwave
+PASS: no benchmark overlap vacuum_cleaner
+SAMPLES 0 [5277, 5232, 5502, 5487, 5361, 5742, 5370, 5316, 5357, 5307, 5561, 5644, 5351, 5536, 5639, 5309, 5859, 5981, 5854, 6152, 5886, 5646, 5555, 5360, 5399, 5439, 5268, 5743, 5694, 5630, 5612, 5194, 5712, 5722, 5380, 5826, 5861, 5691, 6481, 5488, 5598, 5760, 5757, 5799, 5644, 5468, 5507, 5628, 5754, 5818, 5490, 5898, 5828, 5625, 5829, 5644, 5285, 5355, 5459, 5284, 5517, 5487, 5456, 5849, 5537, 5274, 5255, 5103, 5474, 6526, 5598, 5445, 5479, 5274, 5757, 5228, 5589, 5624, 5364, 5421, 5455, 5250, 5298, 5313, 5255, 5729, 5691, 5258, 5248, 5401, 5593, 5711, 5503, 5244, 5603, 5416, 5271, 5412, 5286, 5553]
+BENCH 0 viewport=(1280, 720) median_us=5507 p95_us=5886 visible_calls=541 primitives=4364 total_calls=568 total_primitives=9438
+SAMPLES 1 [5661, 5653, 5684, 5704, 5727, 5763, 5452, 6528, 5502, 5503, 6260, 5488, 5524, 5483, 5316, 5762, 6151, 5377, 5396, 5369, 5162, 5585, 5909, 5311, 5652, 5495, 5411, 5340, 5472, 5341, 5353, 5354, 5340, 5038, 4940, 5079, 5008, 4931, 5324, 5227, 5142, 5665, 5135, 5016, 6226, 5046, 5559, 7077, 6076, 6083, 5642, 5550, 5749, 5477, 5579, 5683, 5674, 5998, 5428, 5316, 5186, 5753, 5690, 5343, 5084, 5183, 5208, 5190, 4941, 4905, 4880, 5213, 5102, 4849, 5109, 5018, 4874, 4966, 5389, 4976, 5322, 5208, 4809, 5144, 5341, 5075, 5023, 5099, 4984, 5276, 5122, 4790, 5123, 5032, 4893, 4815, 5424, 5187, 4973, 5028]
+BENCH 1 viewport=(1280, 720) median_us=5340 p95_us=6083 visible_calls=541 primitives=83404 total_calls=568 total_primitives=167510
+SAMPLES 1 [5082, 5016, 4768, 5463, 5337, 5138, 5688, 5190, 5231, 5475, 5155, 5283, 5052, 4863, 4734, 5247, 5391, 5628, 5684, 4974, 5023, 5081, 5107, 5044, 4886, 4795, 5136, 5020, 4913, 4983, 5021, 4767, 5288, 5077, 3733, 3906, 4200, 3896, 3491, 3592, 4678, 4231, 3683, 3833, 3841, 3612, 3692, 3611, 3970, 3888, 3608, 3627, 3790, 3783, 3628, 3799, 4314, 4598, 4079, 4465, 4092, 4063, 3600, 3715, 3906, 3775, 3746, 3708, 4299, 3810, 3652, 4300, 4408, 3607, 3942, 4116, 3552, 3531, 3462, 3602, 4079, 4006, 3435, 3765, 3666, 3745, 3473, 3556, 4090, 4079, 3413, 4024, 4032, 3960, 3482, 3929, 4490, 4016, 4076, 3572]
+BENCH 1 viewport=(1280, 720) median_us=4079 p95_us=5391 visible_calls=541 primitives=83404 total_calls=568 total_primitives=167510
+SAMPLES 0 [4355, 3950, 4782, 4175, 4115, 3923, 4579, 4455, 4437, 4566, 4454, 4156, 4418, 4628, 4225, 4139, 4084, 4857, 5198, 4104, 5593, 4694, 4229, 4265, 4198, 4600, 4298, 4759, 4607, 4959, 5166, 4900, 4355, 5062, 5710, 5049, 4590, 4788, 4287, 4254, 4373, 4238, 4121, 4297, 4624, 4209, 4025, 4468, 5305, 4178, 4097, 4328, 4267, 4003, 4080, 4571, 4087, 4132, 4951, 4415, 4121, 4028, 4898, 4182, 4588, 4542, 4538, 4168, 4788, 4665, 4139, 4183, 4821, 4454, 4159, 4301, 5190, 4290, 4105, 4802, 4233, 4145, 4126, 4455, 4332, 4653, 4864, 4336, 4105, 4727, 4368, 4583, 4773, 4523, 4391, 4287, 4695, 4446, 3919, 4094]
+BENCH 0 viewport=(1280, 720) median_us=4373 p95_us=5166 visible_calls=541 primitives=4364 total_calls=568 total_primitives=9430
+completed res://artifacts/prompt14_17/godot/ Main reel, failures=0

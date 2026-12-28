@@ -1,5 +1,27 @@
 # NIGHT SHIFT MART — 아트 방향 검토
 
+## 상품 시안 C · Prompt 14.17 레트로 가전
+
+사용자가 14.16의 생활·주방용품 4종을 승인했다. 앞선 15종을 보존하고 활성 상품의 마지막 3종을 실물 형태로 적용했다. [세 가전](artifacts/prompt14_17/blender/appliances.png) · [네 방향](artifacts/prompt14_17/comparison/turnaround.png) · [18종 같은 축척](artifacts/prompt14_17/blender/all_products.png) · [Main 교체 전후](artifacts/prompt14_17/comparison/before_after.png)
+
+- **TV**는 아래쪽 여백이 넉넉한 남색 테두리와 바깥으로 벌어지는 두 받침대로 무게를 표현한다. 꺼진 화면의 푸른 면은 고정 색상이다. 우하단 전원 버튼에만 주황색을 쓰고 뒷면에 통풍구와 단자를 둔다. 발광이나 실시간 반사는 없다.
+- **전자레인지**는 깊은 크림색 몸체와 어두운 문, 두 지점에서 고정한 민트색 손잡이로 구분한다. 오른쪽에는 꺼진 표시창과 짧은 눈금이 있는 큰 다이얼, 버튼 하나를 배치한다. 문 안쪽의 작은 구멍과 후면 환기구는 불투명 인쇄로 표현한다.
+- **진공청소기**는 바퀴 사이에 아래가 좁아지는 코랄색 본체를 얹었다. 크림색 띠와 잠금쇠, 위가 뚫린 아치형 손잡이, 앞쪽의 짧은 연결관과 넓은 바닥 흡입구로 방향을 읽을 수 있다. 긴 호스나 독립 가동부는 없다.
+- 공통 기준은 상품의 큰 면, 모서리 절삭과 색상 대비다. 문자·숫자·상표·포장 상자는 쓰지 않는다. 조작부와 돌출부는 기존 물리 박스 안에 두고, 장갑이 닿는 전면의 깊이를 [접촉 렌더](artifacts/prompt14_17/comparison/contacts.png)로 검토한다. 손잡이·다이얼·바퀴는 별도 상호작용 대상이 아니다.
+
+### 제작과 재현
+
+[원본](assets/products/appliances.blend) · [GLB](assets/products/appliances.glb) · [아틀라스](assets/products/appliances_ink.png)
+
+`assets/products`에서 [인쇄](assets/products/print_appliances.py)를 먼저 실행한 뒤 [Blender 생성기](assets/products/build_appliances.py)를 실행한다. 기존 `build_products`의 좌표 변환, 닫힌 면과 법선 검사, 무광 재질, 내보내기, 스튜디오를 공유한다. 원본 편집 간격만 1.02m로 늘렸다. 기존 기본값은 0.6m다. 모델의 로컬 원점과 실측 크기는 바뀌지 않는다.
+
+```powershell
+python print_appliances.py
+& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup --python-exit-code 1 -P build_appliances.py -- all
+```
+
+`proof`는 정면 사선과 뒷면 사선, `export`는 원본과 GLB, `all`은 내보내기 후 네 방향과 통합 라인업까지 만든다. 기존 세 Blender 라이브러리는 통합 렌더 시에만 읽는다. 같은 종류끼리 메시를 공유하고, 세 종류가 불투명한 2048×1024 아틀라스와 재질 하나를 사용한다.
+
 ## 상품 시안 C · Prompt 14.16 생활용품과 주방용품
 
 사용자가 14.15의 음료·포장 식품 6종을 승인했다. 14.14의 5종과 합쳐 11종을 원본 기준으로 보존한다. 이번에 4종을 더해 활성 18종 중 15종에 시안 C를 적용했다. 남은 3종은 전자레인지, TV, 진공청소기다.
@@ -307,9 +329,9 @@ Blender에서 `normal_customer.blend`를 열고 타임라인을 재생하면 Idl
 
 ## 전체 상품 조사와 디자인 제안
 
-출처: `scripts/systems/product_catalog.gd`, `product_definition.gd`, `data/products/*.tres`. **현재 활성 18종 + legacy 1종**. Box/Cylinder/Sphere는 실제 충돌 형상이다. 치수는 `size`의 X×Y×Z 순서. 물리값은 외형 교체 후에도 유지한다. 상품 C안 적용 5종은 현재 모습이고 나머지의 문구와 색은 초기 검토안이다.
+출처: `scripts/systems/product_catalog.gd`, `product_definition.gd`, `data/products/*.tres`. **현재 활성 18종 + legacy 1종**. Box/Cylinder/Sphere는 실제 충돌 형상이다. 치수는 `size`의 X×Y×Z 순서. 물리값은 외형 교체 후에도 유지한다. 활성 상품 18종에 시안 C를 적용했다. 호환용 한 종의 기본 도형은 그대로 유지했다.
 
-| ID / 현재 이름 | 크기(m) / 무게(kg) / 형상 | 제안하는 구분 요소 / 영어 포장 |
+| ID / 현재 이름 | 크기(m) / 무게(kg) / 형상 | 현재 구분 요소 |
 |---|---|---|
 | can / Can | .28×.32×.28 / 1 / Cylinder | C안 · 청록색 캔, 은색 테두리와 따개, 오렌지 단면과 잎 |
 | bread / Bread | .50×.22×.24 / .5 / Box | C안 · 황금빛 식빵과 청록색 포장, 버터 토스트와 밀 이삭 |
@@ -318,8 +340,8 @@ Blender에서 `normal_customer.blend`를 열고 타임라인을 재생하면 Idl
 | detergent / Detergent | .36×.50×.30 / 2.5 / Box | C안 · 하늘색 통과 계량컵, 뚫린 손잡이, 물방울과 거품 |
 | watermelon / Watermelon | .56×.56×.56 / 4 / Sphere | C안 · 굵은 지그재그 줄무늬와 꼭지 |
 | frying_pan / FryingPan | .85×.12×.48 / 3 / Box | C안 · 포장 없는 짙은 회색 팬, 두꺼운 테두리와 주황색 손잡이 |
-| microwave / Microwave | .68×.50×.45 / 7 / Box | 밝은 회색 몸통, 검은 정사각 문·큰 다이얼 / `QUICK HEAT` |
-| tv / TV | 1.05×.75×.25 / 10 / Box | 넓고 얇은 남색 프레임, 큰 화면·짧은 받침 / `NIGHT VIEW` |
+| microwave / Microwave | .68×.50×.45 / 7 / Box | C안 · 크림색 몸체, 짙은 문과 민트색 손잡이·다이얼 |
+| tv / TV | 1.05×.75×.25 / 10 / Box | C안 · 남색 프레임, 푸른 꺼진 화면, 주황색 버튼, 짧은 두 받침대 |
 | chips / Chips | .35×.30×.16 / .3 / Box | C안 · 붉은 밀봉 봉지와 노란 칩 두 장 |
 | instant_noodles / Instant Noodles | .30×.18×.25 / .4 / Box | C안 · 붉은 봉지와 양옆 밀봉부, 물결치는 면과 달걀 |
 | cereal / Cereal | .30×.40×.20 / .8 / Box | C안 · 갈색 상자, 노란 링과 우유 물결 |
@@ -328,10 +350,10 @@ Blender에서 `normal_customer.blend`를 열고 타임라인을 재생하면 Idl
 | shampoo / Shampoo | .20×.35×.20 / 1 / Box | C안 · 연보라색 용기, 보라색 펌프, 꽃과 잎 |
 | toilet_paper / Toilet Paper | .65×.45×.40 / 1.8 / Box | C안 · 심지가 보이는 흰 롤 두 개, 민트색 포장과 흰 깃털 |
 | rice_bag / Rice Bag | .55×.30×.40 / 5 / Box | C안 · 양옆이 접힌 크림색 포대, 밥그릇과 벼 이삭 |
-| vacuum_cleaner / Vacuum Cleaner | .60×.75×.50 / 6 / Box | 세로형 보라/남색 가전 상자, 굵은 청소기 그림 / `DUST BUDDY` |
-| appliance / Appliance (legacy) | .70×.60×.50 / 8 / Box | 테스트용 주황 가전 상자 / `APPLIANCE`. 활성 판매 목록에는 추가하지 않으며 호환 에셋만 유지. |
+| vacuum_cleaner / Vacuum Cleaner | .60×.75×.50 / 6 / Box | C안 · 코랄색 몸체, 크림색 바퀴 중심부, 아치형 손잡이와 바닥 흡입구 |
+| appliance / Appliance (legacy) | .70×.60×.50 / 8 / Box | 호환용 주황색 기본 도형. 활성 목록에서 제외되지만 기존 ApplianceShelf 초기 재고에 1개가 표시된다. |
 
-현재 추가된 일부 상품은 비슷한 붉은 계열 Graybox 색이므로, 승인 후 면/시리얼/주스/샴푸는 명도·주색·큰 그림을 확실히 분리하는 것이 우선이다. 음식이라고 모두 작은 물건은 아니다(수박4kg). 질량을 색만으로 암시하지 않고 부피, 두께, 재질, 들고 움직일 때의 기존 반응을 함께 사용한다. TV·전자레인지의 무게 차이와 뒤쪽 충돌 시 전면 낙하가 메시 교체 후에도 보이는지 확인한다.
+면·시리얼·주스·샴푸는 명도와 주색, 큰 그림을 달리해 진열 거리에서도 구분한다. 음식이라고 모두 작은 물건은 아니다(수박4kg). 질량을 색만으로 암시하지 않고 부피, 두께, 재질, 들고 움직일 때의 기존 반응을 함께 사용한다. TV·전자레인지의 무게 차이와 뒤쪽 충돌 시 전면 낙하가 메시 교체 후에도 보이는지 확인한다.
 
 ## 승인 후 에셋 제작 순서
 

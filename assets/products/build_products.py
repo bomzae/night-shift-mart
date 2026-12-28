@@ -203,9 +203,9 @@ def watermelon():
     m.face(end[-1],15)
     return m.finish()
 
-def export(items, stem):
+def export(items, stem, spacing=.6):
     for i,obj in enumerate(items):
-        obj.location.x=(i-(len(items)-1)/2)*.6
+        obj.location.x=(i-(len(items)-1)/2)*spacing
         obj.select_set(True)
     bpy.context.view_layer.objects.active=items[0]
     if MODE != 'proof':

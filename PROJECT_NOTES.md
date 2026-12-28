@@ -1,5 +1,59 @@
 # NIGHT SHIFT MART — 개발 메모
 
+## Prompt 14.17 — 레트로 가전 3종과 활성 상품 18종 적용
+
+[가전 라인업](artifacts/prompt14_17/blender/appliances.png) · [네 방향](artifacts/prompt14_17/comparison/turnaround.png) · [18종 통합](artifacts/prompt14_17/blender/all_products.png) · [직원·고객과 기본 도형 비교](artifacts/prompt14_17/comparison/before_after.png) · [Main 매대](artifacts/prompt14_17/comparison/shelves.png)
+
+### 적용 범위
+
+기준은 `develop`의 `c95d96f`다. 사용자가 14.16까지의 상품 15종을 승인했다. [실제 목록과 초기 재고](artifacts/prompt14_17/qa/catalog.csv)를 확인한 결과 활성 상품 18종 전부에 시안 C를 적용했다. 신규 상품이나 기능은 없다.
+
+| 상품 | 기존 Box 폭×높이×깊이(m) | 가격 / 질량 | 파지 반경 | 초기 수량 | 삼각형 |
+|---|---|---|---:|---:|---:|
+| tv | 1.05×0.75×0.25 | $800 / 10kg | 0.67m | 3 | 192 |
+| microwave | 0.68×0.50×0.45 | $300 / 7kg | 0.50m | 2 | 356 |
+| vacuum_cleaner | 0.60×0.75×0.50 | $250 / 6kg | 0.45m | 4 | 476 |
+
+- **임시 모델 확인**. Main 초기 131개 중 130개가 활성 18종이다. 모두 `Mesh/Package`만 렌더한다. 기존 기본 도형은 파지 계산을 위해 레이어 0, 그림자 끔 상태로 유지한다. 나머지 한 개는 [기존 ApplianceShelf](scenes/mart/mart_graybox.tscn)에 놓이는 호환용 `appliance`로, 활성 ID 목록에서 제외되지만 주황색 기본 도형이 실제로 보인다. 14.16 로그에도 이미 있었다. 종전 재고 10개의 구성은 이번 가전 9개와 호환 1개다.
+- 런타임 변경은 [상품 라이브러리](scripts/visuals/product_packages.gd)에 [GLB](assets/products/appliances.glb)를 등록한 한 줄이다. ID·경제·충돌체·무게중심·손 위치·투척·인물·보스 판정·초기 배정·등장 확률을 변경하지 않았다. 인접 매대 중복은 후속 작업으로 남기고 기존 Known TODO를 유지한다.
+- [Blender 5.3.1 원본](assets/products/appliances.blend)과 [생성기](assets/products/build_appliances.py), [인쇄 스크립트](assets/products/print_appliances.py), [2048×1024 아틀라스](assets/products/appliances_ink.png)를 추가했다. 동일 ID가 메시를 공유하며 상품마다 표면 하나, 세 상품이 불투명 무광 재질 하나를 쓴다. [무결성 검사](artifacts/prompt14_17/qa/integrity.csv)에서 기존 세 라이브러리의 원본·GLB·PNG 9개가 HEAD와 바이트 단위로 일치했고, 새 GLB와 PNG도 독립 재생성해 일치했다. [형상 검사](artifacts/prompt14_17/qa/geometry.csv)에서 퇴화 삼각형과 뒤집힌 법선 0개, UV 범위 정상이다. 닫힌 면과 양의 부피를 검사했다.
+
+### 조형과 손 접촉
+
+첫 렌더에서 TV 받침대와 청소기 바퀴의 면을 줄이고 청소기 흡입구에 어두운 틈을 냈다. 전자레인지 손잡이를 두 지지점에 띄우고, 공통 파지 자세에 맞춰 유리문의 깊이를 조절했다. 전자레인지 한쪽 장갑과 가시 면의 간격이 약 22.31mm에서 5.00mm, TV는 6mm에서 0mm로 줄었다. [1인칭과 외부](artifacts/prompt14_17/comparison/grips.png) · [측면](artifacts/prompt14_17/comparison/profiles.png) · [접촉 확대](artifacts/prompt14_17/comparison/contacts.png)
+
+- [18종 연속 검사](artifacts/prompt14_17/qa/prompt14_14_products.txt)는 안정화 95틱 후 장갑 꼭짓점과 실제 표시 삼각형 사이 각 손의 최단 거리 중 큰 값을 본다. TV 0mm, 전자레인지 5.00mm, 청소기 11.84mm로 기존 25mm 기준을 유지했다.
+- [3종 별도 파지](artifacts/prompt14_17/qa/contacts.gd) 후 장갑과 상품의 양방향 면·모서리 [간격 계산](artifacts/prompt14_17/qa/measure_contact.py)에서는 TV 0/0mm, 전자레인지 0/5.00mm, 청소기 5.34/5.12mm였다. 0은 표면이 닿거나 일부 겹치는 경우다. 전자레인지 다이얼 쪽 장갑 꼭짓점은 약 2mm 들어간다. [간격 기록](artifacts/prompt14_17/qa/surface_gaps.csv)에서 전자레인지 손잡이까지 최소 30mm, 청소기 상단 손잡이까지 최소 262mm다. 공통 파지는 앞면을 두 손으로 받친다. 1인칭 장갑은 화면 투영이므로 실측에서 제외했다.
+
+### Main 촬영과 물리 결과
+
+[촬영 검사](tests/prompt14_17_film.gd)는 Main에 실제 상품과 기존 컨트롤러를 사용한다. 테스트 중 자동 일정·고객 생성·배송을 멈췄다. 크기 비교용 상품과 고객만 정지시켰다. 파지·적재 촬영은 기존 검사 HP 10,000, 전투와 후속 검사는 매번 Main을 새로 열어 직원 HP 100, 보스 HP 300으로 시작했다. 60Hz 두 틱마다 촬영하고 `python tests/encode_products.py --appliances`로 30fps MP4를 만들었다. [8편 총 601프레임](artifacts/prompt14_17/qa/videos.csv)을 디코딩하고 주요 장면을 직접 검토했다.
+
+- [카트](artifacts/prompt14_17/animation/cart.mp4)에서 실물 3개 23kg을 적재하고 약 6.52m 이동 후 모두 선 채로 남았다. [낮은 매대](artifacts/prompt14_17/animation/restock.mp4)에서 전자레인지의 선반 로컬 Z가 추출 시 +1.033m, 반환 시 −0.380m였다. 같은 개체가 원래 매대의 재고로 돌아갔다. 13.7 반복 재진열은 12/12, 앞 4·뒤 8, 잘못된 단 0개였다. [진공청소기 투척](artifacts/prompt14_17/animation/throw.mp4)도 양 시점에서 확인했다.
+- [취객 후면 충돌](artifacts/prompt14_17/animation/bump.mp4)은 seed 137에서 접근 방향과 시작 위치를 맞춘 뒤 물리 접촉과 실제 낙하를 관찰했다. [기존 통제 검사](artifacts/prompt14_17/qa/prompt13_7_drunk_measure.txt)도 TV와 전자레인지 매대에서 후면 접촉으로 각각 1개가 떨어졌다. 자연 발생 빈도를 측정한 값은 아니다.
+- [도둑 도주](artifacts/prompt14_17/animation/thief.mp4)는 TV를 목표로 지정하고 중앙 통로에서부터 실제 접근·절도·도주·체포를 확인했다. 기존 연출이 도주 시 가시 폭을 0.36m로 줄인다. [동일 TV](artifacts/prompt14_17/godot/thief.png)를 안고 약 4.88m 달렸고 회수 시 원래 크기로 복원됐다. 외부 카메라가 매대 뒤판에 가려지는 첫 3프레임은 인코딩에서 제외했다.
+- [피격 비교](artifacts/prompt14_17/comparison/combat.png). 최대 충전 [TV](artifacts/prompt14_17/animation/hit_tv.mp4) 51 피해, [전자레인지](artifacts/prompt14_17/animation/hit_microwave.mp4) 21 피해, [진공청소기](artifacts/prompt14_17/animation/hit_vacuum_cleaner.mp4) 18 피해로 각각 한 번 명중했다. 초기 접지 후 120틱 중 8틱부터 측정한 Actor 최고 Y는 각각 0.826/0.929/0.826mm, 최대 상승 속도 0m/s, 비접지 0/0/1틱이었다. [기존 14.13.1 검사](artifacts/prompt14_17/qa/prompt14_13_1_ground.txt)도 통과했다.
+
+### 대량 진열 성능
+
+[비교 화면](artifacts/prompt14_17/comparison/benchmark.png) · [측정값](artifacts/prompt14_17/qa/performance.csv) · [촬영과 원시 프레임 시간](artifacts/prompt14_17/qa/main_capture.txt)
+
+GTX 1660, Compatibility, 1280×720, VSync 해제. 20×12개를 종류별 80개씩 같은 Main에 고정했다. TV와 전자레인지가 겹치지 않도록 두 조건 모두 간격을 0.92×0.826m로 맞추고 카메라를 물렸다. 14.16과 같은 수량과 절차이며 이번 두 조건 안에서 비교한다. 기존 → 신규 → 신규 → 기존 순으로 각 구간 워밍업 후 100프레임씩 측정했다.
+
+| 조건 | 상품 삼각형 | 가시 / 전체 Draw Calls | 프레임 중앙값 | P95 |
+|---|---:|---:|---:|---:|
+| 기존 박스 | 2,880 | 541 / 568 | 5.230ms | 5.829ms |
+| 새 가전 | 81,920 | 541 / 568 | 5.035ms | 5.762ms |
+
+호출 수는 같고 삼각형은 늘었다. 구간별 중앙값이 기존 5.507·4.373ms, 신규 5.340·4.079ms여서 시간대별 편차가 두 조건 사이의 차이보다 컸다. 속도 개선으로 해석하지 않는다.
+
+### 검사 이력 및 남은 시각 확인
+
+- 첫 검사에서 활성 목록 밖 상품을 모두 오류로 간주해 기존 `appliance`가 실패했다. 기존 검사와 실제 씬을 대조하고 전용 선반·ID·기본 외형·수량까지 확인하도록 고쳤다. 그 외 활성 상품의 기본 도형 노출은 허용하지 않는다. 기존 세 인쇄 재질의 독립성에 가전 재질 비교를 추가했다.
+- 원본을 직접 headless로 실행하면 실제 마우스 캡처가 없어 카트 입력이 막혔다. 프로젝트 러너의 가상 캡처와 창 촬영에서 기존 전진 입력으로 모두 통과했다. 첫 도둑 촬영은 선반 바로 앞에서 시작해 중앙 통로를 왕복하느라 600틱을 넘겼다. 기존 경유점에 맞춰 중앙 통로에서 시작하고 실제 접근과 절도 성공, 도주 거리, 회수를 검사했다. AI는 변경하지 않았다.
+- 격리 복사본 4개는 첫 임포트의 폰트 캐시 오류를 기존 러너의 1회 재임포트로 해소했다. [관련 회귀 87/87, 4,878 PASS](artifacts/prompt14_17/qa/regression.csv). 상품 746, 보스 접지 114, [신규 통합 검사](artifacts/prompt14_17/qa/prompt14_17_film.txt) 31개를 포함한다. 최종 프로젝트 임포트·구문 검사·[Main 600프레임](artifacts/prompt14_17/qa/main_smoke.txt)·창 촬영 1회 모두 종료 코드 0, 오류와 경고 0건이다.
+- 서서 수평으로 든 상태에서 세 상품 모두 조준점 아래에 있다. 밝은 매대에서는 전자레인지 크림색 면이 흰색에 가깝다. TV는 가까운 바닥을 크게 가리며 선반 안쪽 배치 때는 품에서 멀어져 손과 벌어질 수 있다. 처치 판정과 무관한 KING RAT 장바구니와 얼굴에 투척 상품이 일시적으로 겹쳐 보인다. 상품의 원래 박스는 손잡이 구멍과 받침대 사이도 포함한다. 수동으로 급회전·숙이기 시 시야, 재진열 조작감, 밝은 매대에서의 구분과 피격 외형을 확인한다. 기존 Known TODO와 후속 작업을 유지한다.
+
 ## Prompt 14.16 — 생활용품·주방용품 4종
 
 [Blender 4종](artifacts/prompt14_16/blender/household.png) · [네 방향](artifacts/prompt14_16/comparison/turnaround.png) · [식용유와 용기 비교](artifacts/prompt14_16/blender/bottles.png) · [15종 통합](artifacts/prompt14_16/blender/all_products.png) · [실제 매장 진열](artifacts/prompt14_16/comparison/shelves.png) · [통로와 인물 크기](artifacts/prompt14_16/comparison/aisles.png)
