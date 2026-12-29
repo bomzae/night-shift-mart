@@ -1,0 +1,61 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT can rear=false grab=true preview=true stock=true reason=valid position=(0.313347, 0.79925, 0.521681)
+RETURN_RESULT can rear=true grab=true preview=true stock=true reason=valid position=(0.310009, 0.799265, -0.385727)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT bread rear=false grab=true preview=true stock=true reason=valid position=(0.312505, 0.758295, 0.541597)
+RETURN_RESULT bread rear=true grab=true preview=true stock=true reason=valid position=(0.312499, 0.759227, -0.401359)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT milk rear=false grab=true preview=false stock=false reason=size_or_occupied position=(0.312499, 0.231483, 0.858484)
+RETURN_RESULT milk rear=true grab=true preview=false stock=false reason=size_or_occupied position=(0.312476, 0.231483, 0.861734)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT glass_drink rear=false grab=true preview=true stock=true reason=valid position=(0.307908, 0.864824, 0.557231)
+RETURN_RESULT glass_drink rear=true grab=true preview=true stock=true reason=valid position=(0.312602, 0.864824, -0.396473)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT detergent rear=false grab=true preview=true stock=true reason=valid position=(-0.000727, 0.898867, 0.511375)
+RETURN_RESULT detergent rear=true grab=true preview=true stock=true reason=valid position=(0.0, 0.898508, -0.401624)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT watermelon rear=false grab=true preview=true stock=true reason=valid position=(0.000029, 0.920621, 0.376853)
+RETURN_RESULT watermelon rear=true grab=true preview=true stock=true reason=valid position=(-0.0, 0.921031, -0.215954)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT frying_pan rear=false grab=true preview=true stock=true reason=valid position=(0.624996, 0.708363, 0.421504)
+RETURN_RESULT frying_pan rear=true grab=true preview=true stock=true reason=valid position=(0.624878, 0.703865, -0.369941)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT microwave rear=false grab=true preview=true stock=true reason=valid position=(-0.833331, 0.898397, 0.436563)
+RETURN_RESULT microwave rear=true grab=true preview=true stock=true reason=valid position=(-0.833326, 0.89865, -0.381407)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT tv rear=false grab=true preview=true stock=true reason=valid position=(-0.632682, 1.019681, 0.185932)
+RETURN_RESULT tv rear=true grab=true preview=true stock=true reason=valid position=(-0.629757, 1.022257, -0.396912)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT chips rear=false grab=true preview=true stock=true reason=valid position=(0.3125, 1.748483, 0.081442)
+RETURN_RESULT chips rear=true grab=true preview=true stock=true reason=valid position=(0.31277, 1.749563, -0.397893)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT instant_noodles rear=false grab=true preview=true stock=true reason=valid position=(0.312495, 1.288354, 0.036525)
+RETURN_RESULT instant_noodles rear=true grab=true preview=true stock=true reason=valid position=(0.312495, 1.288412, -0.398611)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT cereal rear=false grab=true preview=true stock=true reason=valid position=(0.312463, 1.499166, 0.061604)
+RETURN_RESULT cereal rear=true grab=true preview=true stock=true reason=valid position=(0.31259, 1.499379, -0.398408)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT juice rear=false grab=true preview=true stock=true reason=valid position=(0.312549, 1.488406, 0.041602)
+RETURN_RESULT juice rear=true grab=true preview=true stock=true reason=valid position=(0.312554, 1.489039, -0.397649)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT cooking_oil rear=false grab=true preview=true stock=true reason=valid position=(0.312492, 0.849096, 0.536346)
+RETURN_RESULT cooking_oil rear=true grab=true preview=true stock=true reason=valid position=(0.313953, 0.847165, -0.406056)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT shampoo rear=false grab=true preview=true stock=true reason=valid position=(0.312508, 0.823782, 0.561503)
+RETURN_RESULT shampoo rear=true grab=true preview=true stock=true reason=valid position=(0.3125, 0.824073, -0.401533)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT toilet_paper rear=false grab=true preview=true stock=true reason=valid position=(0.624992, 0.873394, 0.461443)
+RETURN_RESULT toilet_paper rear=true grab=true preview=true stock=true reason=valid position=(0.624992, 0.874086, -0.401394)
+AUTO STOCK COMPLETE: 131 products
+RETURN_RESULT rice_bag rear=false grab=true preview=true stock=true reason=valid position=(0.625008, 0.798364, 0.461498)
+RETURN_RESULT rice_bag rear=true grab=true preview=true stock=true reason=valid position=(0.625011, 0.798432, -0.40151)
+AUTO STOCK COMPLETE: 131 products
+VAC path pos=(0.625002, 1.049949, 0.418736) angles=(0.000085, 0.454403, -0.00013) goal=(0.625, 1.050001, 0.41)
+OTHER (-0.624998, 1.024102, -0.299997)
+RETURN_RESULT vacuum_cleaner rear=false grab=true preview=true stock=true reason=valid position=(0.624994, 1.023393, 0.411459)
+VAC path pos=(0.624998, 1.051755, -0.360896) angles=(0.385109, 0.010979, -0.016666) goal=(0.625, 1.051759, -0.352427)
+OTHER (-0.624998, 1.024102, -0.299997)
+RETURN_RESULT vacuum_cleaner rear=true grab=true preview=true stock=true reason=valid position=(0.624992, 1.02187, -0.349124)
+completed controlled return audit

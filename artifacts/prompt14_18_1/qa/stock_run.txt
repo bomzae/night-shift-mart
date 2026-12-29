@@ -1,0 +1,136 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PASS: watermelon (0.0, 0.38) trial0 loose on floor
+PASS: watermelon (0.0, 0.38) trial0 crouch ray pickup
+PLACE watermelon (0.0, 0.38) trial0 ticks=51 local=(0.000036, 0.960532, 0.37607) target=(0.0, 0.959905, 0.38) speed=(0.000429, -0.007369, -0.04715) spin=(0.0028, 0.0, -0.0) reason=valid
+PASS: watermelon (0.0, 0.38) trial0 valid physical preview
+RELEASE watermelon (0.0, 0.38) trial0 v=(0.0, -0.487961, 0.0) w=(0.0, 0.0, 0.0)
+PASS: watermelon (0.0, 0.38) trial0 free release
+SETTLED watermelon (0.0, 0.38) trial0 local=(0.000029, 0.920621, 0.376853) stock=true distance=0.03941065445542
+PASS: watermelon (0.0, 0.38) trial0 settled at intended depth through 3s
+PASS: watermelon (0.0, 0.38) trial0 external impact dislodges stock
+AUTO STOCK COMPLETE: 131 products
+PASS: watermelon (0.0, -0.3) trial0 loose on floor
+PASS: watermelon (0.0, -0.3) trial0 crouch ray pickup
+PLACE watermelon (0.0, -0.3) trial0 ticks=68 local=(-0.000003, 0.959852, -0.308831) target=(0.0, 0.959918, -0.3) speed=(-0.000034, 0.000755, -0.105967) spin=(-0.000682, -0.000022, -0.0) reason=valid
+PASS: watermelon (0.0, -0.3) trial0 valid physical preview
+RELEASE watermelon (0.0, -0.3) trial0 v=(0.0, -0.487961, 0.0) w=(0.0, 0.0, 0.0)
+PASS: watermelon (0.0, -0.3) trial0 free release
+SETTLED watermelon (0.0, -0.3) trial0 local=(-0.000002, 0.920512, -0.307072) stock=true distance=0.04003632068634
+PASS: watermelon (0.0, -0.3) trial0 settled at intended depth through 3s
+PASS: watermelon (0.0, -0.3) trial0 external impact dislodges stock
+AUTO STOCK COMPLETE: 131 products
+PASS: watermelon (0.96, 0.38) trial0 loose on floor
+PASS: watermelon (0.96, 0.38) trial0 crouch ray pickup
+PLACE watermelon (0.96, 0.38) trial0 ticks=51 local=(0.960081, 0.960632, 0.373665) target=(0.96, 0.959905, 0.38) speed=(0.000967, -0.00856, -0.076023) spin=(0.0028, 0.0, -0.0) reason=valid
+PASS: watermelon (0.96, 0.38) trial0 valid physical preview
+RELEASE watermelon (0.96, 0.38) trial0 v=(0.0, -0.487961, 0.0) w=(0.0, 0.0, 0.0)
+PASS: watermelon (0.96, 0.38) trial0 free release
+SETTLED watermelon (0.96, 0.38) trial0 local=(0.960064, 0.920636, 0.374927) stock=true distance=0.03959541767836
+PASS: watermelon (0.96, 0.38) trial0 settled at intended depth through 3s
+PASS: watermelon (0.96, 0.38) trial0 external impact dislodges stock
+AUTO STOCK COMPLETE: 131 products
+PASS: watermelon (0.0, 0.38) trial1 loose on floor
+PASS: watermelon (0.0, 0.38) trial1 crouch ray pickup
+PLACE watermelon (0.0, 0.38) trial1 ticks=51 local=(0.000036, 0.960532, 0.37607) target=(0.0, 0.959905, 0.38) speed=(0.000429, -0.007369, -0.04715) spin=(0.0028, 0.0, -0.0) reason=valid
+PASS: watermelon (0.0, 0.38) trial1 valid physical preview
+RELEASE watermelon (0.0, 0.38) trial1 v=(0.0, -0.487961, 0.0) w=(0.0, 0.0, 0.0)
+PASS: watermelon (0.0, 0.38) trial1 free release
+SETTLED watermelon (0.0, 0.38) trial1 local=(0.000029, 0.920621, 0.376853) stock=true distance=0.03941065445542
+PASS: watermelon (0.0, 0.38) trial1 settled at intended depth through 3s
+PASS: watermelon (0.0, 0.38) trial1 external impact dislodges stock
+AUTO STOCK COMPLETE: 131 products
+PASS: watermelon (0.0, -0.3) trial1 loose on floor
+PASS: watermelon (0.0, -0.3) trial1 crouch ray pickup
+PLACE watermelon (0.0, -0.3) trial1 ticks=68 local=(-0.000003, 0.959852, -0.308831) target=(0.0, 0.959918, -0.3) speed=(-0.000034, 0.000755, -0.105967) spin=(-0.000682, -0.000022, -0.0) reason=valid
+PASS: watermelon (0.0, -0.3) trial1 valid physical preview
+RELEASE watermelon (0.0, -0.3) trial1 v=(0.0, -0.487961, 0.0) w=(0.0, 0.0, 0.0)
+PASS: watermelon (0.0, -0.3) trial1 free release
+SETTLED watermelon (0.0, -0.3) trial1 local=(-0.000002, 0.920512, -0.307072) stock=true distance=0.04003632068634
+PASS: watermelon (0.0, -0.3) trial1 settled at intended depth through 3s
+PASS: watermelon (0.0, -0.3) trial1 external impact dislodges stock
+AUTO STOCK COMPLETE: 131 products
+PASS: watermelon (0.96, 0.38) trial1 loose on floor
+PASS: watermelon (0.96, 0.38) trial1 crouch ray pickup
+PLACE watermelon (0.96, 0.38) trial1 ticks=51 local=(0.960081, 0.960632, 0.373665) target=(0.96, 0.959905, 0.38) speed=(0.000967, -0.00856, -0.076023) spin=(0.0028, 0.0, -0.0) reason=valid
+PASS: watermelon (0.96, 0.38) trial1 valid physical preview
+RELEASE watermelon (0.96, 0.38) trial1 v=(0.0, -0.487961, 0.0) w=(0.0, 0.0, 0.0)
+PASS: watermelon (0.96, 0.38) trial1 free release
+SETTLED watermelon (0.96, 0.38) trial1 local=(0.960064, 0.920636, 0.374927) stock=true distance=0.03959541767836
+PASS: watermelon (0.96, 0.38) trial1 settled at intended depth through 3s
+PASS: watermelon (0.96, 0.38) trial1 external impact dislodges stock
+AUTO STOCK COMPLETE: 131 products
+PASS: watermelon (0.0, 0.38) trial2 loose on floor
+PASS: watermelon (0.0, 0.38) trial2 crouch ray pickup
+PLACE watermelon (0.0, 0.38) trial2 ticks=51 local=(0.000036, 0.960532, 0.37607) target=(0.0, 0.959905, 0.38) speed=(0.000429, -0.007369, -0.04715) spin=(0.0028, 0.0, -0.0) reason=valid
+PASS: watermelon (0.0, 0.38) trial2 valid physical preview
+RELEASE watermelon (0.0, 0.38) trial2 v=(0.0, -0.487961, 0.0) w=(0.0, 0.0, 0.0)
+PASS: watermelon (0.0, 0.38) trial2 free release
+SETTLED watermelon (0.0, 0.38) trial2 local=(0.000029, 0.920621, 0.376853) stock=true distance=0.03941065445542
+PASS: watermelon (0.0, 0.38) trial2 settled at intended depth through 3s
+PASS: watermelon (0.0, 0.38) trial2 external impact dislodges stock
+AUTO STOCK COMPLETE: 131 products
+PASS: watermelon (0.0, -0.3) trial2 loose on floor
+PASS: watermelon (0.0, -0.3) trial2 crouch ray pickup
+PLACE watermelon (0.0, -0.3) trial2 ticks=68 local=(-0.000003, 0.959852, -0.308831) target=(0.0, 0.959918, -0.3) speed=(-0.000034, 0.000755, -0.105967) spin=(-0.000682, -0.000022, -0.0) reason=valid
+PASS: watermelon (0.0, -0.3) trial2 valid physical preview
+RELEASE watermelon (0.0, -0.3) trial2 v=(0.0, -0.487961, 0.0) w=(0.0, 0.0, 0.0)
+PASS: watermelon (0.0, -0.3) trial2 free release
+SETTLED watermelon (0.0, -0.3) trial2 local=(-0.000002, 0.920512, -0.307072) stock=true distance=0.04003632068634
+PASS: watermelon (0.0, -0.3) trial2 settled at intended depth through 3s
+PASS: watermelon (0.0, -0.3) trial2 external impact dislodges stock
+AUTO STOCK COMPLETE: 131 products
+PASS: watermelon (0.96, 0.38) trial2 loose on floor
+PASS: watermelon (0.96, 0.38) trial2 crouch ray pickup
+PLACE watermelon (0.96, 0.38) trial2 ticks=51 local=(0.960081, 0.960632, 0.373665) target=(0.96, 0.959905, 0.38) speed=(0.000967, -0.00856, -0.076023) spin=(0.0028, 0.0, -0.0) reason=valid
+PASS: watermelon (0.96, 0.38) trial2 valid physical preview
+RELEASE watermelon (0.96, 0.38) trial2 v=(0.0, -0.487961, 0.0) w=(0.0, 0.0, 0.0)
+PASS: watermelon (0.96, 0.38) trial2 free release
+SETTLED watermelon (0.96, 0.38) trial2 local=(0.960064, 0.920636, 0.374927) stock=true distance=0.03959541767836
+PASS: watermelon (0.96, 0.38) trial2 settled at intended depth through 3s
+PASS: watermelon (0.96, 0.38) trial2 external impact dislodges stock
+AUTO STOCK COMPLETE: 131 products
+PASS: vacuum_cleaner (0.625, 0.41) trial0 loose on floor
+PASS: vacuum_cleaner (0.625, 0.41) trial0 crouch ray pickup
+PLACE vacuum_cleaner (0.625, 0.41) trial0 ticks=42 local=(0.624996, 1.04996, 0.418733) target=(0.624998, 1.050009, 0.41) speed=(-0.000023, 0.000584, 0.104794) spin=(0.0, 0.000001, 0.0) reason=valid
+PASS: vacuum_cleaner (0.625, 0.41) trial0 valid physical preview
+RELEASE vacuum_cleaner (0.625, 0.41) trial0 v=(-0.000023, -0.487499, 0.082875) w=(0.0, 0.000001, 0.0)
+PASS: vacuum_cleaner (0.625, 0.41) trial0 free release
+SETTLED vacuum_cleaner (0.625, 0.41) trial0 local=(0.624996, 1.023404, 0.41147) stock=true distance=0.02664562128484
+PASS: vacuum_cleaner (0.625, 0.41) trial0 settled at intended depth through 3s
+AUTO STOCK COMPLETE: 131 products
+PASS: vacuum_cleaner (0.625, -0.4) trial0 loose on floor
+PASS: vacuum_cleaner (0.625, -0.4) trial0 crouch ray pickup
+PLACE vacuum_cleaner (0.625, -0.4) trial0 ticks=50 local=(0.624779, 1.050001, -0.352263) target=(0.624998, 1.050003, -0.343455) speed=(-0.002632, 0.000023, -0.099186) spin=(0.000002, -0.112133, 0.000024) reason=valid
+PASS: vacuum_cleaner (0.625, -0.4) trial0 valid physical preview
+RELEASE vacuum_cleaner (0.625, -0.4) trial0 v=(-0.00208, -0.487941, -0.084875) w=(0.000002, -0.092695, 0.00002)
+PASS: vacuum_cleaner (0.625, -0.4) trial0 free release
+SETTLED vacuum_cleaner (0.625, -0.4) trial0 local=(0.624954, 1.023417, -0.344945) stock=true distance=0.02662719599903
+PASS: vacuum_cleaner (0.625, -0.4) trial0 settled at intended depth through 3s
+AUTO STOCK COMPLETE: 131 products
+PASS: milk (0.3125, 0.535) trial0 loose on floor
+PASS: milk (0.3125, 0.535) trial0 crouch ray pickup
+PLACE milk (0.3125, 0.535) trial0 ticks=98 local=(0.312429, 0.815542, 0.493921) target=(0.3125, 0.814094, 0.502471) speed=(0.101749, -0.017018, -0.000847) spin=(-0.000026, -0.012737, 0.012798) reason=valid
+PASS: milk (0.3125, 0.535) trial0 valid physical preview
+RELEASE milk (0.3125, 0.535) trial0 v=(0.081304, -0.501764, -0.000667) w=(-0.000022, -0.010529, 0.01058)
+PASS: milk (0.3125, 0.535) trial0 free release
+SETTLED milk (0.3125, 0.535) trial0 local=(0.309546, 0.765092, 0.488068) stock=true distance=0.05116068199277
+PASS: milk (0.3125, 0.535) trial0 settled at intended depth through 3s
+AUTO STOCK COMPLETE: 131 products
+PASS: milk (0.3125, -0.4) trial0 loose on floor
+PASS: milk (0.3125, -0.4) trial0 crouch ray pickup
+PLACE milk (0.3125, -0.4) trial0 ticks=102 local=(0.3125, 0.814081, -0.456283) target=(0.3125, 0.814, -0.4) speed=(0.004266, -0.002062, -0.000006) spin=(0.000014, -0.007124, -0.00716) reason=valid
+PASS: milk (0.3125, -0.4) trial0 valid physical preview
+RELEASE milk (0.3125, -0.4) trial0 v=(0.666152, -0.488518, 0.0) w=(0.000012, -0.005889, -0.005919)
+PASS: milk (0.3125, -0.4) trial0 free release
+SETTLED milk (0.3125, -0.4) trial0 local=(0.320971, 0.766356, -0.379383) stock=true distance=0.05259989202023
+PASS: milk (0.3125, -0.4) trial0 settled at intended depth through 3s
+AUTO STOCK COMPLETE: 131 products
+PASS: real carrier exception
+VACUUM yaw=(-89.95153, 98.31, 87.14355) free={ "shelf": VacuumCleanerShelf:<Node3D#2205448933903>, "position": (28.875, 0.59, 10.867), "distance": 0.97863303440533, "align": [X: (-0.144529, 0.0, -0.989501), Y: (0.0, 1.0, 0.0), Z: (0.989501, 0.0, -0.144529)] } reason=aligning
+PASS: unobstructed rear corridor permits upright alignment past holder
+PASS: real solid across opening still blocks rear
+PASS: rear corridor reopens
+Stock tests completed, failures=0
+HEADLESS TEST completed

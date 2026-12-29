@@ -1,0 +1,114 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+GEOM can front body=(0.0, 1.259045, -0.643488) shoulder=(0.219784, 1.010555, -0.017883) glove=(0.169676, 1.167476, -0.355452) rot=(0.0, 0.0, 0.0) target=(0.114692, 1.276249, -0.563204) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL can front gap=(0.003341, 0.002877) held=true speed=0.00004586568684
+GEOM can yaw135 body=(-0.000004, 1.259045, -0.643494) shoulder=(0.232168, 1.007193, -0.017435) glove=(0.173376, 1.166217, -0.357553) rot=(0.0, 0.0, 0.0) target=(0.114689, 1.276249, -0.56321) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL can yaw135 gap=(0.003413, 0.004053) held=true speed=0.00004587126386
+GEOM can down body=(0.000002, 0.898843, -0.649611) shoulder=(0.219784, 1.010555, -0.017883) glove=(0.168428, 0.947168, -0.345427) rot=(0.0, 0.0, 0.0) target=(0.114693, 0.916047, -0.569324) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL can down gap=(0.003176, 0.00396) held=true speed=0.00004580429959
+GEOM can up body=(-0.000004, 1.612487, -0.553844) shoulder=(0.232168, 1.007193, -0.017435) glove=(0.173645, 1.358896, -0.265507) rot=(0.0, 0.0, 0.0) target=(0.114689, 1.629691, -0.47356) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL can up gap=(0.038155, 0.00396) held=true speed=0.00004587126386
+GEOM can crouch body=(-0.000004, 0.424882, -0.940403) shoulder=(0.219784, 0.42628, -0.195469) glove=(0.160666, 0.441468, -0.618612) rot=(0.0, 0.0, 0.0) target=(0.114689, 0.442086, -0.860119) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL can crouch gap=(0.00355, 0.004705) held=true speed=0.00004580429959
+GEOM bread front body=(0.0, 1.25938, -0.623674) shoulder=(0.234591, 1.006433, -0.017332) glove=(0.214133, 1.127659, -0.290079) rot=(0.0, 0.0, 0.0) target=(0.171429, 1.226809, -0.503674) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL bread front gap=(0.004476, 0.003109) held=true speed=0.00004586568684
+GEOM bread yaw135 body=(-0.000004, 1.257275, -0.764259) shoulder=(0.217241, 1.011286, -0.017981) glove=(0.134933, 1.129955, -0.425137) rot=(0.0, 0.0, 0.0) target=(0.099825, 1.238308, -0.69438) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL bread yaw135 gap=(0.020985, 0.007872) held=true speed=0.00004588799129
+GEOM bread down body=(0.000002, 0.89707, -0.76948) shoulder=(0.234589, 1.006433, -0.017334) glove=(0.140411, 0.925453, -0.431423) rot=(0.0, 0.0, 0.0) target=(0.099829, 0.878103, -0.699598) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL bread down gap=(0.01075, 0.000212) held=true speed=0.00004582104884
+GEOM bread up body=(-0.000004, 1.612604, -0.675472) shoulder=(0.217241, 1.011286, -0.017981) glove=(0.175524, 1.292639, -0.306761) rot=(0.0, 0.0, 0.0) target=(0.099825, 1.593637, -0.605593) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL bread up gap=(0.129973, 0.00807) held=true speed=0.00004587126386
+GEOM bread crouch body=(0.000002, 0.424568, -1.008978) shoulder=(0.234589, 0.425329, -0.191422) glove=(0.148418, 0.415306, -0.614941) rot=(0.0, 0.0, 0.0) target=(0.099831, 0.405601, -0.939098) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL bread crouch gap=(0.047246, 0.0025) held=true speed=0.00004580429959
+STABLE_ACTUAL milk front gap=(0.004, 0.004) held=true speed=0.00004586568684
+STABLE_ACTUAL milk yaw135 gap=(0.000529, 0.003557) held=true speed=0.00004587126386
+STABLE_ACTUAL milk down gap=(0.001947, 0.001316) held=true speed=0.00004580429959
+STABLE_ACTUAL milk up gap=(0.004002, 0.001987) held=true speed=0.00004587126386
+STABLE_ACTUAL milk crouch gap=(0.004, 0.003728) held=true speed=0.00004580429959
+STABLE_ACTUAL glass_drink front gap=(0.003299, 0.002765) held=true speed=0.00004586568684
+STABLE_ACTUAL glass_drink yaw135 gap=(0.000594, 0.000798) held=true speed=0.00004587126386
+STABLE_ACTUAL glass_drink down gap=(0.029936, 0.025466) held=true speed=0.00004580429959
+STABLE_ACTUAL glass_drink up gap=(0.000265, 0.003657) held=true speed=0.00004587126386
+STABLE_ACTUAL glass_drink crouch gap=(0.023388, 0.013355) held=true speed=0.00004580429959
+STABLE_ACTUAL detergent front gap=(0.002085, 0.002891) held=true speed=0.00004586568684
+STABLE_ACTUAL detergent yaw135 gap=(0.002781, 0.002589) held=true speed=0.00004588799129
+STABLE_ACTUAL detergent down gap=(0.015497, 0.000769) held=true speed=0.00004582104884
+STABLE_ACTUAL detergent up gap=(0.004782, 0.002945) held=true speed=0.00004587126386
+STABLE_ACTUAL detergent crouch gap=(0.003548, 0.004001) held=true speed=0.00004580429959
+STABLE_ACTUAL watermelon front gap=(0.008229, 0.008086) held=true speed=0.00004586568684
+STABLE_ACTUAL watermelon yaw135 gap=(0.00224, 0.007542) held=true speed=0.00004588799129
+STABLE_ACTUAL watermelon down gap=(0.000255, 0.001769) held=true speed=0.00004582104884
+STABLE_ACTUAL watermelon up gap=(0.001272, 0.000353) held=true speed=0.00004587126386
+STABLE_ACTUAL watermelon crouch gap=(0.009501, 0.00774) held=true speed=0.00004580429959
+GEOM frying_pan front body=(0.0, 1.257561, -0.74276) shoulder=(0.227889, 1.008358, -0.01759) glove=(0.256247, 1.170973, -0.308792) rot=(0.0, 0.0, 0.0) target=(0.25, 1.294161, -0.50276) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL frying_pan front gap=(0.003874, 0.015185) held=true speed=0.00004586568684
+GEOM frying_pan yaw135 body=(-0.000002, 1.255034, -0.971956) shoulder=(0.224081, 1.009414, -0.017729) glove=(0.053949, 1.183643, -0.377226) rot=(0.0, 0.0, 0.0) target=(-0.045298, 1.291634, -0.587252) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL frying_pan yaw135 gap=(0.271993, 0.296137) held=true speed=0.00004588799129
+GEOM frying_pan down body=(0.000002, 0.894414, -0.975912) shoulder=(0.22789, 1.008358, -0.01759) glove=(0.04108, 0.936921, -0.403374) rot=(0.0, 0.0, 0.0) target=(-0.045292, 0.931014, -0.591206) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL frying_pan down gap=(0.234604, 0.279652) held=true speed=0.00004582104884
+GEOM frying_pan up body=(-0.000002, 1.612731, -0.884066) shoulder=(0.224081, 1.009414, -0.017729) glove=(0.106014, 1.31276, -0.259258) rot=(0.0, 0.0, 0.0) target=(-0.045296, 1.649331, -0.499359) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL frying_pan up gap=(0.367781, 0.31213) held=true speed=0.00004588799129
+GEOM frying_pan crouch body=(-0.000002, 0.423664, -1.270452) shoulder=(0.22789, 0.425773, -0.19331) glove=(0.084173, 0.42976, -0.572283) rot=(0.0, 0.0, 0.0) target=(-0.045298, 0.460264, -0.885748) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL frying_pan crouch gap=(0.348965, 0.303969) held=true speed=0.00004580429959
+STABLE_ACTUAL microwave front gap=(0.002, 0.005) held=true speed=0.00004586568684
+STABLE_ACTUAL microwave yaw135 gap=(0.003998, 0.003999) held=true speed=0.00004588799129
+STABLE_ACTUAL microwave down gap=(0.00132, 0.004745) held=true speed=0.00004582104884
+STABLE_ACTUAL microwave up gap=(0.038568, 0.012482) held=true speed=0.00004588799129
+STABLE_ACTUAL microwave crouch gap=(0.036669, 0.002718) held=true speed=0.00004580429959
+GEOM tv front body=(0.0, 1.070271, -0.632006) shoulder=(0.217178, 1.011319, -0.017986) glove=(0.251809, 1.176631, -0.308821) rot=(0.0, 0.0, 0.0) target=(0.25, 1.299021, -0.507006) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL tv front gap=(0.0, 0.000001) held=true speed=0.00004586568684
+GEOM tv yaw135 body=(-0.000004, 1.065553, -0.96339) shoulder=(0.234631, 1.006399, -0.017326) glove=(0.057276, 1.143192, -0.355154) rot=(0.0, 0.0, 0.0) target=(-0.126616, 1.294303, -0.660002) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL tv yaw135 gap=(0.160513, 0.06342) held=true speed=0.00004588799129
+GEOM tv down body=(0.000004, 0.703229, -0.967613) shoulder=(0.21718, 1.011319, -0.017984) glove=(0.037115, 0.955236, -0.376768) rot=(0.0, 0.0, 0.0) target=(-0.12661, 0.931979, -0.664227) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL tv down gap=(0.137494, 0.029055) held=true speed=0.00004582104884
+GEOM tv up body=(-0.000002, 1.425051, -0.874041) shoulder=(0.234631, 1.006399, -0.017326) glove=(0.084099, 1.283618, -0.271851) rot=(0.0, 0.0, 0.0) target=(-0.126614, 1.653801, -0.570652) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL tv up gap=(0.190876, 0.045553) held=true speed=0.00004588799129
+GEOM tv crouch body=(0.000002, 0.423694, -1.259848) shoulder=(0.217178, 0.426457, -0.196217) glove=(0.042603, 0.536028, -0.545231) rot=(0.0, 0.0, 0.0) target=(-0.12661, 0.652444, -0.956459) rest=(-0.109, -0.3, 0.012)
+STABLE_ACTUAL tv crouch gap=(0.208193, 0.072918) held=true speed=0.00004580429959
+STABLE_ACTUAL chips front gap=(0.006071, 0.002846) held=true speed=0.00004586568684
+STABLE_ACTUAL chips yaw135 gap=(0.011705, 0.010262) held=true speed=0.00004587126386
+STABLE_ACTUAL chips down gap=(0.00644, 0.015238) held=true speed=0.00004580429959
+STABLE_ACTUAL chips up gap=(0.086785, 0.019247) held=true speed=0.00004587126386
+STABLE_ACTUAL chips crouch gap=(0.028965, 0.004796) held=true speed=0.00004580429959
+STABLE_ACTUAL instant_noodles front gap=(0.001822, 0.00128) held=true speed=0.00004586568684
+STABLE_ACTUAL instant_noodles yaw135 gap=(0.003543, 0.001302) held=true speed=0.00004587126386
+STABLE_ACTUAL instant_noodles down gap=(0.001788, 0.002025) held=true speed=0.00004580429959
+STABLE_ACTUAL instant_noodles up gap=(0.081491, 0.024141) held=true speed=0.00004587126386
+STABLE_ACTUAL instant_noodles crouch gap=(0.003751, 0.001297) held=true speed=0.00004580429959
+STABLE_ACTUAL cereal front gap=(0.003998, 0.003998) held=true speed=0.00004586568684
+STABLE_ACTUAL cereal yaw135 gap=(0.001642, 0.003234) held=true speed=0.00004587126386
+STABLE_ACTUAL cereal down gap=(0.002941, 0.000001) held=true speed=0.00004580429959
+STABLE_ACTUAL cereal up gap=(0.024755, 0.003999) held=true speed=0.00004587126386
+STABLE_ACTUAL cereal crouch gap=(0.004, 0.004) held=true speed=0.00004580429959
+STABLE_ACTUAL juice front gap=(0.004001, 0.004001) held=true speed=0.00004586568684
+STABLE_ACTUAL juice yaw135 gap=(0.001118, 0.002598) held=true speed=0.00004587126386
+STABLE_ACTUAL juice down gap=(0.003519, 0.000165) held=true speed=0.00004580429959
+STABLE_ACTUAL juice up gap=(0.004201, 0.000387) held=true speed=0.00004587126386
+STABLE_ACTUAL juice crouch gap=(0.003002, 0.003999) held=true speed=0.00004580429959
+STABLE_ACTUAL cooking_oil front gap=(0.003076, 0.002666) held=true speed=0.00004586568684
+STABLE_ACTUAL cooking_oil yaw135 gap=(0.001992, 0.002608) held=true speed=0.00004587126386
+STABLE_ACTUAL cooking_oil down gap=(0.000356, 0.000008) held=true speed=0.00004580429959
+STABLE_ACTUAL cooking_oil up gap=(0.02063, 0.000829) held=true speed=0.00004587126386
+STABLE_ACTUAL cooking_oil crouch gap=(0.003998, 0.004001) held=true speed=0.00004580429959
+STABLE_ACTUAL shampoo front gap=(0.002443, 0.003158) held=true speed=0.00004586568684
+STABLE_ACTUAL shampoo yaw135 gap=(0.000622, 0.001748) held=true speed=0.00004587126386
+STABLE_ACTUAL shampoo down gap=(0.026138, 0.020513) held=true speed=0.00004580429959
+STABLE_ACTUAL shampoo up gap=(0.034341, 0.000938) held=true speed=0.00004587126386
+STABLE_ACTUAL shampoo crouch gap=(0.024674, 0.016454) held=true speed=0.00004580429959
+STABLE_ACTUAL toilet_paper front gap=(0.004813, 0.002614) held=true speed=0.00004586568684
+STABLE_ACTUAL toilet_paper yaw135 gap=(0.014652, 0.004001) held=true speed=0.00004588799129
+STABLE_ACTUAL toilet_paper down gap=(0.016231, 0.014827) held=true speed=0.00004582104884
+STABLE_ACTUAL toilet_paper up gap=(0.061326, 0.017033) held=true speed=0.00004588799129
+STABLE_ACTUAL toilet_paper crouch gap=(0.071138, 0.042223) held=true speed=0.00004580429959
+STABLE_ACTUAL rice_bag front gap=(0.005488, 0.002794) held=true speed=0.00004586568684
+STABLE_ACTUAL rice_bag yaw135 gap=(0.018408, 0.000051) held=true speed=0.00004588799129
+STABLE_ACTUAL rice_bag down gap=(0.015389, 0.006308) held=true speed=0.00004582104884
+STABLE_ACTUAL rice_bag up gap=(0.110015, 0.002325) held=true speed=0.00004588799129
+STABLE_ACTUAL rice_bag crouch gap=(0.039304, 0.006218) held=true speed=0.00004580429959
+STABLE_ACTUAL vacuum_cleaner front gap=(0.010106, 0.007248) held=true speed=0.00004586568684
+STABLE_ACTUAL vacuum_cleaner yaw135 gap=(0.02799, 0.014417) held=true speed=0.00004588799129
+STABLE_ACTUAL vacuum_cleaner down gap=(0.054074, 0.053102) held=true speed=0.00004582104884
+STABLE_ACTUAL vacuum_cleaner up gap=(0.039138, 0.029789) held=true speed=0.00004588799129
+STABLE_ACTUAL vacuum_cleaner crouch gap=(0.092393, 0.033158) held=true speed=0.00004580429959
+completed stable grip reproduction

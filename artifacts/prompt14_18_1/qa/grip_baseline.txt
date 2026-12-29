@@ -1,0 +1,664 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+SURFACE can front (0.003341, 0.002877) shift=0.05626150220633 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: can front physical pose and registration
+PASS: can front stance
+PASS: can front gloves within 25 mm without extending arms
+SURFACE can yaw135 (0.003413, 0.004053) shift=0.06069300696254 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: can yaw135 physical pose and registration
+PASS: can yaw135 stance
+PASS: can yaw135 gloves within 25 mm without extending arms
+SURFACE can down (0.003176, 0.00396) shift=0.0745832324028 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: can down physical pose and registration
+PASS: can down stance
+PASS: can down gloves within 25 mm without extending arms
+SURFACE can up (0.038155, 0.00396) shift=0.11600002646446 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: can up physical pose and registration
+PASS: can up stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=Can:<RigidBody3D#181177161484> charge=0.0 blocked=false
+ERROR: FAIL: can up gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE can crouch (0.00355, 0.004705) shift=0.108621917665 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: can crouch physical pose and registration
+PASS: can crouch stance
+PASS: can crouch gloves within 25 mm without extending arms
+SURFACE bread front (0.004476, 0.003109) shift=0.07757388800383 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: bread front physical pose and registration
+PASS: bread front stance
+PASS: bread front gloves within 25 mm without extending arms
+SURFACE bread yaw135 (0.020985, 0.007872) shift=0.11599998921156 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: bread yaw135 physical pose and registration
+PASS: bread yaw135 stance
+PASS: bread yaw135 gloves within 25 mm without extending arms
+SURFACE bread down (0.01075, 0.000212) shift=0.11599998921156 speed=0.00004582104884 degrees=(0.0, 0.0, 0.0)
+PASS: bread down physical pose and registration
+PASS: bread down stance
+PASS: bread down gloves within 25 mm without extending arms
+SURFACE bread up (0.129973, 0.00807) shift=0.10266853868961 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: bread up physical pose and registration
+PASS: bread up stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=Bread:<RigidBody3D#258704676627> charge=0.0 blocked=false
+ERROR: FAIL: bread up gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE bread crouch (0.047246, 0.0025) shift=0.11600001901388 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: bread crouch physical pose and registration
+PASS: bread crouch stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=Bread:<RigidBody3D#258704676627> charge=0.0 blocked=false
+ERROR: FAIL: bread crouch gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE milk front (0.004, 0.004) shift=0.07889570295811 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: milk front physical pose and registration
+PASS: milk front stance
+PASS: milk front gloves within 25 mm without extending arms
+SURFACE milk yaw135 (0.000529, 0.003557) shift=0.0746633335948 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: milk yaw135 physical pose and registration
+PASS: milk yaw135 stance
+PASS: milk yaw135 gloves within 25 mm without extending arms
+SURFACE milk down (0.001947, 0.001316) shift=0.07197586447001 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: milk down physical pose and registration
+PASS: milk down stance
+PASS: milk down gloves within 25 mm without extending arms
+SURFACE milk up (0.004002, 0.001987) shift=0.10331661254168 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: milk up physical pose and registration
+PASS: milk up stance
+PASS: milk up gloves within 25 mm without extending arms
+SURFACE milk crouch (0.004, 0.003728) shift=0.09480329602957 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: milk crouch physical pose and registration
+PASS: milk crouch stance
+PASS: milk crouch gloves within 25 mm without extending arms
+SURFACE glass_drink front (0.003299, 0.002765) shift=0.04043823108077 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: glass_drink front physical pose and registration
+PASS: glass_drink front stance
+PASS: glass_drink front gloves within 25 mm without extending arms
+SURFACE glass_drink yaw135 (0.000594, 0.000798) shift=0.04254852980375 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: glass_drink yaw135 physical pose and registration
+PASS: glass_drink yaw135 stance
+PASS: glass_drink yaw135 gloves within 25 mm without extending arms
+SURFACE glass_drink down (0.029936, 0.025466) shift=0.06965278834105 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: glass_drink down physical pose and registration
+PASS: glass_drink down stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=GlassDrink:<RigidBody3D#443824477969> charge=0.0 blocked=false
+ERROR: FAIL: glass_drink down gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE glass_drink up (0.000265, 0.003657) shift=0.09782398492098 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: glass_drink up physical pose and registration
+PASS: glass_drink up stance
+PASS: glass_drink up gloves within 25 mm without extending arms
+SURFACE glass_drink crouch (0.023388, 0.013355) shift=0.11486575752497 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: glass_drink crouch physical pose and registration
+PASS: glass_drink crouch stance
+PASS: glass_drink crouch gloves within 25 mm without extending arms
+SURFACE detergent front (0.002085, 0.002891) shift=0.07695428282022 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: detergent front physical pose and registration
+PASS: detergent front stance
+PASS: detergent front gloves within 25 mm without extending arms
+SURFACE detergent yaw135 (0.002781, 0.002589) shift=0.09392891079187 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: detergent yaw135 physical pose and registration
+PASS: detergent yaw135 stance
+PASS: detergent yaw135 gloves within 25 mm without extending arms
+SURFACE detergent down (0.015497, 0.000769) shift=0.09988442063332 speed=0.00004582104884 degrees=(0.0, 0.0, 0.0)
+PASS: detergent down physical pose and registration
+PASS: detergent down stance
+PASS: detergent down gloves within 25 mm without extending arms
+SURFACE detergent up (0.004782, 0.002945) shift=0.1114647090435 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: detergent up physical pose and registration
+PASS: detergent up stance
+PASS: detergent up gloves within 25 mm without extending arms
+SURFACE detergent crouch (0.003548, 0.004001) shift=0.11600002646446 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: detergent crouch physical pose and registration
+PASS: detergent crouch stance
+PASS: detergent crouch gloves within 25 mm without extending arms
+SURFACE watermelon front (0.008229, 0.008086) shift=0.07193138450384 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: watermelon front physical pose and registration
+PASS: watermelon front stance
+PASS: watermelon front gloves within 25 mm without extending arms
+SURFACE watermelon yaw135 (0.00224, 0.007542) shift=0.07612457871437 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: watermelon yaw135 physical pose and registration
+PASS: watermelon yaw135 stance
+PASS: watermelon yaw135 gloves within 25 mm without extending arms
+SURFACE watermelon down (0.000255, 0.001769) shift=0.06578655540943 speed=0.00004582104884 degrees=(0.0, 0.0, 0.0)
+PASS: watermelon down physical pose and registration
+PASS: watermelon down stance
+PASS: watermelon down gloves within 25 mm without extending arms
+SURFACE watermelon up (0.001272, 0.000353) shift=0.11600001901388 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: watermelon up physical pose and registration
+PASS: watermelon up stance
+PASS: watermelon up gloves within 25 mm without extending arms
+SURFACE watermelon crouch (0.009501, 0.00774) shift=0.11300008744001 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: watermelon crouch physical pose and registration
+PASS: watermelon crouch stance
+PASS: watermelon crouch gloves within 25 mm without extending arms
+SURFACE frying_pan front (0.003874, 0.015185) shift=0.06118849664927 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: frying_pan front physical pose and registration
+PASS: frying_pan front stance
+PASS: frying_pan front gloves within 25 mm without extending arms
+SURFACE frying_pan yaw135 (0.271993, 0.296137) shift=0.11599998921156 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: frying_pan yaw135 physical pose and registration
+PASS: frying_pan yaw135 stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=FryingPan:<RigidBody3D#691120637934> charge=0.0 blocked=false
+ERROR: FAIL: frying_pan yaw135 gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE frying_pan down (0.234604, 0.279652) shift=0.11599998176098 speed=0.00004582104884 degrees=(0.0, 0.0, 0.0)
+PASS: frying_pan down physical pose and registration
+PASS: frying_pan down stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=FryingPan:<RigidBody3D#691120637934> charge=0.0 blocked=false
+ERROR: FAIL: frying_pan down gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE frying_pan up (0.367781, 0.31213) shift=0.11599998176098 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: frying_pan up physical pose and registration
+PASS: frying_pan up stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=FryingPan:<RigidBody3D#691120637934> charge=0.0 blocked=false
+ERROR: FAIL: frying_pan up gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE frying_pan crouch (0.348965, 0.303969) shift=0.08600002527237 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: frying_pan crouch physical pose and registration
+PASS: frying_pan crouch stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=FryingPan:<RigidBody3D#691120637934> charge=0.0 blocked=false
+ERROR: FAIL: frying_pan crouch gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE microwave front (0.002, 0.005) shift=0.04574501886964 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: microwave front physical pose and registration
+PASS: microwave front stance
+PASS: microwave front gloves within 25 mm without extending arms
+SURFACE microwave yaw135 (0.003998, 0.003999) shift=0.10625151544809 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: microwave yaw135 physical pose and registration
+PASS: microwave yaw135 stance
+PASS: microwave yaw135 gloves within 25 mm without extending arms
+SURFACE microwave down (0.00132, 0.004745) shift=0.10359866917133 speed=0.00004582104884 degrees=(0.0, 0.0, 0.0)
+PASS: microwave down physical pose and registration
+PASS: microwave down stance
+PASS: microwave down gloves within 25 mm without extending arms
+SURFACE microwave up (0.038568, 0.012482) shift=0.11599998176098 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: microwave up physical pose and registration
+PASS: microwave up stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=Microwave:<RigidBody3D#768631379737> charge=0.0 blocked=false
+ERROR: FAIL: microwave up gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE microwave crouch (0.036669, 0.002718) shift=0.11599999666214 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: microwave crouch physical pose and registration
+PASS: microwave crouch stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=Microwave:<RigidBody3D#768631379737> charge=0.0 blocked=false
+ERROR: FAIL: microwave crouch gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE tv front (0.0, 0.000001) shift=0.06411248445511 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: tv front physical pose and registration
+PASS: tv front stance
+PASS: tv front gloves within 25 mm without extending arms
+SURFACE tv yaw135 (0.160513, 0.06342) shift=0.08600001037121 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: tv yaw135 physical pose and registration
+PASS: tv yaw135 stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=TV:<RigidBody3D#846108563212> charge=0.0 blocked=false
+ERROR: FAIL: tv yaw135 gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE tv down (0.137494, 0.029055) shift=0.10520329326391 speed=0.00004582104884 degrees=(0.0, 0.0, 0.0)
+PASS: tv down physical pose and registration
+PASS: tv down stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=TV:<RigidBody3D#846108563212> charge=0.0 blocked=false
+ERROR: FAIL: tv down gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE tv up (0.190876, 0.045553) shift=0.08959545940161 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: tv up physical pose and registration
+PASS: tv up stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=TV:<RigidBody3D#846108563212> charge=0.0 blocked=false
+ERROR: FAIL: tv up gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE tv crouch (0.208193, 0.072918) shift=0.09011622518301 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: tv crouch physical pose and registration
+PASS: tv crouch stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=TV:<RigidBody3D#846108563212> charge=0.0 blocked=false
+ERROR: FAIL: tv crouch gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE chips front (0.006071, 0.002846) shift=0.07603080570698 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: chips front physical pose and registration
+PASS: chips front stance
+PASS: chips front gloves within 25 mm without extending arms
+SURFACE chips yaw135 (0.011705, 0.010262) shift=0.11307694017887 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: chips yaw135 physical pose and registration
+PASS: chips yaw135 stance
+PASS: chips yaw135 gloves within 25 mm without extending arms
+SURFACE chips down (0.00644, 0.015238) shift=0.10243851691484 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: chips down physical pose and registration
+PASS: chips down stance
+PASS: chips down gloves within 25 mm without extending arms
+SURFACE chips up (0.086785, 0.019247) shift=0.11600000411272 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: chips up physical pose and registration
+PASS: chips up stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=Chips:<RigidBody3D#923619301138> charge=0.0 blocked=false
+ERROR: FAIL: chips up gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE chips crouch (0.028965, 0.004796) shift=0.11599999666214 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: chips crouch physical pose and registration
+PASS: chips crouch stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=Chips:<RigidBody3D#923619301138> charge=0.0 blocked=false
+ERROR: FAIL: chips crouch gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE instant_noodles front (0.001822, 0.00128) shift=0.05286376923323 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: instant_noodles front physical pose and registration
+PASS: instant_noodles front stance
+PASS: instant_noodles front gloves within 25 mm without extending arms
+SURFACE instant_noodles yaw135 (0.003543, 0.001302) shift=0.10040037333965 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: instant_noodles yaw135 physical pose and registration
+PASS: instant_noodles yaw135 stance
+PASS: instant_noodles yaw135 gloves within 25 mm without extending arms
+SURFACE instant_noodles down (0.001788, 0.002025) shift=0.07969053089619 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: instant_noodles down physical pose and registration
+PASS: instant_noodles down stance
+PASS: instant_noodles down gloves within 25 mm without extending arms
+SURFACE instant_noodles up (0.081491, 0.024141) shift=0.11599999666214 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: instant_noodles up physical pose and registration
+PASS: instant_noodles up stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=InstantNoodles:<RigidBody3D#1016195979025> charge=0.0 blocked=false
+ERROR: FAIL: instant_noodles up gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE instant_noodles crouch (0.003751, 0.001297) shift=0.11067957431078 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: instant_noodles crouch physical pose and registration
+PASS: instant_noodles crouch stance
+PASS: instant_noodles crouch gloves within 25 mm without extending arms
+SURFACE cereal front (0.003998, 0.003998) shift=0.07466846704483 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: cereal front physical pose and registration
+PASS: cereal front stance
+PASS: cereal front gloves within 25 mm without extending arms
+SURFACE cereal yaw135 (0.001642, 0.003234) shift=0.10004849731922 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: cereal yaw135 physical pose and registration
+PASS: cereal yaw135 stance
+PASS: cereal yaw135 gloves within 25 mm without extending arms
+SURFACE cereal down (0.002941, 0.000001) shift=0.08268402516842 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: cereal down physical pose and registration
+PASS: cereal down stance
+PASS: cereal down gloves within 25 mm without extending arms
+SURFACE cereal up (0.024755, 0.003999) shift=0.11599999666214 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: cereal up physical pose and registration
+PASS: cereal up stance
+PASS: cereal up gloves within 25 mm without extending arms
+SURFACE cereal crouch (0.004, 0.004) shift=0.11027681082487 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: cereal crouch physical pose and registration
+PASS: cereal crouch stance
+PASS: cereal crouch gloves within 25 mm without extending arms
+SURFACE juice front (0.004001, 0.004001) shift=0.07653740048409 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: juice front physical pose and registration
+PASS: juice front stance
+PASS: juice front gloves within 25 mm without extending arms
+SURFACE juice yaw135 (0.001118, 0.002598) shift=0.07786753773689 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: juice yaw135 physical pose and registration
+PASS: juice yaw135 stance
+PASS: juice yaw135 gloves within 25 mm without extending arms
+SURFACE juice down (0.003519, 0.000165) shift=0.06439439207315 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: juice down physical pose and registration
+PASS: juice down stance
+PASS: juice down gloves within 25 mm without extending arms
+SURFACE juice up (0.004201, 0.000387) shift=0.11599999666214 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: juice up physical pose and registration
+PASS: juice up stance
+PASS: juice up gloves within 25 mm without extending arms
+SURFACE juice crouch (0.003002, 0.003999) shift=0.10166780650616 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: juice crouch physical pose and registration
+PASS: juice crouch stance
+PASS: juice crouch gloves within 25 mm without extending arms
+SURFACE cooking_oil front (0.003076, 0.002666) shift=0.07997944951057 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: cooking_oil front physical pose and registration
+PASS: cooking_oil front stance
+PASS: cooking_oil front gloves within 25 mm without extending arms
+SURFACE cooking_oil yaw135 (0.001992, 0.002608) shift=0.09026934206486 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: cooking_oil yaw135 physical pose and registration
+PASS: cooking_oil yaw135 stance
+PASS: cooking_oil yaw135 gloves within 25 mm without extending arms
+SURFACE cooking_oil down (0.000356, 0.000008) shift=0.07458781450987 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: cooking_oil down physical pose and registration
+PASS: cooking_oil down stance
+PASS: cooking_oil down gloves within 25 mm without extending arms
+SURFACE cooking_oil up (0.02063, 0.000829) shift=0.1159999743104 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: cooking_oil up physical pose and registration
+PASS: cooking_oil up stance
+PASS: cooking_oil up gloves within 25 mm without extending arms
+SURFACE cooking_oil crouch (0.003998, 0.004001) shift=0.10345850884914 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: cooking_oil crouch physical pose and registration
+PASS: cooking_oil crouch stance
+PASS: cooking_oil crouch gloves within 25 mm without extending arms
+SURFACE shampoo front (0.002443, 0.003158) shift=0.05869249999523 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: shampoo front physical pose and registration
+PASS: shampoo front stance
+PASS: shampoo front gloves within 25 mm without extending arms
+SURFACE shampoo yaw135 (0.000622, 0.001748) shift=0.07629976421595 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: shampoo yaw135 physical pose and registration
+PASS: shampoo yaw135 stance
+PASS: shampoo yaw135 gloves within 25 mm without extending arms
+SURFACE shampoo down (0.026138, 0.020513) shift=0.04815740138292 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: shampoo down physical pose and registration
+PASS: shampoo down stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=Shampoo:<RigidBody3D#1371285755673> charge=0.0 blocked=false
+ERROR: FAIL: shampoo down gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE shampoo up (0.034341, 0.000938) shift=0.11599998176098 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: shampoo up physical pose and registration
+PASS: shampoo up stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=Shampoo:<RigidBody3D#1371285755673> charge=0.0 blocked=false
+ERROR: FAIL: shampoo up gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE shampoo crouch (0.024674, 0.016454) shift=0.08827166259289 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: shampoo crouch physical pose and registration
+PASS: shampoo crouch stance
+PASS: shampoo crouch gloves within 25 mm without extending arms
+SURFACE toilet_paper front (0.004813, 0.002614) shift=0.04086229577661 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: toilet_paper front physical pose and registration
+PASS: toilet_paper front stance
+PASS: toilet_paper front gloves within 25 mm without extending arms
+SURFACE toilet_paper yaw135 (0.014652, 0.004001) shift=0.10533342510462 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: toilet_paper yaw135 physical pose and registration
+PASS: toilet_paper yaw135 stance
+PASS: toilet_paper yaw135 gloves within 25 mm without extending arms
+SURFACE toilet_paper down (0.016231, 0.014827) shift=0.09443835914135 speed=0.00004582104884 degrees=(0.0, 0.0, 0.0)
+PASS: toilet_paper down physical pose and registration
+PASS: toilet_paper down stance
+PASS: toilet_paper down gloves within 25 mm without extending arms
+SURFACE toilet_paper up (0.061326, 0.017033) shift=0.11599998921156 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: toilet_paper up physical pose and registration
+PASS: toilet_paper up stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=ToiletPaper:<RigidBody3D#1448762939148> charge=0.0 blocked=false
+ERROR: FAIL: toilet_paper up gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE toilet_paper crouch (0.071138, 0.042223) shift=0.1159999743104 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: toilet_paper crouch physical pose and registration
+PASS: toilet_paper crouch stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=ToiletPaper:<RigidBody3D#1448762939148> charge=0.0 blocked=false
+ERROR: FAIL: toilet_paper crouch gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE rice_bag front (0.005488, 0.002794) shift=0.072898901999 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: rice_bag front physical pose and registration
+PASS: rice_bag front stance
+PASS: rice_bag front gloves within 25 mm without extending arms
+SURFACE rice_bag yaw135 (0.018408, 0.000051) shift=0.11599999666214 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: rice_bag yaw135 physical pose and registration
+PASS: rice_bag yaw135 stance
+PASS: rice_bag yaw135 gloves within 25 mm without extending arms
+SURFACE rice_bag down (0.015389, 0.006308) shift=0.1160000115633 speed=0.00004582104884 degrees=(0.0, 0.0, 0.0)
+PASS: rice_bag down physical pose and registration
+PASS: rice_bag down stance
+PASS: rice_bag down gloves within 25 mm without extending arms
+SURFACE rice_bag up (0.110015, 0.002325) shift=0.08875063061714 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: rice_bag up physical pose and registration
+PASS: rice_bag up stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=RiceBag:<RigidBody3D#1526240122642> charge=0.0 blocked=false
+ERROR: FAIL: rice_bag up gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE rice_bag crouch (0.039304, 0.006218) shift=0.1159999743104 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: rice_bag crouch physical pose and registration
+PASS: rice_bag crouch stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=RiceBag:<RigidBody3D#1526240122642> charge=0.0 blocked=false
+ERROR: FAIL: rice_bag crouch gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE vacuum_cleaner front (0.010106, 0.007248) shift=0.06689122319221 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: vacuum_cleaner front physical pose and registration
+PASS: vacuum_cleaner front stance
+PASS: vacuum_cleaner front gloves within 25 mm without extending arms
+SURFACE vacuum_cleaner yaw135 (0.02799, 0.014417) shift=0.06922645121813 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: vacuum_cleaner yaw135 physical pose and registration
+PASS: vacuum_cleaner yaw135 stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=VacuumCleaner:<RigidBody3D#1618816800529> charge=0.0 blocked=false
+ERROR: FAIL: vacuum_cleaner yaw135 gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE vacuum_cleaner down (0.054074, 0.053102) shift=0.0873045399785 speed=0.00004582104884 degrees=(0.0, 0.0, 0.0)
+PASS: vacuum_cleaner down physical pose and registration
+PASS: vacuum_cleaner down stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=VacuumCleaner:<RigidBody3D#1618816800529> charge=0.0 blocked=false
+ERROR: FAIL: vacuum_cleaner down gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE vacuum_cleaner up (0.039138, 0.029789) shift=0.1160000115633 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: vacuum_cleaner up physical pose and registration
+PASS: vacuum_cleaner up stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=VacuumCleaner:<RigidBody3D#1618816800529> charge=0.0 blocked=false
+ERROR: FAIL: vacuum_cleaner up gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE vacuum_cleaner crouch (0.092393, 0.033158) shift=0.11600000411272 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: vacuum_cleaner crouch physical pose and registration
+PASS: vacuum_cleaner crouch stance
+INPUT DIAGNOSTIC mouse=2 yaw=2.35619449615479 held=VacuumCleaner:<RigidBody3D#1618816800529> charge=0.0 blocked=false
+ERROR: FAIL: vacuum_cleaner crouch gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE can reverse (0.004617, 0.005874) shift=0.07883779704571 speed=0.00004595483188 degrees=(31.0, -72.99999, 22.0)
+PASS: can reverse physical pose and registration
+PASS: can reverse stance
+PASS: can reverse gloves within 25 mm without extending arms
+SURFACE bread reverse (0.034452, 0.015246) shift=0.1085135564208 speed=0.00004595483188 degrees=(31.0, -72.99999, 22.0)
+PASS: bread reverse physical pose and registration
+PASS: bread reverse stance
+INPUT DIAGNOSTIC mouse=2 yaw=-2.35619449615479 held=Bread:<RigidBody3D#1716107876122> charge=0.0 blocked=false
+ERROR: FAIL: bread reverse gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE milk reverse (0.024452, 0.004) shift=0.08312710374594 speed=0.00004595483188 degrees=(31.0, -72.99999, 22.0)
+PASS: milk reverse physical pose and registration
+PASS: milk reverse stance
+PASS: milk reverse gloves within 25 mm without extending arms
+SURFACE glass_drink reverse (0.037327, 0.030505) shift=0.09958062320948 speed=0.00004595483188 degrees=(31.0, -72.99999, 22.0)
+PASS: glass_drink reverse physical pose and registration
+PASS: glass_drink reverse stance
+INPUT DIAGNOSTIC mouse=2 yaw=-2.35619449615479 held=GlassDrink:<RigidBody3D#1763436402457> charge=0.0 blocked=false
+ERROR: FAIL: glass_drink reverse gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE detergent reverse (0.083015, 0.019609) shift=0.08654415607452 speed=0.00004595483188 degrees=(31.0, -72.99999, 22.0)
+PASS: detergent reverse physical pose and registration
+PASS: detergent reverse stance
+INPUT DIAGNOSTIC mouse=2 yaw=-2.35619449615479 held=Detergent:<RigidBody3D#1783384512297> charge=0.0 blocked=false
+ERROR: FAIL: detergent reverse gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE watermelon reverse (0.003806, 0.000928) shift=0.04906500130892 speed=0.00004595483188 degrees=(31.0, -72.99999, 22.0)
+PASS: watermelon reverse physical pose and registration
+PASS: watermelon reverse stance
+PASS: watermelon reverse gloves within 25 mm without extending arms
+SURFACE frying_pan reverse (0.035828, 0.009528) shift=0.08154040575027 speed=0.00004622124106 degrees=(31.0, -72.99999, 22.0)
+PASS: frying_pan reverse physical pose and registration
+PASS: frying_pan reverse stance
+INPUT DIAGNOSTIC mouse=2 yaw=-2.35619449615479 held=FryingPan:<RigidBody3D#1826837501703> charge=0.0 blocked=false
+ERROR: FAIL: frying_pan reverse gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE microwave reverse (0.052872, 0.012645) shift=0.04037857428193 speed=0.00004622124106 degrees=(31.0, -72.99999, 22.0)
+PASS: microwave reverse physical pose and registration
+PASS: microwave reverse stance
+INPUT DIAGNOSTIC mouse=2 yaw=-2.35619449615479 held=Microwave:<RigidBody3D#1846785611560> charge=0.0 blocked=false
+ERROR: FAIL: microwave reverse gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE tv reverse (0.036315, 0.020041) shift=0.11599999666214 speed=0.00004615478247 degrees=(31.0, -72.99999, 22.0)
+PASS: tv reverse physical pose and registration
+PASS: tv reverse stance
+INPUT DIAGNOSTIC mouse=2 yaw=-2.35619449615479 held=TV:<RigidBody3D#1866733721388> charge=0.0 blocked=false
+ERROR: FAIL: tv reverse gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE chips reverse (0.024513, 0.007668) shift=0.10553856939077 speed=0.00004595483188 degrees=(31.0, -72.99999, 22.0)
+PASS: chips reverse physical pose and registration
+PASS: chips reverse stance
+PASS: chips reverse gloves within 25 mm without extending arms
+SURFACE instant_noodles reverse (0.015152, 0.006632) shift=0.08478697389364 speed=0.00004595483188 degrees=(31.0, -72.99999, 22.0)
+PASS: instant_noodles reverse physical pose and registration
+PASS: instant_noodles reverse stance
+PASS: instant_noodles reverse gloves within 25 mm without extending arms
+SURFACE cereal reverse (0.004, 0.002616) shift=0.09368938952684 speed=0.00004595483188 degrees=(31.0, -72.99999, 22.0)
+PASS: cereal reverse physical pose and registration
+PASS: cereal reverse stance
+PASS: cereal reverse gloves within 25 mm without extending arms
+SURFACE juice reverse (0.002184, 0.002318) shift=0.07975745946169 speed=0.00004595483188 degrees=(31.0, -72.99999, 22.0)
+PASS: juice reverse physical pose and registration
+PASS: juice reverse stance
+PASS: juice reverse gloves within 25 mm without extending arms
+SURFACE cooking_oil reverse (0.044724, 0.004857) shift=0.08278615027666 speed=0.00004595483188 degrees=(31.0, -72.99999, 22.0)
+PASS: cooking_oil reverse physical pose and registration
+PASS: cooking_oil reverse stance
+INPUT DIAGNOSTIC mouse=2 yaw=-2.35619449615479 held=CookingOil:<RigidBody3D#1981305329446> charge=0.0 blocked=false
+ERROR: FAIL: cooking_oil reverse gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE shampoo reverse (0.069321, 0.02336) shift=0.08680980652571 speed=0.00004595483188 degrees=(31.0, -72.99999, 22.0)
+PASS: shampoo reverse physical pose and registration
+PASS: shampoo reverse stance
+INPUT DIAGNOSTIC mouse=2 yaw=-2.35619449615479 held=Shampoo:<RigidBody3D#2001253439277> charge=0.0 blocked=false
+ERROR: FAIL: shampoo reverse gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE toilet_paper reverse (0.033306, 0.016419) shift=0.03824869170785 speed=0.00004622124106 degrees=(31.0, -72.99999, 22.0)
+PASS: toilet_paper reverse physical pose and registration
+PASS: toilet_paper reverse stance
+INPUT DIAGNOSTIC mouse=2 yaw=-2.35619449615479 held=ToiletPaper:<RigidBody3D#2021201549073> charge=0.0 blocked=false
+ERROR: FAIL: toilet_paper reverse gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE rice_bag reverse (0.071923, 0.019479) shift=0.08912353217602 speed=0.00004595483188 degrees=(31.0, -72.99999, 22.0)
+PASS: rice_bag reverse physical pose and registration
+PASS: rice_bag reverse stance
+INPUT DIAGNOSTIC mouse=2 yaw=-2.35619449615479 held=RiceBag:<RigidBody3D#2041149658894> charge=0.0 blocked=false
+ERROR: FAIL: rice_bag reverse gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+SURFACE vacuum_cleaner reverse (0.17914, 0.105448) shift=0.03356087952852 speed=0.00004615478247 degrees=(31.0, -72.99999, 22.0)
+PASS: vacuum_cleaner reverse physical pose and registration
+PASS: vacuum_cleaner reverse stance
+INPUT DIAGNOSTIC mouse=2 yaw=-2.35619449615479 held=VacuumCleaner:<RigidBody3D#2064822310682> charge=0.0 blocked=false
+ERROR: FAIL: vacuum_cleaner reverse gloves within 25 mm without extending arms
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/prompt1_smoke.gd:23)
+       [1] test_grip (res://tests/prompt14_18_1_grip.gd:78)
+       [2] frames (res://tests/prompt1_smoke.gd:30)
+Grip tests completed, failures=38

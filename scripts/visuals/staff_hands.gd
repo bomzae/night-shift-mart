@@ -57,15 +57,21 @@ static func _contact(item: RigidBody3D, side: float, eye: Basis) -> Vector3:
 	# the base from behind rather than reaching around the far corners.
 	var side_dir := eye.x.slide(Vector3.UP).normalized()
 	var back := side_dir.cross(Vector3.UP)
-	var ray := mesh.global_basis.inverse() * (side_dir*side*1.00 + back*.70 - Vector3.UP*.19)
+	var package := mesh.has_node("Package")
+	var lift := smoothstep(.33,.82,-eye.z.y) if package else 0.0
+	var ray := mesh.global_basis.inverse() * (side_dir*side + back*.70 - Vector3.UP*(.19+lift*.55))
 	if mesh.mesh is BoxMesh:
 		if extent.length() < .4:
 			var scaled := ray / extent
 			return mesh.to_global(bounds.get_center()+ray/scaled.abs()[scaled.abs().max_axis_index()])
-		var point := side_dir * side * .25 + back * .68 + Vector3.UP*extent.y*.61
+		# Move down to the lower edge as the package rises. The shoulders
+		# cannot reach over the top of a raised TV.
+		var spread := minf(.25,extent.x*.59) if package else .25
+		var height := lerpf(.48,.16,lift) if package else .61
+		var point := side_dir * side * spread + back * .68 + Vector3.UP*extent.y*height
 		var local := mesh.global_basis.inverse() * point
 		return mesh.to_global(bounds.get_center()+local.clamp(-extent,extent))
-	ray.y = .32 if mesh.mesh is SphereMesh else .15
+	ray.y = (.32 if mesh.mesh is SphereMesh else .15) - lift*.8
 	var unit := ray / extent
 	var divisor := unit.abs()[unit.abs().max_axis_index()]
 	if mesh.mesh is SphereMesh:

@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PICK can rot=(-21.13421, -135.0739, -90.04044) initial y=-0.00065839663148
+CLEAR can rot=(-13.54731, -135.0768, -90.0367) angle=0.41
+RETURN_RESULT can rear=false grab=true preview=true stock=true reason=valid position=(0.313347, 0.79925, 0.521681)
+PICK can rot=(0.025773, -7.485144, 0.087984) initial y=0.99999868869781
+CLEAR can rot=(0.001497, -0.446933, 0.005282) angle=0.41
+RETURN_RESULT can rear=true grab=true preview=true stock=true reason=valid position=(0.310009, 0.799265, -0.385727)
+AUTO STOCK COMPLETE: 131 products
+PICK bread rot=(-0.000169, 89.95379, -0.000118) initial y=1.0
+CLEAR bread rot=(-0.000001, -89.52582, 0.000002) angle=0.5
+RETURN_RESULT bread rear=false grab=true preview=true stock=true reason=valid position=(0.312505, 0.758295, 0.541597)
+PICK bread rot=(-90.0, -93.41998, 0.0) initial y=-0.00017591877258
+CLEAR bread rot=(-0.384275, -90.01143, -0.011431) angle=0.5
+RETURN_RESULT bread rear=true grab=true preview=true stock=true reason=valid position=(0.312499, 0.759227, -0.401359)
+AUTO STOCK COMPLETE: 131 products
+PICK milk rot=(-0.008289, 158.1426, 0.6842) initial y=0.99992877244949
+CLEAR milk rot=(-0.192279, -90.28705, 0.212944) angle=0.5
+VAC path pos=(0.312504, 0.59, 0.858497) angles=(0.042532, -90.02474, 0.209161) goal=(0.312506, 0.541934, 0.828549)
+OTHER (-0.312494, 0.889099, -0.300005)
+OTHER (-0.937494, 0.889099, -0.300005)
+RETURN_RESULT milk rear=false grab=true preview=false stock=false reason=size_or_occupied position=(0.312499, 0.231483, 0.858484)
+PICK milk rot=(1.143683, -89.82076, 0.002014) initial y=0.99980086088181
+CLEAR milk rot=(0.374664, -89.9414, 0.000111) angle=0.5
+VAC path pos=(0.312485, 0.59, 0.861732) angles=(0.142924, -90.00201, -0.001243) goal=(0.312487, 0.492116, 0.831938)
+OTHER (-0.312494, 0.889099, -0.300005)
+OTHER (-0.937494, 0.889099, -0.300005)
+RETURN_RESULT milk rear=true grab=true preview=false stock=false reason=size_or_occupied position=(0.312476, 0.231483, 0.861734)
+completed controlled return audit

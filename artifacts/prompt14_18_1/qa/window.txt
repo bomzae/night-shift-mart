@@ -1,0 +1,86 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660
+
+AUTO STOCK COMPLETE: 131 products
+PASS: frying_pan idle retained
+POSE frying_pan idle item=(0.0, 1.257561, -0.74276) camera=(0.0, -0.342439, -0.74276) gait=Idle
+PASS: frying_pan move retained
+POSE frying_pan move item=(0.0, 1.253077, -0.739319) camera=(0.0, -0.346923, -0.739319) gait=Run
+PASS: frying_pan turn retained
+POSE frying_pan turn item=(0.00034, 1.257561, -0.743078) camera=(0.000339, -0.342439, -0.743079) gait=Idle
+PASS: frying_pan down retained
+POSE frying_pan down item=(0.0, 0.89707, -0.778919) camera=(0.0, 0.1732, -1.034807) gait=Idle
+PASS: frying_pan up retained
+POSE frying_pan up item=(0.000001, 1.516098, -0.654136) camera=(0.000001, -0.564557, -0.340894) gait=Idle
+PASS: frying_pan crouch retained
+POSE frying_pan crouch item=(0.000001, 0.424913, -0.993285) camera=(0.000001, -0.155087, -0.993285) gait=Crouch
+PASS: frying_pan jump retained
+POSE frying_pan jump item=(0.000001, 1.248006, -0.742843) camera=(0.000001, -0.351994, -0.742843) gait=Idle
+MOVIE frying_pan 179
+PASS: tv idle retained
+POSE tv idle item=(0.0, 1.070271, -0.632006) camera=(0.0, -0.529729, -0.632006) gait=Idle
+PASS: tv move retained
+POSE tv move item=(0.0, 1.06388, -0.626116) camera=(0.0, -0.53612, -0.626116) gait=Run
+PASS: tv turn retained
+POSE tv turn item=(-0.000032, 1.070267, -0.634007) camera=(-0.000031, -0.529733, -0.634006) gait=Idle
+PASS: tv down retained
+POSE tv down item=(-0.000001, 0.706991, -0.668218) camera=(-0.000001, -0.031672, -1.114888) gait=Idle
+PASS: tv up retained
+POSE tv up item=(-0.000001, 1.365415, -0.541366) camera=(0.0, -0.569885, -0.152761) gait=Idle
+PASS: tv crouch retained
+POSE tv crouch item=(-0.000001, 0.425433, -0.879104) camera=(-0.000001, -0.154567, -0.879104) gait=Crouch
+PASS: tv jump retained
+POSE tv jump item=(-0.000001, 1.064719, -0.631499) camera=(-0.000001, -0.535281, -0.631497) gait=Idle
+MOVIE tv 179
+PASS: bread idle retained
+POSE bread idle item=(0.0, 1.25938, -0.623674) camera=(0.0, -0.34062, -0.623674) gait=Idle
+PASS: bread move retained
+POSE bread move item=(0.0, 1.25385, -0.619545) camera=(0.0, -0.34615, -0.619545) gait=Run
+PASS: bread turn retained
+POSE bread turn item=(0.000863, 1.259382, -0.623635) camera=(0.000863, -0.340618, -0.623635) gait=Idle
+PASS: bread down retained
+POSE bread down item=(0.0, 0.898807, -0.66062) camera=(-0.000001, 0.081613, -0.959911) gait=Idle
+PASS: bread up retained
+POSE bread up item=(0.0, 1.550268, -0.534023) camera=(-0.000001, -0.449228, -0.292997) gait=Idle
+PASS: bread crouch retained
+POSE bread crouch item=(-0.000001, 0.425846, -0.819215) camera=(-0.000001, -0.154154, -0.819215) gait=Crouch
+PASS: bread jump retained
+POSE bread jump item=(0.0, 1.249812, -0.62377) camera=(-0.000001, -0.350188, -0.623771) gait=Idle
+MOVIE bread 179
+PASS: rice_bag idle retained
+POSE rice_bag idle item=(0.0, 1.25812, -0.703018) camera=(0.0, -0.34188, -0.703016) gait=Idle
+PASS: rice_bag move retained
+POSE rice_bag move item=(0.0, 1.25332, -0.699387) camera=(0.0, -0.34668, -0.699387) gait=Run
+PASS: rice_bag turn retained
+POSE rice_bag turn item=(0.000693, 1.258121, -0.702996) camera=(0.000693, -0.341879, -0.702996) gait=Idle
+PASS: rice_bag down retained
+POSE rice_bag down item=(-0.000001, 0.897632, -0.73944) camera=(-0.000001, 0.142624, -1.009827) gait=Idle
+PASS: rice_bag up retained
+POSE rice_bag up item=(0.0, 1.549925, -0.613993) camera=(-0.000001, -0.512083, -0.342439) gait=Idle
+PASS: rice_bag crouch retained
+POSE rice_bag crouch item=(-0.000001, 0.425381, -0.899306) camera=(-0.000001, -0.154619, -0.899306) gait=Crouch
+PASS: rice_bag jump retained
+POSE rice_bag jump item=(0.000001, 1.248562, -0.703113) camera=(0.0, -0.351438, -0.703112) gait=Idle
+MOVIE rice_bag 179
+AUTO STOCK COMPLETE: 131 products
+PASS: watermelon (0.0, 0.38) trial0 loose on floor
+PASS: watermelon (0.0, 0.38) trial0 crouch ray pickup
+PLACE watermelon (0.0, 0.38) trial0 ticks=51 local=(0.000036, 0.960532, 0.37607) target=(0.0, 0.959905, 0.38) speed=(0.000429, -0.007369, -0.04715) spin=(0.0028, 0.0, -0.0) reason=valid
+PASS: watermelon (0.0, 0.38) trial0 valid physical preview
+RELEASE watermelon (0.0, 0.38) trial0 v=(0.0, -0.487961, 0.0) w=(0.0, 0.0, 0.0)
+PASS: watermelon (0.0, 0.38) trial0 free release
+SETTLED watermelon (0.0, 0.38) trial0 local=(0.000029, 0.920621, 0.376853) stock=true distance=0.03941065445542
+PASS: watermelon (0.0, 0.38) trial0 settled at intended depth through 3s
+PASS: watermelon (0.0, 0.38) trial0 external impact dislodges stock
+MOVIE watermelon 170
+AUTO STOCK COMPLETE: 131 products
+PASS: vacuum_cleaner (0.625, -0.4) trial0 loose on floor
+PASS: vacuum_cleaner (0.625, -0.4) trial0 crouch ray pickup
+PLACE vacuum_cleaner (0.625, -0.4) trial0 ticks=50 local=(0.625217, 1.050005, -0.352187) target=(0.624998, 1.050006, -0.343458) speed=(0.002632, 0.000007, -0.098248) spin=(0.000003, 0.112121, 0.000025) reason=valid
+PASS: vacuum_cleaner (0.625, -0.4) trial0 valid physical preview
+RELEASE vacuum_cleaner (0.625, -0.4) trial0 v=(0.00208, -0.487957, -0.084118) w=(0.000003, 0.092686, 0.000021)
+PASS: vacuum_cleaner (0.625, -0.4) trial0 free release
+SETTLED vacuum_cleaner (0.625, -0.4) trial0 local=(0.625032, 1.023412, -0.344939) stock=true distance=0.02663467824459
+PASS: vacuum_cleaner (0.625, -0.4) trial0 settled at intended depth through 3s
+MOVIE vacuum 119
+Film completed failures=0

@@ -262,6 +262,14 @@ func toggle_grab() -> void:
 func drop_held(player_drop: bool = false) -> void:
 	cancel_charge()
 	var released := held_object
+	# A sphere can roll all the way off a level deck on the last follower
+	# correction alone. Set it down once, only on a confirmed manual PLACE.
+	if player_drop and is_instance_valid(placement_shelf) and released is GrabbableBody \
+			and released.holder == self and released.definition and released.definition.shape_kind == 2 \
+			and released.global_position.distance_to(desired_hold_position) <= .06 \
+			and released.linear_velocity.length() <= .12 and released.angular_velocity.length() <= .12:
+		released.linear_velocity = Vector3.ZERO
+		released.angular_velocity = Vector3.ZERO
 	held_object = null
 	_reset_hold_tracking()
 	if is_instance_valid(released):
@@ -406,6 +414,20 @@ func _carry_goal(body: GrabbableBody, delta: float) -> Vector3:
 		elif mesh and mesh.mesh is BoxMesh and not body is WeaponBody:
 			reach -= .053 if mesh.get_aabb().size.length()<=.8 else 0.0
 		rise = maxf(half_height+.025,.42+forward.y*.4)
+	if body.definition and not body.definition.legacy and not is_charging:
+		# Stay inside the same rigid arms at full pitch and in a deep fold.
+		if player.crouched:
+			reach -= .05
+		else:
+			# During a turn the box's outside corner briefly overstates
+			# the depth it will present when the damped follower gets there.
+			if mesh and mesh.mesh is BoxMesh and not _extraction and not placement_intent:
+				reach -= clampf(depth - mesh.get_aabb().size.z*.5,0,.18)
+			var high_aim := maxf(0, forward.y - .28)
+			rise -= (.20 if half_height < .09 else .13) * high_aim
+			# Leave room for the folded wrist on a broad face at low aim.
+			if body.definition.size.x >= .5 and mesh and mesh.mesh is BoxMesh:
+				reach += .062 * maxf(0, -forward.y - .28)
 	var target := player.global_position+flat*reach+right*lateral+Vector3.UP*rise
 	# Wind up on the original launch line. Preserve the impulse and use
 	# exactly the same continuous, collision-limited follower as carrying.
@@ -508,6 +530,12 @@ func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 			hold_obstructed = false
 		if alignment.get("staging",false) or held_object.global_position.distance_to(destination)>0.06 or held_object.linear_velocity.length()>0.12 or held_object.angular_velocity.length()>0.12:
 			placement_shelf=null
+		# Also check the velocity the next physics step will request. At a
+		# staging reversal the current speed can be zero while the new target
+		# is still several centimetres away.
+		if placement_shelf and held_object.definition and held_object.definition.shape_kind == 2 \
+				and held_object.global_position.distance_to(destination) * held_object.follow_strength > .12:
+			placement_shelf = null
 		if alignment.has("align"):
 			var turn: Quaternion = (alignment.align * held_object.global_basis.inverse()).get_rotation_quaternion()
 			if turn.w < 0: turn = -turn
@@ -530,6 +558,31 @@ func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 	_hold_goal = candidate
 	safe_hold_position = candidate
 	held_object.hold_target = candidate
+	if held_object is GrabbableBody and held_object.definition and not held_object.definition.legacy \
+			and not is_charging and not hold_obstructed and not placement_intent and not _extraction:
+		_turn_package(held_object, query, delta)
+
+
+func _turn_package(body: GrabbableBody, query: PhysicsShapeQueryParameters3D, delta: float) -> void:
+	# Let the actual rigid package follow yaw. A stationary world-space box
+	# otherwise presents a far corner to one hand after a turn.
+	if body.definition.shape_kind == 2: return
+	var back := camera.global_basis.z.slide(Vector3.UP).normalized()
+	if back.is_zero_approx(): return
+	var goal := Basis(Vector3.UP.cross(back), Vector3.UP, back)
+	var turn := (goal * body.global_basis.inverse()).get_rotation_quaternion()
+	if turn.w < 0: turn = -turn
+	if turn.get_angle() < .001: return
+	var spin := (turn.get_axis() * turn.get_angle() * 16.0).limit_length(8.5)
+	# Never drive a corner into scenery. Retain physical lag, damping and
+	# collision response, including when an item is first lifted off the floor.
+	var solid := body.get_node("CollisionShape3D") as CollisionShape3D
+	query.shape = solid.shape
+	query.motion = Vector3.ZERO
+	query.margin = .001
+	query.transform = Transform3D(Basis(spin.normalized(),spin.length()*delta)*body.global_basis,body.global_position)*solid.transform
+	if camera.get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():
+		body.angular_velocity = spin
 
 
 func _exit_tree() -> void:

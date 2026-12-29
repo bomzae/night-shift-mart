@@ -1,0 +1,65 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PASS: frying_pan idle retained
+POSE frying_pan idle item=(0.0, 1.257561, -0.74276) camera=(0.0, -0.342439, -0.74276) gait=Idle
+PASS: frying_pan move retained
+POSE frying_pan move item=(0.0, 1.253077, -0.739319) camera=(0.0, -0.346923, -0.739319) gait=Run
+PASS: frying_pan turn retained
+POSE frying_pan turn item=(-0.004223, 1.255036, -0.974251) camera=(-0.004223, -0.344964, -0.974251) gait=Idle
+PASS: frying_pan down retained
+POSE frying_pan down item=(0.000003, 0.894546, -0.975911) camera=(0.000002, 0.325939, -1.159236) gait=Idle
+PASS: frying_pan up retained
+POSE frying_pan up item=(0.000001, 1.61245, -0.884116) camera=(0.000001, -0.684813, -0.559327) gait=Idle
+PASS: frying_pan crouch retained
+POSE frying_pan crouch item=(0.000001, 0.423951, -1.270354) camera=(0.0, -0.156049, -1.270353) gait=Crouch
+PASS: frying_pan jump retained
+POSE frying_pan jump item=(0.000002, 1.245468, -0.972019) camera=(0.0, -0.354532, -0.972019) gait=Idle
+MOVIE frying_pan 0
+PASS: tv idle retained
+POSE tv idle item=(0.0, 1.070271, -0.632006) camera=(0.0, -0.529729, -0.632006) gait=Idle
+PASS: tv move retained
+POSE tv move item=(0.0, 1.06388, -0.626116) camera=(0.0, -0.53612, -0.626116) gait=Run
+PASS: tv turn retained
+POSE tv turn item=(-0.002217, 1.065556, -0.964351) camera=(-0.002217, -0.534444, -0.964351) gait=Idle
+PASS: tv down retained
+POSE tv down item=(0.000002, 0.703362, -0.967613) camera=(0.000002, 0.200598, -1.303838) gait=Idle
+PASS: tv up retained
+POSE tv up item=(-0.000001, 1.424768, -0.874093) camera=(0.0, -0.793625, -0.406081) gait=Idle
+PASS: tv crouch retained
+POSE tv crouch item=(-0.000001, 0.423946, -1.259755) camera=(-0.000001, -0.156054, -1.259755) gait=Crouch
+PASS: tv jump retained
+POSE tv jump item=(0.000002, 1.059655, -0.962645) camera=(0.000002, -0.540345, -0.962645) gait=Idle
+MOVIE tv 0
+PASS: bread idle retained
+POSE bread idle item=(0.0, 1.25938, -0.623674) camera=(0.0, -0.34062, -0.623674) gait=Idle
+PASS: bread move retained
+POSE bread move item=(0.0, 1.25385, -0.619545) camera=(0.0, -0.34615, -0.619545) gait=Run
+PASS: bread turn retained
+POSE bread turn item=(0.000813, 1.257276, -0.764309) camera=(0.000813, -0.342724, -0.764309) gait=Idle
+PASS: bread down retained
+POSE bread down item=(0.000002, 0.897203, -0.769478) camera=(0.000001, 0.165887, -1.028835) gait=Idle
+PASS: bread up retained
+POSE bread up item=(-0.000001, 1.612324, -0.675525) camera=(-0.000001, -0.521496, -0.429566) gait=Idle
+PASS: bread crouch retained
+POSE bread crouch item=(0.0, 0.424866, -1.00889) camera=(0.0, -0.155134, -1.00889) gait=Crouch
+PASS: bread jump retained
+POSE bread jump item=(0.000001, 1.247721, -0.76434) camera=(0.0, -0.352279, -0.764341) gait=Idle
+MOVIE bread 0
+PASS: rice_bag idle retained
+POSE rice_bag idle item=(0.0, 1.25812, -0.703018) camera=(0.0, -0.34188, -0.703016) gait=Idle
+PASS: rice_bag move retained
+POSE rice_bag move item=(0.0, 1.25332, -0.699387) camera=(0.0, -0.34668, -0.699387) gait=Run
+PASS: rice_bag turn retained
+POSE rice_bag turn item=(0.000094, 1.256381, -0.838225) camera=(0.000093, -0.343619, -0.838224) gait=Idle
+PASS: rice_bag down retained
+POSE rice_bag down item=(0.000002, 0.8962, -0.842848) camera=(0.000001, 0.222735, -1.075228) gait=Idle
+PASS: rice_bag up retained
+POSE rice_bag up item=(0.0, 1.612376, -0.749769) camera=(0.0, -0.57962, -0.475759) gait=Idle
+PASS: rice_bag crouch retained
+POSE rice_bag crouch item=(0.000002, 0.424568, -1.083092) camera=(0.000001, -0.155432, -1.083091) gait=Crouch
+PASS: rice_bag jump retained
+POSE rice_bag jump item=(0.0, 1.246825, -0.838196) camera=(0.0, -0.353175, -0.838196) gait=Idle
+MOVIE rice_bag 0
+Film completed failures=0
+HEADLESS TEST completed

@@ -1,0 +1,436 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+SURFACE can front (0.001989, 0.001986) shift=0.05745941773057 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: can front physical pose and registration
+PASS: can front stance
+PASS: can front gloves within 25 mm without extending arms
+SURFACE can yaw135 (0.001988, 0.001986) shift=0.06185863539577 speed=0.00004587126386 degrees=(0.0, 134.6055, 0.0)
+PASS: can yaw135 physical pose and registration
+PASS: can yaw135 stance
+PASS: can yaw135 gloves within 25 mm without extending arms
+SURFACE can down (0.001846, 0.001999) shift=0.07280794531107 speed=0.00004580429959 degrees=(0.0, 134.6549, 0.0)
+PASS: can down physical pose and registration
+PASS: can down stance
+PASS: can down gloves within 25 mm without extending arms
+SURFACE can up (0.001804, 0.001826) shift=0.11065538972616 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: can up physical pose and registration
+PASS: can up stance
+PASS: can up gloves within 25 mm without extending arms
+SURFACE can crouch (0.001996, 0.001991) shift=0.06642901152372 speed=0.00004580429959 degrees=(0.0, 134.724, 0.0)
+PASS: can crouch physical pose and registration
+PASS: can crouch stance
+PASS: can crouch gloves within 25 mm without extending arms
+SURFACE bread front (0.000746, 0.000883) shift=0.07361830770969 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: bread front physical pose and registration
+PASS: bread front stance
+PASS: bread front gloves within 25 mm without extending arms
+SURFACE bread yaw135 (0.000758, 0.000882) shift=0.07478476315737 speed=0.00004587126386 degrees=(0.0, 134.6055, 0.0)
+PASS: bread yaw135 physical pose and registration
+PASS: bread yaw135 stance
+PASS: bread yaw135 gloves within 25 mm without extending arms
+SURFACE bread down (0.001974, 0.001676) shift=0.11224353313446 speed=0.00004580429959 degrees=(0.0, 134.6549, 0.0)
+PASS: bread down physical pose and registration
+PASS: bread down stance
+PASS: bread down gloves within 25 mm without extending arms
+SURFACE bread up (0.001075, 0.001196) shift=0.05927705019712 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: bread up physical pose and registration
+PASS: bread up stance
+PASS: bread up gloves within 25 mm without extending arms
+SURFACE bread crouch (0.001627, 0.001658) shift=0.05591424182057 speed=0.00007495610771 degrees=(0.0, 134.724, 0.0)
+PASS: bread crouch physical pose and registration
+PASS: bread crouch stance
+PASS: bread crouch gloves within 25 mm without extending arms
+SURFACE milk front (0.001673, 0.001642) shift=0.08519202470779 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: milk front physical pose and registration
+PASS: milk front stance
+PASS: milk front gloves within 25 mm without extending arms
+SURFACE milk yaw135 (0.001652, 0.001666) shift=0.08922128379345 speed=0.00004587126386 degrees=(0.0, 134.6055, 0.0)
+PASS: milk yaw135 physical pose and registration
+PASS: milk yaw135 stance
+PASS: milk yaw135 gloves within 25 mm without extending arms
+SURFACE milk down (0.001679, 0.001661) shift=0.08646965771914 speed=0.00004580429959 degrees=(0.0, 134.6549, 0.0)
+PASS: milk down physical pose and registration
+PASS: milk down stance
+PASS: milk down gloves within 25 mm without extending arms
+SURFACE milk up (0.001072, 0.000782) shift=0.05549116060138 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: milk up physical pose and registration
+PASS: milk up stance
+PASS: milk up gloves within 25 mm without extending arms
+SURFACE milk crouch (0.001712, 0.001705) shift=0.0359037257731 speed=0.00004818297384 degrees=(0.0, 134.724, 0.0)
+PASS: milk crouch physical pose and registration
+PASS: milk crouch stance
+PASS: milk crouch gloves within 25 mm without extending arms
+SURFACE glass_drink front (0.001932, 0.001945) shift=0.04470815137029 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: glass_drink front physical pose and registration
+PASS: glass_drink front stance
+PASS: glass_drink front gloves within 25 mm without extending arms
+SURFACE glass_drink yaw135 (0.001936, 0.001942) shift=0.04663787037134 speed=0.00004587126386 degrees=(0.0, 134.6055, 0.0)
+PASS: glass_drink yaw135 physical pose and registration
+PASS: glass_drink yaw135 stance
+PASS: glass_drink yaw135 gloves within 25 mm without extending arms
+SURFACE glass_drink down (0.001595, 0.001589) shift=0.06237026676536 speed=0.00004580429959 degrees=(0.0, 134.6549, 0.0)
+PASS: glass_drink down physical pose and registration
+PASS: glass_drink down stance
+PASS: glass_drink down gloves within 25 mm without extending arms
+SURFACE glass_drink up (0.001868, 0.001976) shift=0.06652776896954 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: glass_drink up physical pose and registration
+PASS: glass_drink up stance
+PASS: glass_drink up gloves within 25 mm without extending arms
+SURFACE glass_drink crouch (0.001436, 0.001448) shift=0.09498625248671 speed=0.00004580429959 degrees=(0.0, 134.724, 0.0)
+PASS: glass_drink crouch physical pose and registration
+PASS: glass_drink crouch stance
+PASS: glass_drink crouch gloves within 25 mm without extending arms
+SURFACE detergent front (0.001619, 0.001563) shift=0.08903152495623 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: detergent front physical pose and registration
+PASS: detergent front stance
+PASS: detergent front gloves within 25 mm without extending arms
+SURFACE detergent yaw135 (0.001986, 0.001539) shift=0.08262433856726 speed=0.00004587126386 degrees=(0.0, 134.6055, 0.0)
+PASS: detergent yaw135 physical pose and registration
+PASS: detergent yaw135 stance
+PASS: detergent yaw135 gloves within 25 mm without extending arms
+SURFACE detergent down (0.00115, 0.00149) shift=0.0789262726903 speed=0.00004580429959 degrees=(0.0, 134.6549, 0.0)
+PASS: detergent down physical pose and registration
+PASS: detergent down stance
+PASS: detergent down gloves within 25 mm without extending arms
+SURFACE detergent up (0.001925, 0.001938) shift=0.08010695874691 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: detergent up physical pose and registration
+PASS: detergent up stance
+PASS: detergent up gloves within 25 mm without extending arms
+SURFACE detergent crouch (0.001028, 0.001698) shift=0.05308033525944 speed=0.00004968839858 degrees=(0.0, 134.724, 0.0)
+PASS: detergent crouch physical pose and registration
+PASS: detergent crouch stance
+PASS: detergent crouch gloves within 25 mm without extending arms
+SURFACE watermelon front (0.001499, 0.001452) shift=0.07991883158684 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: watermelon front physical pose and registration
+PASS: watermelon front stance
+PASS: watermelon front gloves within 25 mm without extending arms
+SURFACE watermelon yaw135 (0.001502, 0.001456) shift=0.07701566070318 speed=0.00004588799129 degrees=(0.0, 0.0, 0.0)
+PASS: watermelon yaw135 physical pose and registration
+PASS: watermelon yaw135 stance
+PASS: watermelon yaw135 gloves within 25 mm without extending arms
+SURFACE watermelon down (0.001314, 0.001753) shift=0.06345368921757 speed=0.00004582104884 degrees=(0.0, 0.0, 0.0)
+PASS: watermelon down physical pose and registration
+PASS: watermelon down stance
+PASS: watermelon down gloves within 25 mm without extending arms
+SURFACE watermelon up (0.001258, 0.001457) shift=0.0621451921761 speed=0.00004587126386 degrees=(0.0, 0.0, 0.0)
+PASS: watermelon up physical pose and registration
+PASS: watermelon up stance
+PASS: watermelon up gloves within 25 mm without extending arms
+SURFACE watermelon crouch (0.00166, 0.001755) shift=0.0890780761838 speed=0.00004580429959 degrees=(0.0, 0.0, 0.0)
+PASS: watermelon crouch physical pose and registration
+PASS: watermelon crouch stance
+PASS: watermelon crouch gloves within 25 mm without extending arms
+SURFACE frying_pan front (0.002003, 0.002003) shift=0.05579638853669 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: frying_pan front physical pose and registration
+PASS: frying_pan front stance
+PASS: frying_pan front gloves within 25 mm without extending arms
+SURFACE frying_pan yaw135 (0.002001, 0.002) shift=0.05312082543969 speed=0.00004588799129 degrees=(0.0, 134.6055, 0.0)
+PASS: frying_pan yaw135 physical pose and registration
+PASS: frying_pan yaw135 stance
+PASS: frying_pan yaw135 gloves within 25 mm without extending arms
+SURFACE frying_pan down (0.001998, 0.002001) shift=0.07486761361361 speed=0.00004582104884 degrees=(0.0, 134.6549, 0.0)
+PASS: frying_pan down physical pose and registration
+PASS: frying_pan down stance
+PASS: frying_pan down gloves within 25 mm without extending arms
+SURFACE frying_pan up (0.00018, 0.002) shift=0.10261414200068 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: frying_pan up physical pose and registration
+PASS: frying_pan up stance
+PASS: frying_pan up gloves within 25 mm without extending arms
+SURFACE frying_pan crouch (0.001998, 0.001998) shift=0.0236996319145 speed=0.00006627607945 degrees=(0.0, 134.724, 0.0)
+PASS: frying_pan crouch physical pose and registration
+PASS: frying_pan crouch stance
+PASS: frying_pan crouch gloves within 25 mm without extending arms
+SURFACE microwave front (0.002001, 0.002) shift=0.06201545521617 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: microwave front physical pose and registration
+PASS: microwave front stance
+PASS: microwave front gloves within 25 mm without extending arms
+SURFACE microwave yaw135 (0.002001, 0.002002) shift=0.05900003015995 speed=0.00004588799129 degrees=(0.0, 134.6055, 0.0)
+PASS: microwave yaw135 physical pose and registration
+PASS: microwave yaw135 stance
+PASS: microwave yaw135 gloves within 25 mm without extending arms
+SURFACE microwave down (0.001043, 0.001233) shift=0.10902162641287 speed=0.00004582104884 degrees=(0.0, 134.6549, 0.0)
+PASS: microwave down physical pose and registration
+PASS: microwave down stance
+PASS: microwave down gloves within 25 mm without extending arms
+SURFACE microwave up (0.001385, 0.001999) shift=0.08666983246803 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: microwave up physical pose and registration
+PASS: microwave up stance
+PASS: microwave up gloves within 25 mm without extending arms
+SURFACE microwave crouch (0.002, 0.002001) shift=0.03114694356918 speed=0.00005989813144 degrees=(0.0, 134.724, 0.0)
+PASS: microwave crouch physical pose and registration
+PASS: microwave crouch stance
+PASS: microwave crouch gloves within 25 mm without extending arms
+SURFACE tv front (0.002001, 0.001999) shift=0.08076644688845 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: tv front physical pose and registration
+PASS: tv front stance
+PASS: tv front gloves within 25 mm without extending arms
+SURFACE tv yaw135 (0.002001, 0.002) shift=0.07979741692543 speed=0.00004587126386 degrees=(0.0, 134.6055, 0.0)
+PASS: tv yaw135 physical pose and registration
+PASS: tv yaw135 stance
+PASS: tv yaw135 gloves within 25 mm without extending arms
+SURFACE tv down (0.001998, 0.002002) shift=0.10934533923864 speed=0.00004580429959 degrees=(0.0, 134.6549, 0.0)
+PASS: tv down physical pose and registration
+PASS: tv down stance
+PASS: tv down gloves within 25 mm without extending arms
+SURFACE tv up (0.002001, 0.001999) shift=0.06438474357128 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: tv up physical pose and registration
+PASS: tv up stance
+PASS: tv up gloves within 25 mm without extending arms
+SURFACE tv crouch (0.001999, 0.002001) shift=0.03006010502577 speed=0.00009124208009 degrees=(0.0, 134.724, 0.0)
+PASS: tv crouch physical pose and registration
+PASS: tv crouch stance
+PASS: tv crouch gloves within 25 mm without extending arms
+SURFACE chips front (0.000745, 0.001284) shift=0.07385531067848 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: chips front physical pose and registration
+PASS: chips front stance
+PASS: chips front gloves within 25 mm without extending arms
+SURFACE chips yaw135 (0.001173, 0.000771) shift=0.0716805011034 speed=0.00004587126386 degrees=(0.0, 134.6055, 0.0)
+PASS: chips yaw135 physical pose and registration
+PASS: chips yaw135 stance
+PASS: chips yaw135 gloves within 25 mm without extending arms
+SURFACE chips down (0.001742, 0.001511) shift=0.10387624055147 speed=0.00004580429959 degrees=(0.0, 134.6549, 0.0)
+PASS: chips down physical pose and registration
+PASS: chips down stance
+PASS: chips down gloves within 25 mm without extending arms
+SURFACE chips up (0.001109, 0.00111) shift=0.07981729507446 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: chips up physical pose and registration
+PASS: chips up stance
+PASS: chips up gloves within 25 mm without extending arms
+SURFACE chips crouch (0.001784, 0.001722) shift=0.03648419305682 speed=0.00004968839858 degrees=(0.0, 134.724, 0.0)
+PASS: chips crouch physical pose and registration
+PASS: chips crouch stance
+PASS: chips crouch gloves within 25 mm without extending arms
+SURFACE instant_noodles front (0.001186, 0.001178) shift=0.05275543406606 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: instant_noodles front physical pose and registration
+PASS: instant_noodles front stance
+PASS: instant_noodles front gloves within 25 mm without extending arms
+SURFACE instant_noodles yaw135 (0.00119, 0.001179) shift=0.05141916126013 speed=0.00004587126386 degrees=(0.0, 134.6055, 0.0)
+PASS: instant_noodles yaw135 physical pose and registration
+PASS: instant_noodles yaw135 stance
+PASS: instant_noodles yaw135 gloves within 25 mm without extending arms
+SURFACE instant_noodles down (0.000855, 0.001642) shift=0.10062494128942 speed=0.00004580429959 degrees=(0.0, 134.6549, 0.0)
+PASS: instant_noodles down physical pose and registration
+PASS: instant_noodles down stance
+PASS: instant_noodles down gloves within 25 mm without extending arms
+SURFACE instant_noodles up (0.001862, 0.001835) shift=0.09131409227848 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: instant_noodles up physical pose and registration
+PASS: instant_noodles up stance
+PASS: instant_noodles up gloves within 25 mm without extending arms
+SURFACE instant_noodles crouch (0.001601, 0.001053) shift=0.0450382605195 speed=0.00007078141061 degrees=(0.0, 134.724, 0.0)
+PASS: instant_noodles crouch physical pose and registration
+PASS: instant_noodles crouch stance
+PASS: instant_noodles crouch gloves within 25 mm without extending arms
+SURFACE cereal front (0.001593, 0.00157) shift=0.0808599665761 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: cereal front physical pose and registration
+PASS: cereal front stance
+PASS: cereal front gloves within 25 mm without extending arms
+SURFACE cereal yaw135 (0.001557, 0.00161) shift=0.08608340471983 speed=0.00004587126386 degrees=(0.0, 134.6055, 0.0)
+PASS: cereal yaw135 physical pose and registration
+PASS: cereal yaw135 stance
+PASS: cereal yaw135 gloves within 25 mm without extending arms
+SURFACE cereal down (0.001997, 0.001596) shift=0.09153310209513 speed=0.00004580429959 degrees=(0.0, 134.6549, 0.0)
+PASS: cereal down physical pose and registration
+PASS: cereal down stance
+PASS: cereal down gloves within 25 mm without extending arms
+SURFACE cereal up (0.000634, 0.000693) shift=0.03957613557577 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: cereal up physical pose and registration
+PASS: cereal up stance
+PASS: cereal up gloves within 25 mm without extending arms
+SURFACE cereal crouch (0.001999, 0.001994) shift=0.04519324749708 speed=0.00004864790753 degrees=(0.0, 134.724, 0.0)
+PASS: cereal crouch physical pose and registration
+PASS: cereal crouch stance
+PASS: cereal crouch gloves within 25 mm without extending arms
+SURFACE juice front (0.001662, 0.001668) shift=0.08272068202496 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: juice front physical pose and registration
+PASS: juice front stance
+PASS: juice front gloves within 25 mm without extending arms
+SURFACE juice yaw135 (0.001675, 0.001644) shift=0.07399410754442 speed=0.00004587126386 degrees=(0.0, 134.6055, 0.0)
+PASS: juice yaw135 physical pose and registration
+PASS: juice yaw135 stance
+PASS: juice yaw135 gloves within 25 mm without extending arms
+SURFACE juice down (0.001654, 0.001684) shift=0.09557536244392 speed=0.00004580429959 degrees=(0.0, 134.6549, 0.0)
+PASS: juice down physical pose and registration
+PASS: juice down stance
+PASS: juice down gloves within 25 mm without extending arms
+SURFACE juice up (0.000651, 0.001351) shift=0.06970423460007 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: juice up physical pose and registration
+PASS: juice up stance
+PASS: juice up gloves within 25 mm without extending arms
+SURFACE juice crouch (0.001957, 0.001723) shift=0.03987578675151 speed=0.00004755778355 degrees=(0.0, 134.724, 0.0)
+PASS: juice crouch physical pose and registration
+PASS: juice crouch stance
+PASS: juice crouch gloves within 25 mm without extending arms
+SURFACE cooking_oil front (0.001964, 0.001964) shift=0.08417648077011 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: cooking_oil front physical pose and registration
+PASS: cooking_oil front stance
+PASS: cooking_oil front gloves within 25 mm without extending arms
+SURFACE cooking_oil yaw135 (0.001967, 0.00196) shift=0.08452772349119 speed=0.00004587126386 degrees=(0.0, 134.6055, 0.0)
+PASS: cooking_oil yaw135 physical pose and registration
+PASS: cooking_oil yaw135 stance
+PASS: cooking_oil yaw135 gloves within 25 mm without extending arms
+SURFACE cooking_oil down (0.001593, 0.001653) shift=0.09549061954021 speed=0.00004580429959 degrees=(0.0, 134.6549, 0.0)
+PASS: cooking_oil down physical pose and registration
+PASS: cooking_oil down stance
+PASS: cooking_oil down gloves within 25 mm without extending arms
+SURFACE cooking_oil up (0.000627, 0.001387) shift=0.05175131931901 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: cooking_oil up physical pose and registration
+PASS: cooking_oil up stance
+PASS: cooking_oil up gloves within 25 mm without extending arms
+SURFACE cooking_oil crouch (0.001679, 0.001685) shift=0.03984403610229 speed=0.00004864790753 degrees=(0.0, 134.724, 0.0)
+PASS: cooking_oil crouch physical pose and registration
+PASS: cooking_oil crouch stance
+PASS: cooking_oil crouch gloves within 25 mm without extending arms
+SURFACE shampoo front (0.001646, 0.001604) shift=0.06414121389389 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: shampoo front physical pose and registration
+PASS: shampoo front stance
+PASS: shampoo front gloves within 25 mm without extending arms
+SURFACE shampoo yaw135 (0.001626, 0.001634) shift=0.07035568356514 speed=0.00004587126386 degrees=(0.0, 134.6055, 0.0)
+PASS: shampoo yaw135 physical pose and registration
+PASS: shampoo yaw135 stance
+PASS: shampoo yaw135 gloves within 25 mm without extending arms
+SURFACE shampoo down (0.001666, 0.001039) shift=0.05761265382171 speed=0.00004580429959 degrees=(0.0, 134.6549, 0.0)
+PASS: shampoo down physical pose and registration
+PASS: shampoo down stance
+PASS: shampoo down gloves within 25 mm without extending arms
+SURFACE shampoo up (0.000678, 0.001281) shift=0.08759813010693 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: shampoo up physical pose and registration
+PASS: shampoo up stance
+PASS: shampoo up gloves within 25 mm without extending arms
+SURFACE shampoo crouch (0.001917, 0.001717) shift=0.037812422961 speed=0.00004736915798 degrees=(0.0, 134.724, 0.0)
+PASS: shampoo crouch physical pose and registration
+PASS: shampoo crouch stance
+PASS: shampoo crouch gloves within 25 mm without extending arms
+SURFACE toilet_paper front (0.002001, 0.002001) shift=0.0638557523489 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: toilet_paper front physical pose and registration
+PASS: toilet_paper front stance
+PASS: toilet_paper front gloves within 25 mm without extending arms
+SURFACE toilet_paper yaw135 (0.002, 0.002001) shift=0.05753625184298 speed=0.00004587126386 degrees=(0.0, 134.6055, 0.0)
+PASS: toilet_paper yaw135 physical pose and registration
+PASS: toilet_paper yaw135 stance
+PASS: toilet_paper yaw135 gloves within 25 mm without extending arms
+SURFACE toilet_paper down (0.001999, 0.001997) shift=0.10896522551775 speed=0.00004582104884 degrees=(0.0, 134.6549, 0.0)
+PASS: toilet_paper down physical pose and registration
+PASS: toilet_paper down stance
+PASS: toilet_paper down gloves within 25 mm without extending arms
+SURFACE toilet_paper up (0.001998, 0.002) shift=0.07259184867144 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: toilet_paper up physical pose and registration
+PASS: toilet_paper up stance
+PASS: toilet_paper up gloves within 25 mm without extending arms
+SURFACE toilet_paper crouch (0.002001, 0.002) shift=0.03614281490445 speed=0.00005898583549 degrees=(0.0, 134.724, 0.0)
+PASS: toilet_paper crouch physical pose and registration
+PASS: toilet_paper crouch stance
+PASS: toilet_paper crouch gloves within 25 mm without extending arms
+SURFACE rice_bag front (0.001597, 0.001539) shift=0.07791448384523 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: rice_bag front physical pose and registration
+PASS: rice_bag front stance
+PASS: rice_bag front gloves within 25 mm without extending arms
+SURFACE rice_bag yaw135 (0.001979, 0.001565) shift=0.08123050630093 speed=0.00004587126386 degrees=(0.0, 134.6055, 0.0)
+PASS: rice_bag yaw135 physical pose and registration
+PASS: rice_bag yaw135 stance
+PASS: rice_bag yaw135 gloves within 25 mm without extending arms
+SURFACE rice_bag down (0.001855, 0.001493) shift=0.08148307353258 speed=0.00004582104884 degrees=(0.0, 134.6549, 0.0)
+PASS: rice_bag down physical pose and registration
+PASS: rice_bag down stance
+PASS: rice_bag down gloves within 25 mm without extending arms
+SURFACE rice_bag up (0.001476, 0.001468) shift=0.0383325368166 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: rice_bag up physical pose and registration
+PASS: rice_bag up stance
+PASS: rice_bag up gloves within 25 mm without extending arms
+SURFACE rice_bag crouch (0.001529, 0.001639) shift=0.06231659278274 speed=0.00005515011435 degrees=(0.0, 134.724, 0.0)
+PASS: rice_bag crouch physical pose and registration
+PASS: rice_bag crouch stance
+PASS: rice_bag crouch gloves within 25 mm without extending arms
+SURFACE vacuum_cleaner front (0.001416, 0.001414) shift=0.08509800583124 speed=0.00004586568684 degrees=(0.0, 0.0, 0.0)
+PASS: vacuum_cleaner front physical pose and registration
+PASS: vacuum_cleaner front stance
+PASS: vacuum_cleaner front gloves within 25 mm without extending arms
+SURFACE vacuum_cleaner yaw135 (0.001426, 0.001403) shift=0.08764338493347 speed=0.00004588799129 degrees=(0.0, 134.6055, 0.0)
+PASS: vacuum_cleaner yaw135 physical pose and registration
+PASS: vacuum_cleaner yaw135 stance
+PASS: vacuum_cleaner yaw135 gloves within 25 mm without extending arms
+SURFACE vacuum_cleaner down (0.001999, 0.001186) shift=0.06795334070921 speed=0.00004582104884 degrees=(0.0, 134.6549, 0.0)
+PASS: vacuum_cleaner down physical pose and registration
+PASS: vacuum_cleaner down stance
+PASS: vacuum_cleaner down gloves within 25 mm without extending arms
+SURFACE vacuum_cleaner up (0.001755, 0.001755) shift=0.05390234664083 speed=0.00004587126386 degrees=(0.0, 134.6933, 0.0)
+PASS: vacuum_cleaner up physical pose and registration
+PASS: vacuum_cleaner up stance
+PASS: vacuum_cleaner up gloves within 25 mm without extending arms
+SURFACE vacuum_cleaner crouch (0.001999, 0.001998) shift=0.03370614349842 speed=0.00007677679969 degrees=(0.0, 134.724, 0.0)
+PASS: vacuum_cleaner crouch physical pose and registration
+PASS: vacuum_cleaner crouch stance
+PASS: vacuum_cleaner crouch gloves within 25 mm without extending arms
+SURFACE can reverse (0.001988, 0.001985) shift=0.05924167111516 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: can reverse physical pose and registration
+PASS: can reverse stance
+PASS: can reverse gloves within 25 mm without extending arms
+SURFACE bread reverse (0.001119, 0.000891) shift=0.07298386842012 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: bread reverse physical pose and registration
+PASS: bread reverse stance
+PASS: bread reverse gloves within 25 mm without extending arms
+SURFACE milk reverse (0.001669, 0.001643) shift=0.0873958915472 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: milk reverse physical pose and registration
+PASS: milk reverse stance
+PASS: milk reverse gloves within 25 mm without extending arms
+SURFACE glass_drink reverse (0.001926, 0.001947) shift=0.04494386538863 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: glass_drink reverse physical pose and registration
+PASS: glass_drink reverse stance
+PASS: glass_drink reverse gloves within 25 mm without extending arms
+SURFACE detergent reverse (0.001986, 0.001534) shift=0.0868861079216 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: detergent reverse physical pose and registration
+PASS: detergent reverse stance
+PASS: detergent reverse gloves within 25 mm without extending arms
+SURFACE watermelon reverse (0.0016, 0.001897) shift=0.05169646814466 speed=0.00004595483188 degrees=(31.0, -72.99999, 22.0)
+PASS: watermelon reverse physical pose and registration
+PASS: watermelon reverse stance
+PASS: watermelon reverse gloves within 25 mm without extending arms
+SURFACE frying_pan reverse (0.002, 0.001999) shift=0.05574506893754 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: frying_pan reverse physical pose and registration
+PASS: frying_pan reverse stance
+PASS: frying_pan reverse gloves within 25 mm without extending arms
+SURFACE microwave reverse (0.001998, 0.002002) shift=0.06190783157945 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: microwave reverse physical pose and registration
+PASS: microwave reverse stance
+PASS: microwave reverse gloves within 25 mm without extending arms
+SURFACE tv reverse (0.002002, 0.002001) shift=0.08189858496189 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: tv reverse physical pose and registration
+PASS: tv reverse stance
+PASS: tv reverse gloves within 25 mm without extending arms
+SURFACE chips reverse (0.001171, 0.001313) shift=0.07422806322575 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: chips reverse physical pose and registration
+PASS: chips reverse stance
+PASS: chips reverse gloves within 25 mm without extending arms
+SURFACE instant_noodles reverse (0.001183, 0.001323) shift=0.05334897711873 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: instant_noodles reverse physical pose and registration
+PASS: instant_noodles reverse stance
+PASS: instant_noodles reverse gloves within 25 mm without extending arms
+SURFACE cereal reverse (0.001589, 0.001576) shift=0.08456040173769 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: cereal reverse physical pose and registration
+PASS: cereal reverse stance
+PASS: cereal reverse gloves within 25 mm without extending arms
+SURFACE juice reverse (0.001678, 0.001648) shift=0.07829585671425 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: juice reverse physical pose and registration
+PASS: juice reverse stance
+PASS: juice reverse gloves within 25 mm without extending arms
+SURFACE cooking_oil reverse (0.001962, 0.001965) shift=0.08488042652607 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: cooking_oil reverse physical pose and registration
+PASS: cooking_oil reverse stance
+PASS: cooking_oil reverse gloves within 25 mm without extending arms
+SURFACE shampoo reverse (0.00165, 0.001606) shift=0.06681392341852 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: shampoo reverse physical pose and registration
+PASS: shampoo reverse stance
+PASS: shampoo reverse gloves within 25 mm without extending arms
+SURFACE toilet_paper reverse (0.001998, 0.002) shift=0.06280115246773 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: toilet_paper reverse physical pose and registration
+PASS: toilet_paper reverse stance
+PASS: toilet_paper reverse gloves within 25 mm without extending arms
+SURFACE rice_bag reverse (0.001596, 0.001547) shift=0.08056478947401 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: rice_bag reverse physical pose and registration
+PASS: rice_bag reverse stance
+PASS: rice_bag reverse gloves within 25 mm without extending arms
+SURFACE vacuum_cleaner reverse (0.002, 0.001422) shift=0.08173953741789 speed=0.00004595483188 degrees=(0.000768, -134.6101, 0.000057)
+PASS: vacuum_cleaner reverse physical pose and registration
+PASS: vacuum_cleaner reverse stance
+PASS: vacuum_cleaner reverse gloves within 25 mm without extending arms
+Grip tests completed, failures=0

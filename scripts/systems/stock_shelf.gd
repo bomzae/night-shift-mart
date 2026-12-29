@@ -162,8 +162,12 @@ func placement_point(origin: Vector3, direction: Vector3, body: GrabbableBody, r
 	var entry: Vector3 = region.entry
 	var front := 0.2 if tier_height>0 else 0.7
 	var floor_y := 0.65+tier_height
-	var ray := PhysicsRayQueryParameters3D.create(origin,to_global(entry),1,[body.get_rid()])
-	if is_instance_valid(body._ignored_player): ray.exclude.append(body._ignored_player.get_rid())
+	# exclude returns a copy. Pass the complete list to the ray and both
+	# shape queries so only the carrier can overlap the approach corridor.
+	var ignored: Array[RID] = [body.get_rid()]
+	if is_instance_valid(body.holder) and is_instance_valid(body._ignored_player):
+		ignored.append(body._ignored_player.get_rid())
+	var ray := PhysicsRayQueryParameters3D.create(origin,to_global(entry),1,ignored)
 	var space := get_world_3d().direct_space_state
 	placement_reason = "opening_occluded"
 	if not space.intersect_ray(ray).is_empty(): return {}
@@ -174,6 +178,13 @@ func placement_point(origin: Vector3, direction: Vector3, body: GrabbableBody, r
 	var orientations: Array[Basis]=[body.global_basis,upright]
 	if body.global_basis.y.dot(Vector3.UP)<0.999 and aim_bounds.size.y<opening_clearance()-0.03 and aim_bounds.size.z<(0.9 if tier_height>0 else 1.4)-0.08 and aim_bounds.size.x<2.5:
 		orientations=[upright] # Stable restocking when it fits; preserve valid sideways goods otherwise.
+	# Free carry rights recovered cartons. If the matching rack only fits
+	# them on their side, restore that pose with the normal physical turn.
+	# Retain the original sight plane and all size, occupancy and path checks.
+	elif body.product_type == accepted_type and aim_bounds.size.y > opening_clearance() - .03 \
+			and absf(body.global_basis.y.y) > .04:
+		var roll := -PI*.5 if body.global_basis.y.dot(global_basis.x) > 0 else PI*.5
+		orientations = [global_basis * Basis(Vector3.BACK,roll)]
 	for orientation: Basis in orientations:
 		var bounds:=placement_bounds(body,orientation)
 		if bounds.size==Vector3.ZERO or bounds.size.y>opening_clearance()-0.03 or bounds.size.z>(0.9 if tier_height>0 else 1.4)-0.08 or bounds.size.x>2.5: continue
@@ -200,7 +211,7 @@ func placement_point(origin: Vector3, direction: Vector3, body: GrabbableBody, r
 				var query := PhysicsShapeQueryParameters3D.new()
 				query.shape = child.shape
 				query.transform = Transform3D(orientation,world_point)*child.transform
-				query.exclude = ray.exclude
+				query.exclude = ignored
 				query.margin = 0.005
 				if not space.intersect_shape(query,1).is_empty():
 					clear = false
@@ -214,7 +225,7 @@ func placement_point(origin: Vector3, direction: Vector3, body: GrabbableBody, r
 				var path:=PhysicsShapeQueryParameters3D.new()
 				path.shape=child.shape
 				path.transform=Transform3D(orientation,entry_point)*child.transform
-				path.exclude=ray.exclude
+				path.exclude=ignored
 				path.motion=world_point-entry_point
 				if not space.intersect_shape(path,1).is_empty() or space.cast_motion(path)[0]<0.999:
 					clear=false

@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PICK can rot=(-21.13421, -135.0739, -90.04044) initial y=-0.00065839663148
+CLEAR can rot=(-11.32187, -137.414, -87.87029) angle=0.41
+RETURN_RESULT can rear=false grab=true preview=true stock=true reason=valid position=(0.313763, 0.799239, 0.457369)
+PICK can rot=(-78.85574, -143.824, -89.97285) initial y=0.0000915856217
+CLEAR can rot=(-80.69616, -143.83, -89.96698) angle=0.41
+RETURN_RESULT can rear=true grab=true preview=true stock=true reason=valid position=(0.305239, 0.799259, -0.409238)
+AUTO STOCK COMPLETE: 131 products
+PICK bread rot=(-0.000169, 89.95379, -0.000118) initial y=1.0
+CLEAR bread rot=(-0.00096, 89.9531, -0.000328) angle=0.5
+RETURN_RESULT bread rear=false grab=true preview=true stock=true reason=valid position=(0.312498, 0.758291, 0.541651)
+PICK bread rot=(90.0, 94.49161, 0.0) initial y=-0.00006204380043
+CLEAR bread rot=(90.0, 94.49081, 0.0) angle=0.5
+RETURN_RESULT bread rear=true grab=true preview=true stock=true reason=valid position=(0.312176, 0.755087, -0.405467)
+AUTO STOCK COMPLETE: 131 products
+PICK milk rot=(-0.008289, 158.1426, 0.6842) initial y=0.99992877244949
+CLEAR milk rot=(9.356698, -178.3952, 86.928) angle=0.5
+VAC path pos=(0.31251, 0.831115, 0.422794) angles=(9.356842, -178.3952, 86.92842) goal=(0.312506, 0.831171, 0.41478)
+OTHER (-0.312494, 0.889099, -0.300005)
+OTHER (-0.937494, 0.889099, -0.300005)
+RETURN_RESULT milk rear=false grab=true preview=true stock=true reason=valid position=(0.29603, 0.773708, 0.420919)
+PICK milk rot=(-0.00063, -135.1317, 89.99976) initial y=0.00000395949291
+CLEAR milk rot=(-0.001958, -135.1309, 89.99957) angle=0.5
+VAC path pos=(0.312681, 0.800002, -0.360703) angles=(-0.003077, -126.7765, 90.00174) goal=(0.312506, 0.800014, -0.361183)
+OTHER (-0.312494, 0.889099, -0.300005)
+OTHER (-0.937494, 0.889099, -0.300005)
+RETURN_RESULT milk rear=true grab=true preview=true stock=true reason=valid position=(0.312535, 0.773417, -0.361096)
+completed controlled return audit

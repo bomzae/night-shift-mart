@@ -5,6 +5,8 @@ extends NormalCustomerMotion
 var appearance: Dictionary
 var _mitts: Array[MeshInstance3D] = []
 var _samples: Array[PackedVector3Array] = []
+var _package_mesh: Mesh
+var _shell: TriangleMesh
 var _sockets: Array[Vector3] = []
 
 @onready var actor: CharacterBody3D = get_parent()
@@ -47,7 +49,10 @@ func _ready() -> void:
 		var vertices := PackedVector3Array()
 		for index in mitt.mesh.get_surface_count():
 			vertices.append_array(mitt.mesh.surface_get_arrays(index)[Mesh.ARRAY_VERTEX])
-		_samples.append(vertices)
+		var unique := PackedVector3Array()
+		for vertex in vertices:
+			if not unique.has(vertex): unique.append(vertex)
+		_samples.append(unique)
 	hands.setup(use.camera,appearance)
 	use.thrown.connect(_on_throw)
 	process_physics_priority = 30
@@ -71,7 +76,9 @@ func _physics_process(delta: float) -> void:
 		if gait == &"Jump": _impact = .2
 		_grounded_once = true
 	_impact = maxf(0,_impact-delta)
-	_crouch = move_toward(_crouch,1.0 if actor.crouched else 0.0,delta*7)
+	# The rigid prop takes longer than an empty hand to descend from high aim.
+	var carrying: bool = use.held_object is GrabbableBody and use.held_object.definition != null
+	_crouch = move_toward(_crouch,1.0 if actor.crouched else 0.0,delta*(4.4 if carrying else 7.0))
 	var travel := (actor.get_position_delta()-actor.get_platform_velocity()*delta).slide(Vector3.UP)
 	_speed = minf(actor.move_speed,travel.length()/delta) if actor.is_physics_processing() else 0.0
 	var run := smoothstep(2.35,4.75,_speed)*(1-_crouch)
@@ -231,6 +238,34 @@ func _seat_mitt(i: int, item: RigidBody3D) -> void:
 	var shift := surface.global_basis*outward*clampf(-.004-distance,-.05,.068)
 	var arm := _arms[i]
 	arm.global_position += shift
+	arm.position = _sockets[i]+(arm.position-_sockets[i]).limit_length(.116)
+	var art := surface.get_node_or_null("Package") as MeshInstance3D
+	if art:
+		_fit_package(i, art)
+
+
+# Sweep the glove samples from the outside against the actual printed hull.
+# A box corner can be empty space on a pump, a wheel or a pan. This query
+# uses the imported BVH only for the held package, never a second collider.
+func _fit_package(i: int, art: MeshInstance3D) -> void:
+	if _package_mesh != art.mesh:
+		_package_mesh = art.mesh
+		_shell = art.mesh.generate_triangle_mesh()
+	var glove := art.global_transform.affine_inverse() * _mitts[i].global_transform
+	var axis := glove * _mitts[i].get_aabb().get_center()
+	axis.y *= .45
+	if art.get_aabb().size.length() > .8:
+		axis = art.global_basis.inverse() * actor.global_basis.z
+	axis = axis.normalized()
+	var gap := INF
+	for vertex in _samples[i]:
+		var point := glove * vertex
+		var hit := _shell.intersect_segment(point + axis*.16, point - axis*.12)
+		if not hit.is_empty():
+			gap = minf(gap,axis.dot(point-hit.position))
+	if gap == INF: return
+	var arm := _arms[i]
+	arm.global_position -= art.global_basis * axis * clampf(gap-.002, -.12, .085)
 	arm.position = _sockets[i]+(arm.position-_sockets[i]).limit_length(.116)
 
 func _fallen(kd: KnockdownState) -> void:
