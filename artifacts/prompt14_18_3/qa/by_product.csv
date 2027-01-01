@@ -1,0 +1,5 @@
+product,before_max_gap_mm,after_max_gap_mm,before_gap_longest_over25_s,after_gap_longest_over25_s,before_gap_ticks_over25,after_gap_ticks_over25,before_max_inside_mm,after_max_inside_mm,before_inside_longest_over25_s,after_inside_longest_over25_s,before_inside_ticks_over25,after_inside_ticks_over25
+frying_pan,250.479,2.005,0.2167,0.0,65,0,37.525,0.0,0.0833,0.0,18,0
+tv,240.173,2.004,0.3667,0.0,58,0,112.496,0.0,0.5,0.0,67,0
+bread,195.002,1.984,0.1667,0.0,12,0,103.723,1.892,0.1833,0.0,96,0
+rice_bag,204.566,1.985,0.1833,0.0,14,0,127.541,0.0,0.8167,0.0,126,0

@@ -4,6 +4,8 @@ extends Node3D
 ## and rotation, never the unobstructed hold goal. No query, collider or input.
 var sleeves: Array[MeshInstance3D] = []
 var hands: Array[MeshInstance3D] = []
+# Both camera projections use the same side of the physical object.
+var grip_right := Vector3.ZERO
 var contacts: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var _last := [Vector3.ZERO, Vector3.ZERO]
 var _clock := 0.0
@@ -36,7 +38,7 @@ func setup(camera: Camera3D, style: Dictionary) -> void:
 			piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			piece.layers = 1 << (StaffUniform.HAND_LAYER-1)
 
-static func _contact(item: RigidBody3D, side: float, eye: Basis) -> Vector3:
+func contact_point(item: RigidBody3D, side: float, eye: Basis) -> Vector3:
 	if item is ShoppingCart:
 		var handle := item.get_node("Handle") as Node3D
 		var sign_x := signf(handle.global_basis.x.dot(eye.x))
@@ -56,8 +58,10 @@ static func _contact(item: RigidBody3D, side: float, eye: Basis) -> Vector3:
 	# Find two grips on the near face. On wide boxes the palms cradle
 	# the base from behind rather than reaching around the far corners.
 	var side_dir := eye.x.slide(Vector3.UP).normalized()
-	var back := side_dir.cross(Vector3.UP)
 	var package := mesh.has_node("Package")
+	if package and not grip_right.is_zero_approx():
+		side_dir = grip_right
+	var back := side_dir.cross(Vector3.UP)
 	var lift := smoothstep(.33,.82,-eye.z.y) if package else 0.0
 	var ray := mesh.global_basis.inverse() * (side_dir*side + back*.70 - Vector3.UP*(.19+lift*.55))
 	if mesh.mesh is BoxMesh:
@@ -95,7 +99,7 @@ func update_pose(delta: float, item: RigidBody3D, reach: float, throw_beat: floa
 		var contact := is_instance_valid(item)
 		var arc := 0.0
 		if contact:
-			contacts[i] = _contact(item,side,camera.global_basis)
+			contacts[i] = contact_point(item,side,camera.global_basis)
 			var local := camera.to_local(contacts[i])
 			# Keep the palm edge on the line of sight to its grip. The model is
 			# closer than the physical prop. Neither the camera nor item moves.

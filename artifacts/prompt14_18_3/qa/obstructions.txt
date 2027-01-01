@@ -1,0 +1,95 @@
+=== physics183brake ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+PHYSICS_RESULT tv narrow overlap_ticks=0 unexpected_release=false max_speed=2.96264696121216 max_spin=7.25389671325684 min_y=1.06132709980011 alive=true
+PHYSICS_RESULT tv wall overlap_ticks=0 unexpected_release=false max_speed=8.0 max_spin=12.5 min_y=1.07070064544678 alive=true
+PHYSICS_RESULT tv loose overlap_ticks=0 unexpected_release=false max_speed=8.0 max_spin=12.5 min_y=1.05187284946442 alive=true
+PHYSICS_RESULT tv drop overlap_ticks=0 unexpected_release=false max_speed=6.43934392929077 max_spin=10.5326929092407 min_y=0.34183064103127 alive=true
+PHYSICS_RESULT tv throw overlap_ticks=0 unexpected_release=false max_speed=6.68329048156738 max_spin=10.5326929092407 min_y=0.10482607781887 alive=true
+PHYSICS_RESULT microwave narrow overlap_ticks=0 unexpected_release=false max_speed=6.18750238418579 max_spin=7.50281715393066 min_y=1.19111919403076 alive=true
+PHYSICS_RESULT microwave wall overlap_ticks=0 unexpected_release=false max_speed=7.79471969604492 max_spin=11.4219532012939 min_y=1.19111919403076 alive=true
+PHYSICS_RESULT microwave loose overlap_ticks=0 unexpected_release=false max_speed=8.0 max_spin=11.4218950271606 min_y=1.15981733798981 alive=true
+PHYSICS_RESULT microwave drop overlap_ticks=0 unexpected_release=false max_speed=7.61813879013062 max_spin=11.0503025054932 min_y=0.19832879304886 alive=true
+PHYSICS_RESULT microwave throw overlap_ticks=0 unexpected_release=false max_speed=8.33149433135986 max_spin=11.0503025054932 min_y=0.19832879304886 alive=true
+PHYSICS_RESULT vacuum_cleaner narrow overlap_ticks=0 unexpected_release=false max_speed=7.57423973083496 max_spin=10.7216424942017 min_y=1.06869459152222 alive=true
+PHYSICS_RESULT vacuum_cleaner wall overlap_ticks=0 unexpected_release=false max_speed=8.0 max_spin=11.1456832885742 min_y=1.06869649887085 alive=true
+PHYSICS_RESULT vacuum_cleaner loose overlap_ticks=0 unexpected_release=false max_speed=8.0 max_spin=11.1456565856934 min_y=1.03967940807343 alive=true
+PHYSICS_RESULT vacuum_cleaner drop overlap_ticks=0 unexpected_release=false max_speed=7.47427558898926 max_spin=10.7948703765869 min_y=0.33982661366463 alive=true
+PHYSICS_RESULT vacuum_cleaner throw overlap_ticks=0 unexpected_release=false max_speed=8.9640007019043 max_spin=10.7948703765869 min_y=0.2418574243784 alive=true
+PHYSICS_RESULT frying_pan narrow overlap_ticks=0 unexpected_release=false max_speed=5.45357894897461 max_spin=7.73739910125732 min_y=1.25799012184143 alive=true
+PHYSICS_RESULT frying_pan wall overlap_ticks=0 unexpected_release=false max_speed=7.99999952316284 max_spin=11.290433883667 min_y=1.25799012184143 alive=true
+PHYSICS_RESULT frying_pan loose overlap_ticks=0 unexpected_release=false max_speed=6.64010000228882 max_spin=8.5 min_y=1.23073256015778 alive=true
+PHYSICS_RESULT frying_pan drop overlap_ticks=0 unexpected_release=false max_speed=7.84090328216553 max_spin=10.9286975860596 min_y=0.04168687015772 alive=true
+PHYSICS_RESULT frying_pan throw overlap_ticks=0 unexpected_release=false max_speed=13.4460010528564 max_spin=10.9286975860596 min_y=0.04794384911656 alive=true
+PASS: physical cart cargo tv
+PASS: physical cart cargo microwave
+PASS: physical cart cargo can
+PASS: physical cart cargo rice_bag
+PASS: physical cart cargo chips
+completed independent rotation physics regression failures=0
+
+=== narrow183brake ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+PHYSICS_RESULT tv narrow overlap_ticks=0 unexpected_release=false max_speed=2.96264696121216 max_spin=7.25389671325684 min_y=1.06132709980011 alive=true initial_depth=0.0 max_depth=0.0
+completed corrected narrow aisle fixture
+
+=== shelfturn183brake ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+SHELF_TURN tv grabbed=true released=false speed=8.0 obstructed_ticks=16 item_position=(12.04776, 0.904942, 15.42724)
+SHELF_TURN microwave grabbed=true released=false speed=8.0 obstructed_ticks=11 item_position=(11.97628, 0.996326, 8.990393)
+SHELF_TURN vacuum_cleaner grabbed=true released=false speed=7.99999952316284 obstructed_ticks=20 item_position=(28.33824, 0.928004, 9.963243)
+SHELF_TURN milk grabbed=true released=false speed=6.44121742248535 obstructed_ticks=0 item_position=(-12.05265, 1.033709, 8.54015)
+completed actual shelf close rotation
+
+=== w183j ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+PHYSICS_RESULT frying_pan narrow overlap_ticks=0 unexpected_release=false max_speed=5.45357894897461 max_spin=7.73739910125732 min_y=1.25799012184143 alive=true initial_depth=0.0 max_depth=0.0
+PHYSICS_RESULT tv narrow overlap_ticks=0 unexpected_release=false max_speed=2.96264696121216 max_spin=7.25389671325684 min_y=1.06132709980011 alive=true initial_depth=0.0 max_depth=0.0
+PHYSICS_RESULT bread narrow overlap_ticks=0 unexpected_release=false max_speed=6.74057769775391 max_spin=10.947606086731 min_y=1.25980937480927 alive=true initial_depth=0.0 max_depth=0.0
+PHYSICS_RESULT rice_bag narrow overlap_ticks=0 unexpected_release=false max_speed=6.9406943321228 max_spin=9.94113826751709 min_y=1.25854933261871 alive=true initial_depth=0.0 max_depth=0.0
+PHYSICS_RESULT microwave narrow overlap_ticks=0 unexpected_release=false max_speed=6.18750238418579 max_spin=7.50281715393066 min_y=1.19111919403076 alive=true initial_depth=0.0 max_depth=0.00009429216385
+PHYSICS_RESULT vacuum_cleaner narrow overlap_ticks=0 unexpected_release=false max_speed=7.57423973083496 max_spin=10.7216424942017 min_y=1.06869459152222 alive=true initial_depth=0.0 max_depth=0.00032883644104
+completed corrected narrow aisle fixture
+
+=== edge_final ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+LIMIT frying_pan wall blocked=0 overlap=0 depth=0.0 speed_after=0.0
+LIMIT frying_pan drop blocked=0 overlap=0 depth=0.0 speed_after=7.84090328216553
+LIMIT frying_pan throw blocked=0 overlap=0 depth=0.0 speed_after=13.4460010528564
+LIMIT frying_pan shelf blocked=13 overlap=0 depth=0.0 speed_after=0.0
+LIMIT frying_pan narrow blocked=233 overlap=0 depth=0.0 speed_after=0.0
+LIMIT tv wall blocked=5 overlap=0 depth=0.0 speed_after=0.0
+LIMIT tv drop blocked=0 overlap=0 depth=0.0 speed_after=6.43934392929077
+LIMIT tv throw blocked=0 overlap=0 depth=0.0 speed_after=6.68329048156738
+LIMIT tv shelf blocked=16 overlap=0 depth=0.0 speed_after=0.0
+LIMIT tv narrow blocked=236 overlap=0 depth=0.0 speed_after=0.0
+LIMIT bread wall blocked=0 overlap=0 depth=0.0 speed_after=0.0
+LIMIT bread drop blocked=0 overlap=0 depth=0.0 speed_after=7.51548862457275
+LIMIT bread throw blocked=0 overlap=0 depth=0.0 speed_after=20.1690006256104
+LIMIT bread shelf blocked=0 overlap=0 depth=0.0 speed_after=0.0
+LIMIT bread narrow blocked=227 overlap=0 depth=0.0 speed_after=0.0
+LIMIT rice_bag wall blocked=0 overlap=0 depth=0.0 speed_after=0.0
+LIMIT rice_bag drop blocked=0 overlap=0 depth=0.0 speed_after=7.71187162399292
+LIMIT rice_bag throw blocked=0 overlap=0 depth=0.0 speed_after=10.0845003128052
+LIMIT rice_bag shelf blocked=0 overlap=0 depth=0.0 speed_after=0.0
+LIMIT rice_bag narrow blocked=230 overlap=0 depth=0.0 speed_after=0.0
+completed clearance
+
+=== near_after ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+LIMIT frying_pan wall_drop blocked=0 overlap=0 depth=0.0 speed_after=7.84090328216553
+LIMIT frying_pan wall_throw blocked=0 overlap=0 depth=0.0 speed_after=13.4460010528564
+LIMIT frying_pan shelf_drop blocked=13 overlap=0 depth=0.0 speed_after=8.30311965942383
+LIMIT frying_pan shelf_throw blocked=13 overlap=0 depth=0.0 speed_after=13.5022449493408
+LIMIT tv wall_drop blocked=0 overlap=0 depth=0.0 speed_after=6.44177198410034
+LIMIT tv wall_throw blocked=0 overlap=0 depth=0.0 speed_after=6.68329048156738
+LIMIT tv shelf_drop blocked=16 overlap=0 depth=0.0 speed_after=6.47463274002075
+LIMIT tv shelf_throw blocked=16 overlap=0 depth=0.0 speed_after=6.32004308700562
+LIMIT bread wall_drop blocked=0 overlap=0 depth=0.0 speed_after=7.51548862457275
+LIMIT bread wall_throw blocked=0 overlap=0 depth=0.0 speed_after=20.1690006256104
+LIMIT bread shelf_drop blocked=0 overlap=0 depth=0.0 speed_after=5.68263578414917
+LIMIT bread shelf_throw blocked=0 overlap=0 depth=0.0 speed_after=20.169002532959
+LIMIT rice_bag wall_drop blocked=0 overlap=0 depth=0.0 speed_after=7.71187162399292
+LIMIT rice_bag wall_throw blocked=0 overlap=0 depth=0.0 speed_after=10.0845003128052
+LIMIT rice_bag shelf_drop blocked=0 overlap=0 depth=0.0 speed_after=6.98407459259033
+LIMIT rice_bag shelf_throw blocked=0 overlap=0 depth=0.0 speed_after=10.1987905502319
+completed clearance

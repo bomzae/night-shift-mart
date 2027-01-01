@@ -4,6 +4,9 @@ extends Node
 signal thrown
 
 @export_range(0.5, 5.0) var grab_distance: float = 2.8
+const TRACK_ACCELERATION := 140.0
+const TRACK_GAIN := 42.0
+const CARRY_FOLD_RATE := 4.4
 const STRONG_FONT: Font = preload("res://assets/fonts/Pretendard-SemiBold.otf")
 @export_range(0.8, 3.0) var hold_distance: float = 1.7
 @export var hold_strength: float = 12.0
@@ -63,6 +66,17 @@ var _hold_goal: Vector3
 var _extraction: StockShelf
 var _active_hold_distance: float = 0.0
 var _last_hold_position: Vector3
+
+# An acquired package moves along a bounded horizontal arc. Keep camera
+# aiming independent. Extraction, shelf placement and throw prep use their
+# original spring, aim line and obstruction checks.
+var carry_forward := Vector3.ZERO
+var _turn_speed := 0.0
+var _previous_look := Vector3.ZERO
+var _was_crouched := false
+var _rapid_turn := false
+var _pull_clear := false
+var _carry_fold := 0.0
 
 
 func _ready() -> void:
@@ -299,6 +313,7 @@ func throw_held(charge: float) -> void:
 		return
 	var object := held_object
 	held_object = null
+	_reset_hold_tracking()
 	cancel_charge()
 	thrown.emit()
 	if object is ShoppingCart:
@@ -345,8 +360,12 @@ func _notification(what: int) -> void:
 func _reset_hold_tracking() -> void:
 	placement_intent = null
 	placement_shelf = null
+	if is_instance_valid(_tracked_hold) and _tracked_hold is GrabbableBody:
+		_end_package_tracking(_tracked_hold)
 	_tracked_hold = null
+	carry_forward = Vector3.ZERO
 	_extraction = null
+	_pull_clear = false
 	break_timer = 0.0
 	_stalled_timer = 0.0
 	hold_obstructed = false
@@ -369,11 +388,67 @@ func _update_hold_safety(delta: float) -> void:
 		drop_held()
 
 
+func _end_package_tracking(body: GrabbableBody) -> void:
+	if carry_forward.is_zero_approx(): return
+	carry_forward = Vector3.ZERO
+	body.follow_strength = hold_strength
+	body.max_carry_acceleration = max_carry_acceleration
+
+
+func _track_package(body: GrabbableBody, delta: float) -> void:
+	var look := -camera.global_basis.z
+	var last := _previous_look
+	var was_crouched := _was_crouched
+	_previous_look = look
+	var forward := look.slide(Vector3.UP).normalized()
+	var yaw := last.slide(Vector3.UP).normalized().signed_angle_to(forward, Vector3.UP)
+	_rapid_turn = absf(yaw) > 3.0 * delta
+	if _rapid_turn and _extraction and body.definition and not body.definition.legacy:
+		_pull_clear = true
+	_was_crouched = player.crouched
+	if not body.definition or body.definition.legacy or is_charging or _extraction or placement_intent:
+		_end_package_tracking(body)
+		return
+	if carry_forward.is_zero_approx():
+		# A stationary pickup must keep its original spring and launch point.
+		var moving := player.is_physics_processing() and player.get_real_velocity().length_squared() > .01
+		if not _pull_clear and not moving and last.is_equal_approx(look) and was_crouched == player.crouched: return
+		# Finish the normal grab before switching to close control. Compare
+		# with the last carry goal, not a far point on the new camera ray.
+		var offset := desired_hold_position - body.global_position
+		if offset.length() > .12 and moving:
+			offset -= player.get_real_velocity().limit_length(max_carry_speed) / maxf(1, hold_strength)
+		if offset.length() > .12:
+			var near := (body.global_position - player.global_position).slide(Vector3.UP).length()
+			if not _pull_clear or absf(near - body.definition.size.z * .5 - .53) > .14: return
+		carry_forward = (body.global_position - player.global_position).slide(Vector3.UP).normalized()
+		if carry_forward.is_zero_approx(): return
+		_pull_clear = false
+		_turn_speed = 0.0
+		_carry_fold = float(was_crouched)
+		body.max_carry_acceleration = TRACK_ACCELERATION
+	body.follow_strength = TRACK_GAIN
+	_carry_fold = move_toward(_carry_fold, float(player.crouched), delta * CARRY_FOLD_RATE)
+	# Reserve enough of the existing speed cap to follow the outside of
+	# the arc instead of cutting through the carrier on fast reversals.
+	var radius := .53 + body.definition.size.z * .5 + .25 * _carry_fold
+	var rate := lerpf(11.0, 9.4, clampf(body.mass / 10.0, 0.0, 1.0))
+	rate = minf(rate, .94 * max_carry_speed / radius)
+	var angle := carry_forward.signed_angle_to(forward, Vector3.UP)
+	var yaw_rate := yaw / maxf(.001, delta)
+	# Bound the input lead to cover the follower response and the next physics step.
+	var lead := clampf(.066 * yaw_rate, -1.48, 1.48)
+	var speed := clampf((angle + lead) * 18.0, -rate, rate)
+	_turn_speed = move_toward(_turn_speed, speed, delta * 215.0)
+	carry_forward = carry_forward.rotated(Vector3.UP, _turn_speed * delta).normalized()
+
+
 # The interaction ray still reaches 2.8 m. Only the free-carry destination
 # changes. Shelf insertion is solved independently from the camera ray below.
 func _carry_goal(body: GrabbableBody, delta: float) -> Vector3:
 	var forward := -camera.global_basis.z
-	var flat := forward.slide(Vector3.UP).normalized()
+	var tracking := not carry_forward.is_zero_approx()
+	var flat := carry_forward if tracking else forward.slide(Vector3.UP).normalized()
 	var right := camera.global_basis.x
 	var mesh := body.get_node_or_null("Mesh") as MeshInstance3D
 	var depth := body.carry_radius
@@ -388,6 +463,10 @@ func _carry_goal(body: GrabbableBody, delta: float) -> Vector3:
 			half_height = half.y
 		elif mesh.mesh is CylinderMesh:
 			depth = half.x*Vector2(axis.x,axis.z).length()+half.y*absf(axis.y)
+	if tracking:
+		# Use the final facing depth while turning. The conservative probe and
+		# the second sweep still use the current, rotated collision shape.
+		depth = body.definition.size.z*.5
 	var reach := depth+.530 - .11*maxf(0,forward.y)
 	var rise := minf(1.245,1.426-half_height) + forward.y*.47
 	var lateral := 0.0
@@ -405,7 +484,11 @@ func _carry_goal(body: GrabbableBody, delta: float) -> Vector3:
 	elif body is FireExtinguisher:
 		reach = .637
 		rise = 1.093+forward.y*.48
-	if player.crouched:
+	if tracking:
+		var compact: bool = mesh and mesh.mesh is BoxMesh and mesh.get_aabb().size.length() <= .8
+		reach += (.197 if compact else .25) * _carry_fold
+		rise = lerpf(rise, maxf(half_height+.025,.42+forward.y*.4), _carry_fold)
+	elif player.crouched:
 		# The bent torso moves the shoulders forward. Leave extra room
 		# between the near face of a broad appliance and the folded arms.
 		reach += .30
@@ -416,18 +499,22 @@ func _carry_goal(body: GrabbableBody, delta: float) -> Vector3:
 		rise = maxf(half_height+.025,.42+forward.y*.4)
 	if body.definition and not body.definition.legacy and not is_charging:
 		# Stay inside the same rigid arms at full pitch and in a deep fold.
-		if player.crouched:
-			reach -= .05
-		else:
+		if player.crouched and not tracking: reach -= .05
+		if not player.crouched:
 			# During a turn the box's outside corner briefly overstates
 			# the depth it will present when the damped follower gets there.
-			if mesh and mesh.mesh is BoxMesh and not _extraction and not placement_intent:
+			if not tracking and mesh and mesh.mesh is BoxMesh and not _extraction and not placement_intent:
 				reach -= clampf(depth - mesh.get_aabb().size.z*.5,0,.18)
 			var high_aim := maxf(0, forward.y - .28)
 			rise -= (.20 if half_height < .09 else .13) * high_aim
 			# Leave room for the folded wrist on a broad face at low aim.
 			if body.definition.size.x >= .5 and mesh and mesh.mesh is BoxMesh:
 				reach += .062 * maxf(0, -forward.y - .28)
+	if tracking and not player.crouched and forward.y < 0.0:
+		# Unpitch a downward carry slightly through tight turns, so a
+		# broad corner clears the lip before lowering again.
+		var turning := smoothstep(1.0, 5.0, absf(_turn_speed))
+		rise = lerpf(rise, maxf(rise, .73 + half_height), turning)
 	var target := player.global_position+flat*reach+right*lateral+Vector3.UP*rise
 	# Wind up on the original launch line. Preserve the impulse and use
 	# exactly the same continuous, collision-limited follower as carrying.
@@ -436,7 +523,7 @@ func _carry_goal(body: GrabbableBody, delta: float) -> Vector3:
 	# Counter the follower's lag on a walking or jumping carrier. The target
 	# still passes through both obstruction sweeps and the existing speed cap.
 	if player.is_physics_processing():
-		target += player.get_real_velocity().limit_length(max_carry_speed) * (delta + 1.0/maxf(1,hold_strength))
+		target += player.get_real_velocity().limit_length(max_carry_speed) * (delta + 1.0/maxf(1, body.follow_strength))
 	return target
 
 
@@ -447,6 +534,9 @@ func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 	if _tracked_hold != held_object:
 		_reset_hold_tracking()
 		_tracked_hold = held_object
+		_rapid_turn = false
+		_previous_look = -camera.global_basis.z
+		_was_crouched = player.crouched
 		if held_object is GrabbableBody and held_object.product_type != &"":
 			for shelf: StockShelf in get_tree().get_nodes_in_group("stock_shelves"):
 				var local := shelf.to_local(held_object.global_position)
@@ -457,11 +547,14 @@ func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 		_hold_goal = held_object.global_position
 		_last_hold_position = held_object.global_position
 		_active_hold_distance = hold_distance
+	elif held_object is GrabbableBody:
+		_track_package(held_object, delta)
 	var origin := camera.global_position
 	var forward := -camera.global_basis.z
-	desired_hold_position = origin + forward * hold_distance
 	if held_object is GrabbableBody:
-		desired_hold_position = _carry_goal(held_object,delta)
+		desired_hold_position = _carry_goal(held_object, delta)
+	else:
+		desired_hold_position = origin + forward * hold_distance
 	var distance := origin.distance_to(desired_hold_position)
 	var sweep_direction := origin.direction_to(desired_hold_position)
 	hold_obstructed = false
@@ -471,9 +564,9 @@ func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 	query.shape = _probe
 	query.margin = hold_obstruction_margin
 	query.transform = Transform3D(Basis.IDENTITY, origin)
-	# At knee height, an appliance's bounding sphere can hit the floor
-	# long before its box. Sweep its real oriented box in that case.
-	if player.crouched and held_object is GrabbableBody and held_object.product_type != &"":
+	# A broad appliance's sphere can hit the floor or a side wall
+	# before its box. Use its real box in a low stance or on the arc.
+	if (player.crouched or not carry_forward.is_zero_approx()) and held_object is GrabbableBody and held_object.product_type != &"":
 		var solid := held_object.get_node_or_null("CollisionShape3D") as CollisionShape3D
 		if solid and solid.shape is BoxShape3D:
 			query.shape = solid.shape
@@ -495,8 +588,17 @@ func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 		var sweep := space.cast_motion(query)
 		available = maxf(0, distance * sweep[0] - hold_obstruction_margin)
 		hold_obstructed = sweep[0] < 1.0
-	_active_hold_distance = minf(available, move_toward(_active_hold_distance, available, hold_distance_return_speed * delta))
-	var destination := origin + sweep_direction * _active_hold_distance
+	# A yaw change can put the entire grip beyond a side wall. Keep
+	# turning up to the last reachable bearing. Both sweeps still apply.
+	var stop_turn := hold_obstructed and not carry_forward.is_zero_approx() \
+			and absf(_turn_speed) > .001 and player.get_real_velocity().length_squared() < .01
+	if stop_turn:
+		carry_forward = carry_forward.rotated(Vector3.UP, -_turn_speed * delta).normalized()
+		_turn_speed = 0.0
+	else:
+		_active_hold_distance = minf(available, move_toward(_active_hold_distance, available, hold_distance_return_speed * delta))
+	var destination := _hold_goal if stop_turn else origin + sweep_direction * _active_hold_distance
+	if stop_turn: destination.y = maxf(destination.y, desired_hold_position.y)
 	placement_shelf = null
 	placement_intent = null
 	if held_object is GrabbableBody and held_object.product_type != &"" and not is_charging:
@@ -508,8 +610,14 @@ func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 			if not region.is_empty() and region.distance<nearest:
 				nearest = region.distance
 				intended = shelf
+		# Passing across a shelf at speed is not a request to insert the
+		# package. Resume normal aiming immediately as the look slows.
+		if _rapid_turn and (not carry_forward.is_zero_approx() or _pull_clear):
+			intended = null
 		if intended != null:
+			_pull_clear = false
 			placement_intent = intended
+			_end_package_tracking(held_object)
 			alignment = intended.placement_point(camera.global_position,forward,held_object,grab_distance)
 			if not alignment.is_empty():
 				placement_shelf = intended
@@ -521,7 +629,18 @@ func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 			var front := .2 if _extraction.tier_height>0 else .7
 			if absf(local.x)>1.4 or local.z > front+held_object.carry_radius:
 				_extraction = null
-			elif intended == null:
+			elif intended == null and _pull_clear:
+				# Pull a turning pickup towards the aisle before sweeping
+				# its long edge sideways through the opening.
+				var axis := _extraction.global_basis.z
+				var y := destination.y
+				var depth: float = held_object.definition.size.z * .5
+				destination = player.global_position - axis * (.50 + depth)
+				destination.y = y
+				if (held_object.global_position - destination).slide(Vector3.UP).length() < .10:
+					_extraction = null
+					desired_hold_position = destination
+			if _extraction and intended == null:
 				destination.y = held_object.global_position.y if _extraction.tier_height>0 else destination.y
 		if intended and alignment.is_empty():
 			destination.y = maxf(destination.y,minf(camera.global_position.y,intended.global_position.y+intended.tier_height+.86))
@@ -555,11 +674,22 @@ func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 		placement_shelf = null
 		hold_obstructed = true
 		candidate = held_object.global_position + query.motion * safe_fraction
+	if not carry_forward.is_zero_approx():
+		# A clear target alone says nothing about momentum across the aisle.
+		# Allow for the target update and integration, then the braking distance.
+		var velocity := held_object.linear_velocity
+		if not hold_obstructed and velocity.length_squared() > 1.0:
+			query.transform = Transform3D(Basis.IDENTITY, held_object.global_position)
+			query.shape = _probe
+			query.motion = velocity * (2.0 * delta + .5 * velocity.length() / TRACK_ACCELERATION)
+			hold_obstructed = space.cast_motion(query)[0] < 1.0
+		if hold_obstructed:
+			held_object.follow_strength = hold_strength
 	_hold_goal = candidate
 	safe_hold_position = candidate
 	held_object.hold_target = candidate
 	if held_object is GrabbableBody and held_object.definition and not held_object.definition.legacy \
-			and not is_charging and not hold_obstructed and not placement_intent and not _extraction:
+			and not is_charging and not hold_obstructed and not placement_intent and not _extraction and not _pull_clear:
 		_turn_package(held_object, query, delta)
 
 
@@ -567,13 +697,15 @@ func _turn_package(body: GrabbableBody, query: PhysicsShapeQueryParameters3D, de
 	# Let the actual rigid package follow yaw. A stationary world-space box
 	# otherwise presents a far corner to one hand after a turn.
 	if body.definition.shape_kind == 2: return
-	var back := camera.global_basis.z.slide(Vector3.UP).normalized()
+	var tracking := not carry_forward.is_zero_approx()
+	var back := -carry_forward if tracking else camera.global_basis.z.slide(Vector3.UP).normalized()
 	if back.is_zero_approx(): return
 	var goal := Basis(Vector3.UP.cross(back), Vector3.UP, back)
 	var turn := (goal * body.global_basis.inverse()).get_rotation_quaternion()
 	if turn.w < 0: turn = -turn
 	if turn.get_angle() < .001: return
-	var spin := (turn.get_axis() * turn.get_angle() * 16.0).limit_length(8.5)
+	var gain := 28.0 if tracking else 16.0
+	var spin := (turn.get_axis() * turn.get_angle() * gain).limit_length(12.5 if tracking else 8.5)
 	# Never drive a corner into scenery. Retain physical lag, damping and
 	# collision response, including when an item is first lifted off the floor.
 	var solid := body.get_node("CollisionShape3D") as CollisionShape3D

@@ -1,0 +1,61 @@
+=== returns183brake ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+RETURN_RESULT can rear=false grab=true preview=true stock=true reason=valid position=(0.308362, 0.79925, 0.490022)
+RETURN_RESULT can rear=true grab=true preview=true stock=true reason=valid position=(0.312184, 0.79925, -0.39717)
+RETURN_RESULT bread rear=false grab=true preview=true stock=true reason=valid position=(0.312505, 0.758295, 0.541597)
+RETURN_RESULT bread rear=true grab=true preview=true stock=true reason=valid position=(0.312499, 0.759227, -0.401359)
+RETURN_RESULT milk rear=false grab=true preview=true stock=true reason=valid position=(0.309551, 0.765092, 0.488068)
+RETURN_RESULT milk rear=true grab=true preview=true stock=true reason=valid position=(0.309817, 0.765009, -0.381884)
+RETURN_RESULT glass_drink rear=false grab=true preview=true stock=true reason=valid position=(0.307908, 0.864824, 0.557231)
+RETURN_RESULT glass_drink rear=true grab=true preview=true stock=true reason=valid position=(0.312602, 0.864824, -0.396473)
+RETURN_RESULT detergent rear=false grab=true preview=true stock=true reason=valid position=(-0.000727, 0.898867, 0.511375)
+RETURN_RESULT detergent rear=true grab=true preview=true stock=true reason=valid position=(0.0, 0.898508, -0.401624)
+RETURN_RESULT watermelon rear=false grab=true preview=true stock=true reason=valid position=(-0.000095, 0.920624, 0.372737)
+RETURN_RESULT watermelon rear=true grab=true preview=true stock=true reason=valid position=(-0.000002, 0.920487, -0.322857)
+RETURN_RESULT frying_pan rear=false grab=true preview=true stock=true reason=valid position=(0.624996, 0.708363, 0.421504)
+RETURN_RESULT frying_pan rear=true grab=true preview=true stock=true reason=valid position=(0.624878, 0.703865, -0.369941)
+RETURN_RESULT microwave rear=false grab=true preview=true stock=true reason=valid position=(-0.833331, 0.898397, 0.436563)
+RETURN_RESULT microwave rear=true grab=true preview=true stock=true reason=valid position=(-0.83337, 0.898406, -0.34275)
+RETURN_RESULT tv rear=false grab=true preview=true stock=true reason=valid position=(-0.624989, 1.023405, 0.444103)
+RETURN_RESULT tv rear=true grab=true preview=true stock=true reason=valid position=(-0.625, 1.023416, -0.384328)
+RETURN_RESULT chips rear=false grab=true preview=true stock=true reason=valid position=(0.3125, 1.748483, 0.081442)
+RETURN_RESULT chips rear=true grab=true preview=true stock=true reason=valid position=(0.31277, 1.749563, -0.397893)
+RETURN_RESULT instant_noodles rear=false grab=true preview=true stock=true reason=valid position=(0.312495, 1.288354, 0.036525)
+RETURN_RESULT instant_noodles rear=true grab=true preview=true stock=true reason=valid position=(0.312495, 1.288412, -0.398611)
+RETURN_RESULT cereal rear=false grab=true preview=true stock=true reason=valid position=(0.312463, 1.499166, 0.061604)
+RETURN_RESULT cereal rear=true grab=true preview=true stock=true reason=valid position=(0.31259, 1.499379, -0.398408)
+RETURN_RESULT juice rear=false grab=true preview=true stock=true reason=valid position=(0.312549, 1.488406, 0.041602)
+RETURN_RESULT juice rear=true grab=true preview=true stock=true reason=valid position=(0.312554, 1.489039, -0.397649)
+RETURN_RESULT cooking_oil rear=false grab=true preview=true stock=true reason=valid position=(0.312492, 0.849096, 0.536346)
+RETURN_RESULT cooking_oil rear=true grab=true preview=true stock=true reason=valid position=(0.313953, 0.847165, -0.406056)
+RETURN_RESULT shampoo rear=false grab=true preview=true stock=true reason=valid position=(0.312508, 0.823782, 0.561503)
+RETURN_RESULT shampoo rear=true grab=true preview=true stock=true reason=valid position=(0.3125, 0.824073, -0.401533)
+RETURN_RESULT toilet_paper rear=false grab=true preview=true stock=true reason=valid position=(0.624992, 0.873394, 0.461443)
+RETURN_RESULT toilet_paper rear=true grab=true preview=true stock=true reason=valid position=(0.624992, 0.874086, -0.401394)
+RETURN_RESULT rice_bag rear=false grab=true preview=true stock=true reason=valid position=(0.625008, 0.798364, 0.461498)
+RETURN_RESULT rice_bag rear=true grab=true preview=true stock=true reason=valid position=(0.625011, 0.798432, -0.40151)
+RETURN_RESULT vacuum_cleaner rear=false grab=true preview=true stock=true reason=valid position=(0.624994, 1.023402, 0.364403)
+RETURN_RESULT vacuum_cleaner rear=true grab=true preview=true stock=true reason=valid position=(0.624952, 1.023412, -0.312188)
+completed controlled return audit
+
+=== round183brake ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+RETURN_RESULT trial=0 watermelon rear=false grab=true preview=true stock=true reason=valid position=(-0.000095, 0.920624, 0.372737)
+EXTERNAL_KICK trial=0 stock=false height=0.27000004053116 frozen=false
+RETURN_RESULT trial=1 watermelon rear=true grab=true preview=true stock=true reason=valid position=(-0.000002, 0.920514, -0.307777)
+EXTERNAL_KICK trial=1 stock=false height=0.27424466609955 frozen=false
+RETURN_RESULT trial=2 watermelon rear=false grab=true preview=true stock=true reason=valid position=(0.959913, 0.920606, 0.37205)
+EXTERNAL_KICK trial=2 stock=false height=0.27702307701111 frozen=false
+RETURN_RESULT trial=3 watermelon rear=false grab=true preview=true stock=true reason=valid position=(-0.000095, 0.920624, 0.372737)
+EXTERNAL_KICK trial=3 stock=false height=0.27000004053116 frozen=false
+RETURN_RESULT trial=4 watermelon rear=true grab=true preview=true stock=true reason=valid position=(-0.000002, 0.920514, -0.307777)
+EXTERNAL_KICK trial=4 stock=false height=0.27424937486649 frozen=false
+RETURN_RESULT trial=5 watermelon rear=false grab=true preview=true stock=true reason=valid position=(0.959913, 0.920606, 0.37205)
+EXTERNAL_KICK trial=5 stock=false height=0.27703511714935 frozen=false
+RETURN_RESULT trial=6 watermelon rear=false grab=true preview=true stock=true reason=valid position=(-0.000095, 0.920624, 0.372737)
+EXTERNAL_KICK trial=6 stock=false height=0.26999986171722 frozen=false
+RETURN_RESULT trial=7 watermelon rear=true grab=true preview=true stock=true reason=valid position=(-0.000002, 0.920514, -0.307777)
+EXTERNAL_KICK trial=7 stock=false height=0.27424311637878 frozen=false
+RETURN_RESULT trial=8 watermelon rear=false grab=true preview=true stock=true reason=valid position=(0.959913, 0.920606, 0.37205)
+EXTERNAL_KICK trial=8 stock=false height=0.27703511714935 frozen=false
+completed independent immediate watermelon returns

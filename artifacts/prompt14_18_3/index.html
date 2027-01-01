@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>상품 파지 비교 · 14.18.3</title>
+<style>
+*{box-sizing:border-box}body{background:#101a2b;color:#e9eff8;margin:0;font:16px/1.55 system-ui,'Malgun Gothic',sans-serif}
+main{max-width:1110px;padding:24px 16px 64px;margin:auto}h1{font-size:clamp(20px,3.4vw,32px);margin:0}h2{font-size:21px;margin:24px 0 8px}
+p{margin:8px 0 16px;color:#beccdf}b{color:#ffbe75}a,strong{color:#6fe0c9}a{display:inline-block;text-underline-offset:4px;margin-right:14px}
+button,select{padding:8px 13px;background:#233653;color:#f2f6fc;font:inherit;font-size:14px;font-weight:600;border-radius:7px;border:1px solid #3d5578;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#6fe0c9;color:#0c2232}nav,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+video{display:block;width:100%;aspect-ratio:16/9;background:#0b1020}output{font-variant-numeric:tabular-nums;color:#b7ccdf;font-size:14px;margin-left:auto}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#18283f}th,td{padding:10px 12px;border-bottom:1px solid #304566}th:first-child{text-align:left}small{color:#adc4dc}img{display:block;width:100%;max-width:876px;margin:12px auto}
+</style>
+<main><small>NIGHT SHIFT MART　/　QA-14182-GRIP-001　/　60 Hz</small>
+<h1>동작 중 상품 파지 비교</h1>
+<p>위는 <b>수정 전</b>, 아래는 <strong>수정 후</strong>입니다. 왼쪽은 1인칭, 오른쪽은 같은 틱의 외부 카메라입니다. 수치는 외부 장갑 양손 중 큰 값입니다.</p>
+<nav id="switches" aria-label="상품"></nav>
+<video id="film" preload="metadata" muted controls playsinline aria-label="Main 파지 비교 영상"></video>
+<div class="tools"><select id="jump" aria-label="동작 선택"></select><button id="gap">수정 전 최대 분리</button><button id="inside">수정 전 최대 관통</button><button id="stop">TV 급정지</button>
+<button id="prev" aria-label="이전 프레임">−1틱</button><button id="next" aria-label="다음 프레임">+1틱</button><output id="pos"></output></div>
+<a id="large">최대 프레임 확대</a><a id="clip">원본 MP4</a><a href="comparison/peaks.png">네 상품 한눈에 보기</a>
+<h2>자유 운반 40조건 · 3,600틱</h2>
+<div style="overflow:auto"><table><thead><tr><th>상품</th><th>최대 분리 (mm)</th><th>25mm 초과 (초)</th><th>최대 관통 (mm)</th><th>25mm 초과 (초)</th></tr></thead><tbody>
+<tr><th>프라이팬</th><td>250.479 → <strong>2.005</strong></td><td>0.2167 → <strong>0.0</strong></td><td>37.525 → <strong>0.0</strong></td><td>0.0833 → <strong>0.0</strong></td></tr>
+<tr><th>TV</th><td>240.173 → <strong>2.004</strong></td><td>0.3667 → <strong>0.0</strong></td><td>112.496 → <strong>0.0</strong></td><td>0.5 → <strong>0.0</strong></td></tr>
+<tr><th>빵</th><td>195.002 → <strong>1.984</strong></td><td>0.1667 → <strong>0.0</strong></td><td>103.723 → <strong>1.892</strong></td><td>0.1833 → <strong>0.0</strong></td></tr>
+<tr><th>쌀</th><td>204.566 → <strong>1.985</strong></td><td>0.1833 → <strong>0.0</strong></td><td>127.541 → <strong>0.0</strong></td><td>0.8167 → <strong>0.0</strong></td></tr>
+</tbody></table></div>
+<p>각 시간은 해당 기준을 연속으로 넘긴 최장 구간입니다. 최대 거리와 같은 동작에서 발생하지 않을 수 있습니다. 영상은 독립 QA의 9개 동작이며 표에는 일반 135° 회전도 포함합니다.</p>
+<p>좌우 반전에서는 상품이 순간적으로 1인칭 시야를 벗어납니다. 매대에서 회수할 때 손이 닿기 전까지 최대 17틱이 걸린 구간은 장애물 측정표에 별도로 남겼습니다.</p>
+<a href="qa/comparison.csv">동작별 측정표</a><a href="qa/obstacles.csv">장애물·놓기·투척</a><a href="qa/settled_results.csv">안정 자세</a><a href="qa/regression.csv">회귀 검사</a><a href="qa/issues.txt">실패와 재검사</a>
+<img src="comparison/peaks.png" loading="lazy" alt="독립 QA의 최대 분리와 관통 장면 비교">
+</main>
+<script>
+const items={"tv": {"name": "TV", "gap": 283, "inside": 327}, "frying_pan": {"name": "프라이팬", "gap": 548, "inside": 302}, "rice_bag": {"name": "쌀", "gap": 548, "inside": 294}, "bread": {"name": "빵", "gap": 548, "inside": 299}}, stages=["일반 회전 90°", "급회전 90°", "급회전 135°", "좌우 반전", "이동 중 회전", "점프", "웅크리기 후 점프", "이동·점프·급정지", "상하 조준"], get=id=>document.getElementById(id)
+const movie=get('film'), selector=get('jump')
+let active
+function seek(frame){
+  movie.pause()
+  movie.currentTime=(Math.max(0,Math.min(809,frame))+.45)/60
+}
+function change(key){
+  active=items[key]
+  movie.src='animation/'+key+'.mp4'
+  get('large').href='comparison/'+key+'_peaks.png'
+  get('clip').href=movie.src
+  get('stop').hidden=key!=='tv'
+  for(const btn of get('switches').children)btn.setAttribute('aria-pressed',btn.value===key)
+  selector.value=0
+}
+for(const [key,item] of Object.entries(items)){
+  const btn=document.createElement('button')
+  btn.textContent=item.name
+  btn.value=key
+  btn.onclick=()=>change(key)
+  get('switches').append(btn)
+}
+stages.forEach((s,i)=>selector.add(new Option(s,i)))
+selector.onchange=()=>seek(Number(selector.value)*90)
+for(const kind of ['gap','inside'])get(kind).onclick=()=>seek(active[kind])
+get('stop').onclick=()=>seek(7*90+27)
+const current=()=>Math.min(809,Math.floor(movie.currentTime*60))
+get('prev').onclick=()=>seek(current()-1)
+get('next').onclick=()=>seek(current()+1)
+movie.ontimeupdate=()=>{
+  const frame=current(), stage=Math.floor(frame/90)
+  selector.value=stage
+  get('pos').textContent=stages[stage]+' · '+(frame%90)+'틱'
+}
+change('tv')
+</script></html>

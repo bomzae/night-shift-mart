@@ -63,6 +63,21 @@ func _on_throw() -> void:
 
 func _physics_process(delta: float) -> void:
 	var kd: KnockdownState = actor.knockdown
+	# The carrier faces the load, even on a look reversal. Do not rotate
+	# the physics body or camera to catch up with the employee's shoulders.
+	var tracking: bool = use.held_object is GrabbableBody and use.held_object.definition != null \
+			and not use.held_object.definition.legacy and not use.is_charging and _reach >= 1.0
+	var load_offset := Vector3.ZERO
+	var bearing := 0.0
+	hands.grip_right = Vector3.ZERO
+	if tracking:
+		load_offset = use.held_object.global_position - actor.global_position
+		hands.grip_right = load_offset.cross(Vector3.UP).normalized()
+		var local := actor.global_basis.inverse() * load_offset
+		bearing = atan2(-local.x, -local.z)
+	if not tracking and not kd.active() and not is_instance_valid(use.held_object):
+		bearing = move_toward(rotation.y, 0.0, 14.0 * delta)
+	rotation.y = bearing
 	if kd.active():
 		_fallen(kd)
 		return
@@ -78,7 +93,12 @@ func _physics_process(delta: float) -> void:
 	_impact = maxf(0,_impact-delta)
 	# The rigid prop takes longer than an empty hand to descend from high aim.
 	var carrying: bool = use.held_object is GrabbableBody and use.held_object.definition != null
-	_crouch = move_toward(_crouch,1.0 if actor.crouched else 0.0,delta*(4.4 if carrying else 7.0))
+	var fold_step: float = delta * (use.CARRY_FOLD_RATE if carrying else 7.0)
+	var fold_target := float(actor.crouched)
+	if tracking and not actor.crouched:
+		# Let the rigid package catch the rising torso during crouch -> jump.
+		fold_target = minf(_crouch, 1.0 - smoothstep(.12, .84, load_offset.y))
+	_crouch = move_toward(_crouch, fold_target, fold_step)
 	var travel := (actor.get_position_delta()-actor.get_platform_velocity()*delta).slide(Vector3.UP)
 	_speed = minf(actor.move_speed,travel.length()/delta) if actor.is_physics_processing() else 0.0
 	var run := smoothstep(2.35,4.75,_speed)*(1-_crouch)
@@ -107,12 +127,25 @@ func _physics_process(delta: float) -> void:
 			pelvis.position.z += (.224+lean+.19*_crouch)*_reach
 	if held is FireExtinguisher and held.spraying:
 		pitch -= .025
+	if tracking:
+		# Ease the shoulders back when braking, or while a low load catches
+		# up vertically. Leave the rigid wrists and shoulder limits intact.
+		var half: Vector3 = held.definition.size * .5
+		var height := minf(1.245, 1.426 - half.y)
+		var radius := load_offset.slide(Vector3.UP).length()
+		var clearance := .502 + half.z - .11 * maxf(0.0, -use.camera.global_basis.z.y)
+		var braking := clampf((clearance - radius) * 1.75, 0.0, .095)
+		pitch -= (braking + .115 * smoothstep(.01, .17, height - load_offset.y)) * (1.0 - _crouch)
 	var fold := lerpf(pitch,.92 if held is ShoppingCart else 1.34,_crouch)
+	if tracking and not actor.crouched:
+		# A shallow package sits closer during the middle of an unfold.
+		var compact := 1.0 - smoothstep(.1, .28, held.definition.size.z * .5)
+		fold -= .18 * compact * sin(PI * _crouch)
 	torso.rotation.y += -.52*_swing
 	torso.rotation.x = fold
 	torso.position.y = 0
 	face.rotation.x += -.65*pitch - .82*_crouch - actor.head.rotation.x*.28
-	face.rotation.y += .38*_swing
+	face.rotation.y += .38*_swing - clampf(bearing*.5,-.5,.5)
 	face.position.z = .125*_crouch
 	_arms_pose(delta, run, fold)
 
@@ -182,7 +215,7 @@ func _arms_pose(delta: float, run: float, fold: float) -> void:
 		var pose := Basis(Vector3.BACK,.31*sign_x*_crouch)*Basis(Vector3.RIGHT,pitch)
 		if _air: pose = Basis(Vector3.BACK,.53*sign_x)*pose
 		if holding:
-			var target := StaffHands._contact(item,-sign_x,use.camera.global_basis)
+			var target := hands.contact_point(item,-sign_x,use.camera.global_basis)
 			var line := torso.to_local(target)-arm.position
 			var aim := line.normalized()
 			# A small scapular shift takes up residual reach. The arm stays rigid.
@@ -255,7 +288,7 @@ func _fit_package(i: int, art: MeshInstance3D) -> void:
 	var axis := glove * _mitts[i].get_aabb().get_center()
 	axis.y *= .45
 	if art.get_aabb().size.length() > .8:
-		axis = art.global_basis.inverse() * actor.global_basis.z
+		axis = art.global_basis.inverse() * global_basis.z
 	axis = axis.normalized()
 	var gap := INF
 	for vertex in _samples[i]:
