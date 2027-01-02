@@ -191,9 +191,12 @@ func _physics_process(delta: float) -> void:
 		if global_position.distance_to(target) < 0.35:
 			_shopping_left -= delta
 		if _shopping_left <= 0:
-			if not manager.pickup_from_shelf(self, shopping_shelf, shopping_types[visited_types.size()]):
+			var requested := shopping_types[visited_types.size()]
+			if not manager.pickup_from_shelf(self, shopping_shelf, requested):
 				return
-			visited_types.append(shopping_types[visited_types.size()])
+			# One line of the order may require visits to multiple shelves.
+			if not goods.any(func(item: GrabbableBody) -> bool: return item.product_type == requested):
+				visited_types.append(requested)
 			_leaving_shelf = shopping_shelf
 			shopping_shelf = null
 			# Keep the point occupied until physically clear of its approach.

@@ -1,0 +1,242 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PASS: CanShelf can back=false falls out before recovery
+PASS: CanShelf can back=false starter Grab
+PASS: CanShelf can back=false extraction
+INSERT CanShelf can back=false valid=true extracted=5.62051630020142 reason=valid local=(0.310721, 0.836794, 0.503698) goal=(0.310651, 0.837098, 0.494391) rot=(-0.61102, 13.66888, 0.251829)
+PASS: CanShelf can back=false valid preview
+REST CanShelf can back=false (0.309075, 0.79925, 0.49125) stock=true v=(-0.041434, -0.029594, -0.003124) w=(-0.019476, 0.000012, 0.258158) rot=(-0.078215, 13.70155, 0.232626)
+PASS: CanShelf can back=false settled depth
+PASS: CanShelf can back=true falls out before recovery
+PASS: CanShelf can back=true starter Grab
+PASS: CanShelf can back=true extraction
+INSERT CanShelf can back=true valid=true extracted=5.62204599380493 reason=valid local=(0.309076, 0.837076, -0.388356) goal=(0.309075, 0.837077, -0.38) rot=(-0.687921, -19.09928, 0.167165)
+PASS: CanShelf can back=true valid preview
+REST CanShelf can back=true (0.309766, 0.799262, -0.369354) stock=true v=(-0.041647, -0.029282, -0.002598) w=(-0.016562, 0.000417, 0.259598) rot=(0.056619, -19.13683, 0.239489)
+PASS: CanShelf can back=true settled depth
+PASS: physical carry can
+PASS: launch and damage can
+AUTO STOCK COMPLETE: 131 products
+PASS: BreadShelf bread back=false falls out before recovery
+PASS: BreadShelf bread back=false starter Grab
+PASS: BreadShelf bread back=false extraction
+INSERT BreadShelf bread back=false valid=true extracted=4.04518604278564 reason=valid local=(0.312422, 0.784681, 0.508657) goal=(0.312498, 0.785, 0.499194) rot=(0.000001, -101.0794, -0.000004)
+PASS: BreadShelf bread back=false valid preview
+REST BreadShelf bread back=false (0.312488, 0.758351, 0.500783) stock=true v=(0.000032, -0.00001, -0.000003) w=(0.000044, -0.000106, 0.000242) rot=(-0.001546, -101.1219, 0.000421)
+PASS: BreadShelf bread back=false settled depth
+PASS: BreadShelf bread back=true falls out before recovery
+PASS: BreadShelf bread back=true starter Grab
+PASS: BreadShelf bread back=true extraction
+INSERT BreadShelf bread back=true valid=true extracted=4.84652709960938 reason=valid local=(0.312497, 0.784961, -0.388965) goal=(0.312488, 0.785, -0.379999) rot=(-0.000029, -78.95966, 0.000027)
+PASS: BreadShelf bread back=true valid preview
+REST BreadShelf bread back=true (0.312489, 0.758399, -0.381495) stock=true v=(0.000024, -0.000025, 0.000022) w=(-0.000223, -0.000092, -0.000123) rot=(-0.002624, -78.95248, -0.000014)
+PASS: BreadShelf bread back=true settled depth
+PASS: physical carry bread
+PASS: launch and damage bread
+AUTO STOCK COMPLETE: 131 products
+PASS: MilkShelf milk back=false falls out before recovery
+PASS: MilkShelf milk back=false starter Grab
+PASS: MilkShelf milk back=false extraction
+INSERT MilkShelf milk back=false valid=true extracted=5.68801593780518 reason=valid local=(0.312647, 0.800112, 0.533571) goal=(0.312506, 0.800615, 0.525) rot=(-0.273027, 89.72772, -89.9951)
+PASS: MilkShelf milk back=false valid preview
+REST MilkShelf milk back=false (0.312526, 0.773934, 0.526438) stock=true v=(0.000022, -0.000025, -0.00002) w=(-0.000154, 0.000234, 0.000089) rot=(-0.267749, 89.72896, -89.99538)
+PASS: MilkShelf milk back=false settled depth
+PASS: MilkShelf milk back=true falls out before recovery
+PASS: MilkShelf milk back=true starter Grab
+PASS: MilkShelf milk back=true extraction
+INSERT MilkShelf milk back=true valid=true extracted=5.3930139541626 reason=valid local=(0.312524, 0.800626, -0.389973) goal=(0.312526, 0.800613, -0.379999) rot=(-0.273812, 89.7272, -89.99588)
+PASS: MilkShelf milk back=true valid preview
+REST MilkShelf milk back=true (0.312531, 0.774022, -0.381661) stock=true v=(-0.000031, -0.000035, 0.000037) w=(-0.000097, 0.000091, -0.000133) rot=(-0.272448, 89.72839, -89.99695)
+PASS: MilkShelf milk back=true settled depth
+PASS: physical carry milk
+PASS: launch and damage milk
+AUTO STOCK COMPLETE: 131 products
+PASS: GlassDrinkShelf glass_drink back=false falls out before recovery
+PASS: GlassDrinkShelf glass_drink back=false starter Grab
+PASS: GlassDrinkShelf glass_drink back=false extraction
+INSERT GlassDrinkShelf glass_drink back=false valid=true extracted=6.0647029876709 reason=valid local=(-0.310992, 0.900737, 0.556524) goal=(-0.311069, 0.901209, 0.54714) rot=(-0.573047, -80.08006, 0.126589)
+PASS: GlassDrinkShelf glass_drink back=false valid preview
+REST GlassDrinkShelf glass_drink back=false (-0.313154, 0.864824, 0.544195) stock=true v=(-0.001266, -0.008482, 0.024261) w=(0.107768, 0.000003, 0.005623) rot=(0.017986, -80.06784, -0.084032)
+PASS: GlassDrinkShelf glass_drink back=false settled depth
+PASS: GlassDrinkShelf glass_drink back=true falls out before recovery
+PASS: GlassDrinkShelf glass_drink back=true starter Grab
+PASS: GlassDrinkShelf glass_drink back=true extraction
+INSERT GlassDrinkShelf glass_drink back=true valid=true extracted=7.91219854354858 reason=valid local=(-0.313152, 0.901033, -0.389239) goal=(-0.313154, 0.901035, -0.38) rot=(-0.534577, -103.4448, 0.064203)
+PASS: GlassDrinkShelf glass_drink back=true valid preview
+REST GlassDrinkShelf glass_drink back=true (-0.313611, 0.864824, -0.38105) stock=true v=(0.011017, -0.008496, -0.021544) w=(-0.0957, 0.000006, -0.048942) rot=(-0.019237, -103.4285, 0.083165)
+PASS: GlassDrinkShelf glass_drink back=true settled depth
+PASS: physical carry glass_drink
+PASS: launch and damage glass_drink
+AUTO STOCK COMPLETE: 131 products
+PASS: RearZone39 detergent back=false falls out before recovery
+PASS: RearZone39 detergent back=false starter Grab
+PASS: RearZone39 detergent back=false extraction
+INSERT RearZone39 detergent back=false valid=true extracted=4.44263982772827 reason=valid local=(-0.000046, 0.926835, 0.496871) goal=(-0.00001, 0.927121, 0.486964) rot=(-0.053284, -9.557361, -0.635812)
+PASS: RearZone39 detergent back=false valid preview
+REST RearZone39 detergent back=false (0.005394, 0.897903, 0.489451) stock=true v=(-0.000023, 0.000009, 0.000089) w=(0.000246, 0.000006, 0.00012) rot=(-0.036185, -9.585747, 0.605036)
+PASS: RearZone39 detergent back=false settled depth
+PASS: RearZone39 detergent back=true falls out before recovery
+PASS: RearZone39 detergent back=true starter Grab
+PASS: RearZone39 detergent back=true extraction
+INSERT RearZone39 detergent back=true valid=true extracted=5.23303604125977 reason=valid local=(0.005379, 0.926828, -0.389616) goal=(0.005394, 0.926918, -0.38) rot=(0.723677, -10.65115, -0.013839)
+PASS: RearZone39 detergent back=true valid preview
+REST RearZone39 detergent back=true (0.004509, 0.896858, -0.376945) stock=true v=(0.00003, -0.000029, -0.000032) w=(-0.000137, -0.000079, -0.00003) rot=(-0.346846, -10.65884, -0.016106)
+PASS: RearZone39 detergent back=true settled depth
+PASS: physical carry detergent
+PASS: launch and damage detergent
+AUTO STOCK COMPLETE: 131 products
+PASS: WatermelonShelf watermelon back=false falls out before recovery
+PASS: WatermelonShelf watermelon back=false starter Grab
+PASS: WatermelonShelf watermelon back=false extraction
+INSERT WatermelonShelf watermelon back=false valid=true extracted=5.59720754623413 reason=valid local=(-0.000129, 0.960699, 0.360649) goal=(0.0, 0.959894, 0.37) rot=(1.010475, -180.0, -0.0)
+PASS: WatermelonShelf watermelon back=false valid preview
+REST WatermelonShelf watermelon back=false (-0.000103, 0.920647, 0.362512) stock=true v=(0.0, 0.000021, 0.0) w=(0.0, 0.0, 0.0) rot=(1.008474, -180.0, -0.0)
+PASS: WatermelonShelf watermelon back=false settled depth
+PASS: WatermelonShelf watermelon back=true falls out before recovery
+PASS: WatermelonShelf watermelon back=true starter Grab
+PASS: WatermelonShelf watermelon back=true extraction
+INSERT WatermelonShelf watermelon back=true valid=true extracted=5.59689474105835 reason=valid local=(-0.000093, 0.961316, -0.254893) goal=(-0.000103, 0.96136, -0.245269) rot=(-0.54271, -70.60416, -0.766433)
+PASS: WatermelonShelf watermelon back=true valid preview
+REST WatermelonShelf watermelon back=true (-0.000095, 0.921378, -0.252976) stock=true v=(0.0, 0.000021, 0.0) w=(0.0, 0.0, 0.0) rot=(-0.542603, -70.60416, -0.766282)
+PASS: WatermelonShelf watermelon back=true settled depth
+PASS: physical carry watermelon
+PASS: launch and damage watermelon
+AUTO STOCK COMPLETE: 131 products
+PASS: FryingPanShelf frying_pan back=false falls out before recovery
+PASS: FryingPanShelf frying_pan back=false starter Grab
+PASS: FryingPanShelf frying_pan back=false extraction
+INSERT FryingPanShelf frying_pan back=false valid=true extracted=4.21961498260498 reason=valid local=(0.625, 0.734993, 0.357614) goal=(0.624997, 0.735, 0.347714) rot=(-0.000002, 11.09287, -0.0)
+PASS: FryingPanShelf frying_pan back=false valid preview
+REST FryingPanShelf frying_pan back=false (0.624998, 0.708403, 0.349366) stock=true v=(-0.000017, -0.000025, -0.000012) w=(0.000114, -0.000028, -0.000023) rot=(-0.00016, 11.12369, 0.000678)
+PASS: FryingPanShelf frying_pan back=false settled depth
+PASS: FryingPanShelf frying_pan back=true falls out before recovery
+PASS: FryingPanShelf frying_pan back=true starter Grab
+PASS: FryingPanShelf frying_pan back=true extraction
+INSERT FryingPanShelf frying_pan back=true valid=true extracted=4.71975755691528 reason=valid local=(0.62473, 0.735241, -0.316212) goal=(0.624998, 0.735475, -0.315866) rot=(-0.110417, 6.856366, -0.001751)
+PASS: FryingPanShelf frying_pan back=true valid preview
+REST FryingPanShelf frying_pan back=true (0.624949, 0.708839, -0.315896) stock=true v=(-0.000014, -0.000019, 0.000034) w=(0.000128, -0.000031, -0.000052) rot=(-0.13566, 6.432472, -0.002577)
+PASS: FryingPanShelf frying_pan back=true settled depth
+PASS: physical carry frying_pan
+PASS: launch and damage frying_pan
+AUTO STOCK COMPLETE: 131 products
+PASS: MicrowaveShelf microwave back=false falls out before recovery
+PASS: MicrowaveShelf microwave back=false starter Grab
+PASS: MicrowaveShelf microwave back=false extraction
+INSERT MicrowaveShelf microwave back=false valid=true extracted=4.5028190612793 reason=valid local=(-0.833323, 0.925051, 0.397278) goal=(-0.833327, 0.925023, 0.387939) rot=(0.001119, 80.68735, -0.003115)
+PASS: MicrowaveShelf microwave back=false valid preview
+REST MicrowaveShelf microwave back=false (-0.833329, 0.898434, 0.389495) stock=true v=(0.00002, 0.000039, -0.000026) w=(0.000066, -0.00007, 0.000087) rot=(0.002578, 80.66679, -0.002954)
+PASS: MicrowaveShelf microwave back=false settled depth
+PASS: MicrowaveShelf microwave back=true falls out before recovery
+PASS: MicrowaveShelf microwave back=true starter Grab
+PASS: MicrowaveShelf microwave back=true extraction
+INSERT MicrowaveShelf microwave back=true valid=true extracted=4.89012145996094 reason=valid local=(-0.833151, 0.925053, -0.365317) goal=(-0.833329, 0.925072, -0.3717) rot=(-0.012719, 88.59932, 0.003752)
+PASS: MicrowaveShelf microwave back=true valid preview
+REST MicrowaveShelf microwave back=true (-0.833297, 0.898471, -0.370615) stock=true v=(-0.0, -0.000014, -0.000035) w=(0.000086, 0.000054, -0.000105) rot=(-0.012843, 89.02738, 0.004691)
+PASS: MicrowaveShelf microwave back=true settled depth
+PASS: physical carry microwave
+PASS: launch and damage microwave
+AUTO STOCK COMPLETE: 131 products
+PASS: TVShelf tv back=false falls out before recovery
+PASS: TVShelf tv back=false starter Grab
+PASS: TVShelf tv back=false extraction
+INSERT TVShelf tv back=false valid=true extracted=4.92691230773926 reason=valid local=(-0.625008, 1.050021, 0.451998) goal=(-0.625002, 1.050003, 0.442533) rot=(0.000034, 100.9521, -0.000358)
+PASS: TVShelf tv back=false valid preview
+REST TVShelf tv back=false (-0.625002, 1.02342, 0.44409) stock=true v=(-0.00006, 0.0, 0.000034) w=(-0.000004, -0.000067, 0.000225) rot=(0.003812, 100.9797, 0.000032)
+PASS: TVShelf tv back=false settled depth
+PASS: TVShelf tv back=true falls out before recovery
+PASS: TVShelf tv back=true starter Grab
+PASS: TVShelf tv back=true extraction
+INSERT TVShelf tv back=true valid=true extracted=5.34204483032227 reason=valid local=(-0.625015, 1.050005, -0.388815) goal=(-0.625002, 1.050044, -0.38) rot=(0.009582, 79.0228, -0.002519)
+PASS: TVShelf tv back=true valid preview
+REST TVShelf tv back=true (-0.625001, 1.023454, -0.381457) stock=true v=(-0.000159, -0.000006, 0.000008) w=(0.000013, -0.00007, 0.000401) rot=(0.006543, 79.01624, -0.003484)
+PASS: TVShelf tv back=true settled depth
+PASS: physical carry tv
+PASS: launch and damage tv
+AUTO STOCK COMPLETE: 131 products
+PASS: ChipsShelf chips back=false falls out before recovery
+PASS: ChipsShelf chips back=false starter Grab
+PASS: ChipsShelf chips back=false extraction
+INSERT ChipsShelf chips back=false valid=true extracted=4.50300979614258 reason=valid local=(0.312501, 1.774929, 0.079726) goal=(0.312501, 1.77501, 0.07) rot=(-0.000037, -0.44851, -0.003248)
+PASS: ChipsShelf chips back=false valid preview
+REST ChipsShelf chips back=false (0.312501, 1.748403, 0.071611) stock=true v=(-0.000038, -0.000001, 0.000012) w=(0.000355, -0.000283, 0.000159) rot=(0.00545, -0.448867, -0.002985)
+PASS: ChipsShelf chips back=false settled depth
+PASS: ChipsShelf chips back=true falls out before recovery
+PASS: ChipsShelf chips back=true starter Grab
+PASS: ChipsShelf chips back=true extraction
+INSERT ChipsShelf chips back=true valid=true extracted=5.06869459152222 reason=valid local=(0.312501, 1.775293, -0.370998) goal=(0.312501, 1.775074, -0.38) rot=(0.052943, -0.368529, 0.000095)
+PASS: ChipsShelf chips back=true valid preview
+REST ChipsShelf chips back=true (0.312506, 1.748515, -0.378491) stock=true v=(0.000023, 0.000016, -0.000084) w=(-0.000204, -0.000018, -0.00003) rot=(0.051708, -0.367976, 0.002317)
+PASS: ChipsShelf chips back=true settled depth
+PASS: physical carry chips
+PASS: launch and damage chips
+AUTO STOCK COMPLETE: 131 products
+PASS: InstantNoodlesShelf instant_noodles back=false falls out before recovery
+PASS: InstantNoodlesShelf instant_noodles back=false starter Grab
+PASS: InstantNoodlesShelf instant_noodles back=false extraction
+INSERT InstantNoodlesShelf instant_noodles back=false valid=true extracted=3.85385131835938 reason=valid local=(0.312496, 1.314625, 0.034787) goal=(0.312495, 1.315, 0.025) rot=(-0.000007, -0.455636, 0.0)
+PASS: InstantNoodlesShelf instant_noodles back=false valid preview
+REST InstantNoodlesShelf instant_noodles back=false (0.312492, 1.28834, 0.026634) stock=true v=(-0.000004, -0.000031, -0.000034) w=(-0.000308, -0.000115, -0.000075) rot=(-0.000822, -0.454355, -0.001209)
+PASS: InstantNoodlesShelf instant_noodles back=false settled depth
+PASS: InstantNoodlesShelf instant_noodles back=true falls out before recovery
+PASS: InstantNoodlesShelf instant_noodles back=true starter Grab
+PASS: InstantNoodlesShelf instant_noodles back=true extraction
+INSERT InstantNoodlesShelf instant_noodles back=true valid=true extracted=4.78524160385132 reason=valid local=(0.312492, 1.314949, -0.37125) goal=(0.312492, 1.315001, -0.380001) rot=(-0.000156, -0.421015, 0.000077)
+PASS: InstantNoodlesShelf instant_noodles back=true valid preview
+REST InstantNoodlesShelf instant_noodles back=true (0.31249, 1.288397, -0.378539) stock=true v=(0.000023, -0.000025, -0.000056) w=(-0.000009, -0.000042, -0.000394) rot=(-0.001213, -0.420831, -0.000555)
+PASS: InstantNoodlesShelf instant_noodles back=true settled depth
+PASS: physical carry instant_noodles
+PASS: launch and damage instant_noodles
+AUTO STOCK COMPLETE: 131 products
+PASS: CerealShelf cereal back=false falls out before recovery
+PASS: CerealShelf cereal back=false starter Grab
+PASS: CerealShelf cereal back=false extraction
+INSERT CerealShelf cereal back=false valid=true extracted=4.67716789245605 reason=valid local=(0.312495, 1.525877, 0.05885) goal=(0.312495, 1.525833, 0.050001) rot=(0.051149, -90.28331, 0.285155)
+PASS: CerealShelf cereal back=false valid preview
+REST CerealShelf cereal back=false (0.312462, 1.49921, 0.051539) stock=true v=(-0.000013, -0.000047, 0.000056) w=(0.000246, -0.000007, 0.000044) rot=(0.032758, -90.28564, 0.275202)
+PASS: CerealShelf cereal back=false settled depth
+PASS: CerealShelf cereal back=true falls out before recovery
+PASS: CerealShelf cereal back=true starter Grab
+PASS: CerealShelf cereal back=true extraction
+INSERT CerealShelf cereal back=true valid=true extracted=5.22830963134766 reason=valid local=(0.312462, 1.525926, -0.370994) goal=(0.312462, 1.525821, -0.379999) rot=(-0.377161, -89.9202, 0.063927)
+PASS: CerealShelf cereal back=true valid preview
+REST CerealShelf cereal back=true (0.312468, 1.499251, -0.3785) stock=true v=(-0.000094, -0.000019, -0.000045) w=(-0.000147, -0.000225, 0.000507) rot=(-0.374667, -89.9201, 0.06532)
+PASS: CerealShelf cereal back=true settled depth
+PASS: physical carry cereal
+PASS: launch and damage cereal
+AUTO STOCK COMPLETE: 131 products
+PASS: JuiceShelf juice back=false falls out before recovery
+PASS: JuiceShelf juice back=false starter Grab
+PASS: JuiceShelf juice back=false extraction
+INSERT JuiceShelf juice back=false valid=true extracted=4.3958215713501 reason=valid local=(0.312498, 1.514988, 0.038338) goal=(0.3125, 1.515004, 0.03) rot=(0.000012, -90.44984, 0.001932)
+PASS: JuiceShelf juice back=false valid preview
+REST JuiceShelf juice back=false (0.312493, 1.488409, 0.031392) stock=true v=(0.000063, 0.00003, -0.000068) w=(-0.000212, 0.000074, -0.000274) rot=(-0.001041, -90.45062, 0.001336)
+PASS: JuiceShelf juice back=false settled depth
+PASS: JuiceShelf juice back=true falls out before recovery
+PASS: JuiceShelf juice back=true starter Grab
+PASS: JuiceShelf juice back=true extraction
+INSERT JuiceShelf juice back=true valid=true extracted=4.91213989257813 reason=valid local=(0.312491, 1.515146, -0.371143) goal=(0.312493, 1.515051, -0.38) rot=(-0.024386, -90.37033, 0.000179)
+PASS: JuiceShelf juice back=true valid preview
+REST JuiceShelf juice back=true (0.31249, 1.488472, -0.378519) stock=true v=(-0.000002, 0.000008, -0.000053) w=(-0.000005, -0.000016, -0.000083) rot=(-0.025598, -90.36991, 0.000692)
+PASS: JuiceShelf juice back=true settled depth
+PASS: physical carry juice
+PASS: launch and damage juice
+AUTO STOCK COMPLETE: 131 products
+PASS: CookingOilShelf cooking_oil back=false falls out before recovery
+PASS: CookingOilShelf cooking_oil back=false starter Grab
+PASS: CookingOilShelf cooking_oil back=false extraction
+INSERT CookingOilShelf cooking_oil back=false valid=true extracted=4.34777641296387 reason=valid local=(0.312426, 0.876156, 0.526858) goal=(0.312498, 0.876594, 0.517971) rot=(-0.049907, -9.718742, -0.612463)
+PASS: CookingOilShelf cooking_oil back=false valid preview
+REST CookingOilShelf cooking_oil back=false (0.317957, 0.847477, 0.520268) stock=true v=(-0.000074, -0.000005, 0.00004) w=(0.000111, 0.000388, 0.000324) rot=(-0.016336, -9.750846, 0.957853)
+PASS: CookingOilShelf cooking_oil back=false settled depth
+PASS: CookingOilShelf cooking_oil back=true falls out before recovery
+PASS: CookingOilShelf cooking_oil back=true starter Grab
+PASS: CookingOilShelf cooking_oil back=true extraction
+INSERT CookingOilShelf cooking_oil back=true valid=true extracted=5.15050888061523 reason=valid local=(0.31794, 0.876456, -0.388253) goal=(0.317957, 0.876545, -0.38) rot=(0.710851, -10.61219, -0.003828)
+PASS: CookingOilShelf cooking_oil back=true valid preview
+REST CookingOilShelf cooking_oil back=true (0.317373, 0.846662, -0.378259) stock=true v=(-0.000015, -0.000048, -0.000026) w=(0.000023, -0.000084, 0.000101) rot=(-0.196578, -10.62414, -0.00108)
+PASS: CookingOilShelf cooking_oil back=true settled depth
+PASS: physical carry cooking_oil
+PASS: launch and damage cooking_oil
+primary floor recoveries completed failures: 0
+HEADLESS TEST completed

@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PASS: S14 and S12 hold distinct units of one order
+SHOP 2 at (10.68597, 0.00084, 32.5988) goods=0 picked=3
+PASS: walk and checkout all units
+PASS: physical scan button ray
+PASS: physical scan button ray
+PASS: physical scan button ray
+PASS: physical pay button ray
+SALES +$75.00
+PASS: real glass drink payment once
+PASS: two visits consume three units
+AUTO STOCK COMPLETE: 131 products
+PASS: reserved S14 last unit
+PASS: last S14 bottle becomes unavailable in transit
+PASS: S12 replacement reserved
+SHOP 2 at (10.68823, 0.00084, 32.59885) goods=0 picked=1
+PASS: walk and checkout all units
+PASS: physical scan button ray
+PASS: physical pay button ray
+SALES +$25.00
+PASS: real glass drink payment once
+PASS: no remote pickup or stock duplication
+shared stock completed failures: 0
+HEADLESS TEST completed

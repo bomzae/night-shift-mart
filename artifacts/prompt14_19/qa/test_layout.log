@@ -1,0 +1,398 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PASS: S01 fixed node/pose/tier RearZone35
+PASS: S01 plan, display, settled stock and capacity RearZone35
+PASS: S02 fixed node/pose/tier RearZone37
+PASS: S02 plan, display, settled stock and capacity RearZone37
+PASS: S02 fixed node/pose/tier RearZone37_cereal
+PASS: S02 plan, display, settled stock and capacity RearZone37_cereal
+PASS: S03 fixed node/pose/tier ZoneSection0_0
+PASS: S03 plan, display, settled stock and capacity ZoneSection0_0
+PASS: S04 fixed node/pose/tier ZoneSection1_0
+PASS: S04 plan, display, settled stock and capacity ZoneSection1_0
+PASS: S05 fixed node/pose/tier RiceBagShelf
+PASS: S05 plan, display, settled stock and capacity RiceBagShelf
+PASS: S06 fixed node/pose/tier RearZone36
+PASS: S06 plan, display, settled stock and capacity RearZone36
+PASS: S07 fixed node/pose/tier RearZone38
+PASS: S07 plan, display, settled stock and capacity RearZone38
+PASS: S07 fixed node/pose/tier RearZone38_instant_noodles
+PASS: S07 plan, display, settled stock and capacity RearZone38_instant_noodles
+PASS: S07 fixed node/pose/tier RearZone38_chips
+PASS: S07 plan, display, settled stock and capacity RearZone38_chips
+PASS: S08 fixed node/pose/tier ZoneSection0_1
+PASS: S08 plan, display, settled stock and capacity ZoneSection0_1
+PASS: S08 fixed node/pose/tier ZoneSection0_1_instant_noodles
+PASS: S08 plan, display, settled stock and capacity ZoneSection0_1_instant_noodles
+PASS: S08 fixed node/pose/tier ZoneSection0_1_can
+PASS: S08 plan, display, settled stock and capacity ZoneSection0_1_can
+PASS: S09 fixed node/pose/tier ZoneSection1_1
+PASS: S09 plan, display, settled stock and capacity ZoneSection1_1
+PASS: S09 fixed node/pose/tier ZoneSection1_1_instant_noodles
+PASS: S09 plan, display, settled stock and capacity ZoneSection1_1_instant_noodles
+PASS: S09 fixed node/pose/tier ZoneSection1_1_chips
+PASS: S09 plan, display, settled stock and capacity ZoneSection1_1_chips
+PASS: S10 fixed node/pose/tier BreadShelf
+PASS: S10 plan, display, settled stock and capacity BreadShelf
+PASS: S10 fixed node/pose/tier CerealShelf
+PASS: S10 plan, display, settled stock and capacity CerealShelf
+PASS: S11 fixed node/pose/tier MilkShelf
+PASS: S11 plan, display, settled stock and capacity MilkShelf
+PASS: S11 fixed node/pose/tier JuiceShelf
+PASS: S11 plan, display, settled stock and capacity JuiceShelf
+PASS: S12 fixed node/pose/tier GlassDrinkShelf
+PASS: S12 plan, display, settled stock and capacity GlassDrinkShelf
+PASS: S13 fixed node/pose/tier ZoneSection0_2
+PASS: S13 plan, display, settled stock and capacity ZoneSection0_2
+PASS: S13 fixed node/pose/tier ZoneSection0_2_chips
+PASS: S13 plan, display, settled stock and capacity ZoneSection0_2_chips
+PASS: S13 fixed node/pose/tier ZoneSection0_2_can
+PASS: S13 plan, display, settled stock and capacity ZoneSection0_2_can
+PASS: S14 fixed node/pose/tier ZoneSection1_2
+PASS: S14 plan, display, settled stock and capacity ZoneSection1_2
+PASS: S14 fixed node/pose/tier ZoneSection1_2_juice
+PASS: S14 plan, display, settled stock and capacity ZoneSection1_2_juice
+PASS: S15 fixed node/pose/tier CanShelf
+PASS: S15 plan, display, settled stock and capacity CanShelf
+PASS: S15 fixed node/pose/tier InstantNoodlesShelf
+PASS: S15 plan, display, settled stock and capacity InstantNoodlesShelf
+PASS: S15 fixed node/pose/tier ChipsShelf
+PASS: S15 plan, display, settled stock and capacity ChipsShelf
+PASS: S16 fixed node/pose/tier FryingPanShelf
+PASS: S16 plan, display, settled stock and capacity FryingPanShelf
+PASS: S17 fixed node/pose/tier ZoneSection0_3
+PASS: S17 plan, display, settled stock and capacity ZoneSection0_3
+PASS: S17 fixed node/pose/tier ZoneSection0_3_cereal
+PASS: S17 plan, display, settled stock and capacity ZoneSection0_3_cereal
+PASS: S17 fixed node/pose/tier ZoneSection0_3_chips
+PASS: S17 plan, display, settled stock and capacity ZoneSection0_3_chips
+PASS: S18 fixed node/pose/tier ZoneSection1_3
+PASS: S18 plan, display, settled stock and capacity ZoneSection1_3
+PASS: S18 fixed node/pose/tier ZoneSection1_3_milk
+PASS: S18 plan, display, settled stock and capacity ZoneSection1_3_milk
+PASS: S19 fixed node/pose/tier ZoneSection0_4
+PASS: S19 plan, display, settled stock and capacity ZoneSection0_4
+PASS: S20 fixed node/pose/tier ZoneSection1_4
+PASS: S20 plan, display, settled stock and capacity ZoneSection1_4
+PASS: S20 fixed node/pose/tier ZoneSection1_4_shampoo
+PASS: S20 plan, display, settled stock and capacity ZoneSection1_4_shampoo
+PASS: S21 fixed node/pose/tier WatermelonShelf
+PASS: S21 plan, display, settled stock and capacity WatermelonShelf
+PASS: S22 fixed node/pose/tier ApplianceShelf
+PASS: S22 plan, display, settled stock and capacity ApplianceShelf
+PASS: S23 fixed node/pose/tier ZoneSection0_5
+PASS: S23 plan, display, settled stock and capacity ZoneSection0_5
+PASS: S24 fixed node/pose/tier ZoneSection1_5
+PASS: S24 plan, display, settled stock and capacity ZoneSection1_5
+PASS: S25 fixed node/pose/tier DetergentShelf
+PASS: S25 plan, display, settled stock and capacity DetergentShelf
+PASS: S26 fixed node/pose/tier MicrowaveShelf
+PASS: S26 plan, display, settled stock and capacity MicrowaveShelf
+PASS: S27 fixed node/pose/tier TVShelf
+PASS: S27 plan, display, settled stock and capacity TVShelf
+PASS: S28 fixed node/pose/tier ZoneSection0_6
+PASS: S28 plan, display, settled stock and capacity ZoneSection0_6
+PASS: S29 fixed node/pose/tier ZoneSection1_6
+PASS: S29 plan, display, settled stock and capacity ZoneSection1_6
+PASS: S30 fixed node/pose/tier CookingOilShelf
+PASS: S30 plan, display, settled stock and capacity CookingOilShelf
+PASS: S31 fixed node/pose/tier ShampooShelf
+PASS: S31 plan, display, settled stock and capacity ShampooShelf
+PASS: S31 fixed node/pose/tier ShampooShelf_cooking_oil
+PASS: S31 plan, display, settled stock and capacity ShampooShelf_cooking_oil
+PASS: S32 fixed node/pose/tier ToiletPaperShelf
+PASS: S32 plan, display, settled stock and capacity ToiletPaperShelf
+PASS: S33 fixed node/pose/tier ZoneSection0_7
+PASS: S33 plan, display, settled stock and capacity ZoneSection0_7
+PASS: S34 fixed node/pose/tier ZoneSection1_7
+PASS: S34 plan, display, settled stock and capacity ZoneSection1_7
+PASS: S35 fixed node/pose/tier RearZone39
+PASS: S35 plan, display, settled stock and capacity RearZone39
+PASS: S36 fixed node/pose/tier VacuumCleanerShelf
+PASS: S36 plan, display, settled stock and capacity VacuumCleanerShelf
+PASS: S37 fixed node/pose/tier RearZone40
+PASS: S37 plan, display, settled stock and capacity RearZone40
+PASS: 37 racks, 56 zones, 13 unique multi-tier sets, no common ID within 8.1 m
+PASS: 131 active products at $6796
+PASS: primary, first load and one regular pair can
+PASS: primary, first load and one regular pair bread
+PASS: primary, first load and one regular pair milk
+PASS: primary, first load and one regular pair glass_drink
+PASS: primary, first load and one regular pair detergent
+PASS: primary, first load and one regular pair watermelon
+PASS: primary, first load and one regular pair frying_pan
+PASS: primary, first load and one regular pair microwave
+PASS: primary, first load and one regular pair tv
+PASS: primary, first load and one regular pair chips
+PASS: primary, first load and one regular pair instant_noodles
+PASS: primary, first load and one regular pair cereal
+PASS: primary, first load and one regular pair juice
+PASS: primary, first load and one regular pair cooking_oil
+PASS: primary, first load and one regular pair shampoo
+PASS: primary, first load and one regular pair toilet_paper
+PASS: primary, first load and one regular pair rice_bag
+PASS: primary, first load and one regular pair vacuum_cleaner
+PASS: 318 slots
+RACK {"capacity":8,"clearance":0.5,"height":0.0,"id":"can","kg":1.0,"label":"CAN","node":"CanShelf","opening":0.41,"poses":[[0.310650825500488,0.799257695674896,-0.301420211791992,0.0010674741351977,0.000179003269295208,0.00415407074615359],[-0.311985969543457,0.799249649047852,-0.299071788787842,0.00135565409436822,0.0000371443056792486,-0.0040676579810679],[-0.937082290649414,0.799245893955231,-0.302648544311523,-0.00267583690583706,-0.0000681608726154082,-0.00378588610328734]],"price":5.0,"qty":3,"root":"CanShelf","span":0.95,"x":-7.0,"yaw":3.14159274101257,"z":6.0}
+RACK {"capacity":5,"clearance":1.2,"height":0.0,"id":"watermelon","kg":4.0,"label":"WATERMELON","node":"WatermelonShelf","opening":1.2,"poses":[[0.0,0.929087996482849,-0.300000190734863,0.0,0.0,0.0],[-0.833333492279053,0.929087996482849,-0.300000190734863,0.0,0.0,0.0]],"price":50.0,"qty":2,"root":"WatermelonShelf","span":0.95,"x":7.0,"yaw":3.14159274101257,"z":6.0}
+RACK {"capacity":3,"clearance":1.2,"height":0.0,"id":"vacuum_cleaner","kg":6.0,"label":"VACUUM CLEANER","node":"ApplianceShelf","opening":1.2,"poses":[[-0.624998569488525,1.02410161495209,-0.299997329711914,-0.00000808017193776323,-0.00000625759503236623,-0.0000103638731161482]],"price":250.0,"qty":1,"root":"ApplianceShelf","span":0.95,"x":7.0,"yaw":3.14159274101257,"z":12.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.0,"id":"bread","kg":0.5,"label":"BREAD","node":"BreadShelf","opening":0.5,"poses":[[0.312505722045898,0.759101390838623,-0.300002098083496,0.0000212407358048949,0.0000114082504296675,-0.00000836446361063281],[-0.312492609024048,0.759096205234528,-0.300004959106445,0.0000249811746471096,0.0000131060960484319,-0.00000721830019756453],[-0.937498331069946,0.759102165699005,-0.299997329711914,-0.00000520474668519455,0.0000030990258892416,0.00000801045462139882]],"price":10.0,"qty":3,"root":"BreadShelf","span":0.8,"x":-14.0,"yaw":1.57079637050629,"z":3.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.0,"id":"milk","kg":1.5,"label":"MILK","node":"MilkShelf","opening":0.5,"poses":[[0.312496185302734,0.889098525047302,-0.299999237060547,0.0000110224109448609,0.0000283658100670436,0.0000353087634721305],[-0.312509536743164,0.889101922512054,-0.300007820129395,-0.000035043263778789,0.000000277513890978298,0.0000563660796615295],[-0.937508583068848,0.889100909233093,-0.299999237060547,-0.0000106482148112264,0.00000638266237729113,0.0000321267871186137]],"price":15.0,"qty":3,"root":"MilkShelf","span":0.8,"x":-14.0,"yaw":1.57079637050629,"z":9.30000019073486}
+RACK {"capacity":8,"clearance":1.2,"height":0.0,"id":"glass_drink","kg":1.2,"label":"GLASSDRINK","node":"GlassDrinkShelf","opening":1.2,"poses":[[-0.311068534851074,0.86511641740799,-0.29926872253418,0.00240202154964209,-0.000638308294583112,-0.000662433565594256],[-0.935736656188965,0.864868640899658,-0.299375534057617,0.00144126371014863,0.000487765850266442,-0.00116592051927]],"price":25.0,"qty":2,"root":"GlassDrinkShelf","span":0.8,"x":-14.0,"yaw":1.57079637050629,"z":15.6000003814697}
+RACK {"capacity":8,"clearance":1.2,"height":0.0,"id":"shampoo","kg":1.0,"label":"SHAMPOO","node":"DetergentShelf","opening":1.2,"poses":[[0.312499523162842,0.824099957942963,-0.299995422363281,-0.00000140292206651793,0.0000287655057036318,0.0000146275906445226],[-0.312501668930054,0.824090301990509,-0.300006866455078,-0.0000252403133345069,0.00000499781162943691,-0.0000118337939056801],[-0.937506914138794,0.824096322059631,-0.30000114440918,-0.0000280218828265788,0.0000323332023981493,0.0000554205798835028]],"price":25.0,"qty":3,"root":"DetergentShelf","span":0.8,"x":14.0,"yaw":-1.57079637050629,"z":3.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"frying_pan","kg":3.0,"label":"FRYINGPAN","node":"FryingPanShelf","opening":1.2,"poses":[[0.624999046325684,0.709097564220428,-0.300004959106445,0.0000140320780701586,-0.00000368549262930173,0.00000170258522302902],[-0.624998092651367,0.709097146987915,-0.300002098083496,0.0000125201549963094,-0.00000314328917738749,-0.00000400869976147078]],"price":120.0,"qty":2,"root":"FryingPanShelf","span":0.8,"x":-7.0,"yaw":3.14159274101257,"z":12.0}
+RACK {"capacity":3,"clearance":1.2,"height":0.0,"id":"microwave","kg":7.0,"label":"MICROWAVE","node":"MicrowaveShelf","opening":1.2,"poses":[[-0.833339691162109,0.899103164672852,-0.00000095367431640625,-0.0000019752660591621,0.00000272850411420222,0.00000755002884034184]],"price":300.0,"qty":1,"root":"MicrowaveShelf","span":0.8,"x":14.0,"yaw":-1.57079637050629,"z":9.30000019073486}
+RACK {"capacity":2,"clearance":1.2,"height":0.0,"id":"tv","kg":10.0,"label":"TV","node":"TVShelf","opening":1.2,"poses":[[-0.625,1.024094581604,0.00000095367431640625,-0.00000188069554951653,0.00000514451812705374,-0.00000013711076007894]],"price":800.0,"qty":1,"root":"TVShelf","span":0.8,"x":14.0,"yaw":-1.57079637050629,"z":15.6000003814697}
+RACK {"capacity":8,"clearance":0.5,"height":0.95,"id":"chips","kg":0.3,"label":"CHIPS","node":"ChipsShelf","opening":0.5,"poses":[[0.312499523162842,1.74909830093384,-0.499999046325684,-0.0000194933927559759,-0.0000221743321162649,-0.00000199532746592013],[-0.312499046325684,1.74909853935242,-0.500011920928955,-0.000110466535261367,0.0000194978383660782,-0.00001498253459431],[-0.937504768371582,1.74910199642181,-0.500007629394531,-0.0000650195579510182,-0.0000101789482869208,-0.00000134726428768772]],"price":8.0,"qty":3,"root":"CanShelf","span":0.8,"x":-7.0,"yaw":-3.14159250259399,"z":6.0}
+RACK {"capacity":8,"clearance":0.35,"height":0.55,"id":"instant_noodles","kg":0.4,"label":"INSTANT NOODLES","node":"InstantNoodlesShelf","opening":0.26,"poses":[[0.312501430511475,1.2890967130661,-0.479997634887695,0.0000363588333129883,0.0000135273558043991,-0.0000188396970770555],[-0.312493801116943,1.28909540176392,-0.479998588562012,0.00000437068911196548,0.0000111337494672625,-0.0000227505570364883],[-0.937493801116943,1.28909313678741,-0.479997158050537,0.00000873553199198795,-0.000000509304584284109,-0.0000210543730645441]],"price":6.0,"qty":3,"root":"CanShelf","span":0.8,"x":-7.0,"yaw":-3.14159250259399,"z":6.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.65,"id":"cereal","kg":0.8,"label":"CEREAL","node":"CerealShelf","opening":0.5,"poses":[[0.312494993209839,1.49909996986389,-0.49998950958252,0.0000386633000744041,0.00000282342512036848,0.0000312394986394793],[-0.312506437301636,1.49910044670105,-0.499996185302734,0.00000778152571001556,0.00000214282749766426,0.0000405245555157308],[-0.937499523162842,1.49909925460815,-0.500004768371582,-0.0000265851194853894,0.0000145554604387144,0.0000158230195665965]],"price":18.0,"qty":3,"root":"BreadShelf","span":0.8,"x":-14.0,"yaw":1.57079637050629,"z":3.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.65,"id":"juice","kg":1.5,"label":"JUICE","node":"JuiceShelf","opening":0.5,"poses":[[0.3125,1.489093542099,-0.485003471374512,-0.0000186035795195494,-0.0000172963300428819,-0.00000249138065555599],[-0.312505722045898,1.48910188674927,-0.48499870300293,0.00000573502666156855,-0.000032744588679634,0.0000121292741823709],[-0.937500953674316,1.4890992641449,-0.48499870300293,0.0000101562236523023,0.00000669067640046705,0.00000150143398514047]],"price":20.0,"qty":3,"root":"MilkShelf","span":0.8,"x":-14.0,"yaw":1.57079637050629,"z":9.30000019073486}
+RACK {"capacity":8,"clearance":1.2,"height":0.0,"id":"cooking_oil","kg":2.0,"label":"COOKING OIL","node":"CookingOilShelf","opening":1.2,"poses":[[0.312501907348633,0.849099159240723,-0.299994945526123,0.0000299496077786898,-0.00000979634751274716,0.00000989404907159042],[-0.3125,0.849102973937988,-0.30000114440918,-0.00000831193210615311,0.00000161993943947891,0.0000334791257046163],[-0.937498092651367,0.849100053310394,-0.299991130828857,0.0000213088169402909,0.0000000834929778648075,0.000000724892288417323]],"price":35.0,"qty":3,"root":"CookingOilShelf","span":0.8,"x":23.0,"yaw":3.14159274101257,"z":6.0}
+RACK {"capacity":8,"clearance":1.2,"height":0.0,"id":"shampoo","kg":1.0,"label":"SHAMPOO","node":"ShampooShelf","opening":0.41,"poses":[[0.312494277954102,0.824094414710999,-0.299995422363281,0.00000375100898963865,0.0000348986141034402,0.000032040974474512],[-0.312501907348633,0.824090242385864,-0.300006866455078,-0.0000253797952609602,0.00000465116090708761,-0.0000119350761451642],[-0.937503814697266,0.82409656047821,-0.30000114440918,-0.0000291154010483297,0.0000323589665640611,0.0000514179555466399]],"price":25.0,"qty":3,"root":"ShampooShelf","span":0.8,"x":23.0,"yaw":3.14159274101257,"z":12.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"toilet_paper","kg":1.8,"label":"TOILET PAPER","node":"ToiletPaperShelf","opening":1.2,"poses":[[0.624994277954102,0.874098598957062,-0.30000114440918,0.0000058530649766908,0.000000756665940571111,0.00000500912119605346],[-0.625005722045898,0.874098598957062,-0.30000114440918,0.00000641931819700403,0.00000111501447008777,0.00000457122951047495]],"price":22.0,"qty":2,"root":"ToiletPaperShelf","span":0.8,"x":23.0,"yaw":3.14159274101257,"z":18.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"instant_noodles","kg":0.4,"label":"INSTANT NOODLES","node":"RiceBagShelf","opening":1.2,"poses":[[0.312498092651367,0.739101469516754,-0.300003051757813,-0.0000217099241126562,0.0000258717936958419,-0.00000917819943424547],[-0.312503814697266,0.739102005958557,-0.299997329711914,-0.0000149301376950461,-0.00000957801785261836,0.000018227961845696],[-0.937498092651367,0.739096164703369,-0.30000114440918,0.000031448362278752,0.000007238726993819,-0.0000115734246719512]],"price":6.0,"qty":3,"root":"RiceBagShelf","span":0.8,"x":-23.0,"yaw":3.14159274101257,"z":18.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"vacuum_cleaner","kg":6.0,"label":"VACUUM CLEANER","node":"VacuumCleanerShelf","opening":1.2,"poses":[[0.625,1.02409970760345,-0.300007820129395,-0.0000168477436091052,0.00000338136760547059,0.00000585469751968049],[-0.625005722045898,1.02410125732422,-0.300003051757813,-0.0000100834668046446,0.0000105679582702578,0.0000163885943038622]],"price":250.0,"qty":2,"root":"VacuumCleanerShelf","span":0.8,"x":29.5,"yaw":3.14159274101257,"z":12.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"rice_bag","kg":5.0,"label":"RICE BAG","node":"ZoneSection0_0","opening":1.2,"poses":[[0.624990463256836,0.799101293087006,-0.300004959106445,-0.00000921379250939935,0.00000393060145142954,-0.00000365245136890735],[-0.625009536743164,0.799101412296295,-0.299999237060547,0.00000142175417749968,0.00000370510315406136,0.000000511250902945903]],"price":45.0,"qty":2,"root":"ZoneSection0_0","span":0.95,"x":-29.0,"yaw":3.14159274101257,"z":24.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"juice","kg":1.5,"label":"JUICE","node":"ZoneSection0_1","opening":0.41,"poses":[[-0.3125,0.839104354381561,-0.299995422363281,0.0000195523443835555,-0.0000166187892318703,0.00000934971740207402],[-0.937505722045898,0.839099884033203,-0.300003051757813,-0.0000321259576594457,-0.000026490175514482,0.0000404962775064632]],"price":20.0,"qty":2,"root":"ZoneSection0_1","span":0.95,"x":-21.0,"yaw":3.14159274101257,"z":24.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"rice_bag","kg":5.0,"label":"RICE BAG","node":"ZoneSection0_2","opening":0.31,"poses":[[0.624997138977051,0.79711127281189,-0.30000114440918,-0.0000210233720281394,-0.000000908100901142461,0.0000341491868312005],[-0.625004768371582,0.797112345695496,-0.30000114440918,-0.0000225380754272919,0.00000330370221490739,0.0000503174633195158]],"price":45.0,"qty":2,"root":"ZoneSection0_2","span":0.95,"x":-13.0,"yaw":3.14159274101257,"z":24.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"milk","kg":1.5,"label":"MILK","node":"ZoneSection0_3","opening":0.41,"poses":[[-0.312495231628418,0.774100065231323,-0.299999237060547,0.0000117205827336875,0.00000362658829544671,1.57078814506531],[-0.937496662139893,0.774101495742798,-0.299999237060547,0.0000257943174801767,0.00000747159265301889,1.57080221176147]],"price":15.0,"qty":2,"root":"ZoneSection0_3","span":0.95,"x":-6.0,"yaw":3.14159274101257,"z":24.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"frying_pan","kg":3.0,"label":"FRYINGPAN","node":"ZoneSection0_4","opening":1.2,"poses":[[0.624999046325684,0.709097564220428,-0.300004959106445,0.0000140320780701586,-0.00000368549262930173,0.00000170258522302902],[-0.624998092651367,0.709097146987915,-0.30000114440918,0.0000125201549963094,-0.00000314328917738749,-0.00000400869976147078]],"price":120.0,"qty":2,"root":"ZoneSection0_4","span":0.95,"x":6.0,"yaw":3.14159274101257,"z":24.0}
+RACK {"capacity":3,"clearance":1.2,"height":0.0,"id":"microwave","kg":7.0,"label":"MICROWAVE","node":"ZoneSection0_5","opening":1.2,"poses":[[-0.833339691162109,0.899103045463562,-0.000003814697265625,-0.00000159950900524564,0.00000286106705971179,0.00000780941354605602]],"price":300.0,"qty":1,"root":"ZoneSection0_5","span":0.95,"x":13.0,"yaw":3.14159274101257,"z":24.0}
+RACK {"capacity":2,"clearance":1.2,"height":0.0,"id":"tv","kg":10.0,"label":"TV","node":"ZoneSection0_6","opening":1.2,"poses":[[-0.625,1.02409076690674,-0.000003814697265625,-0.0000146083493746119,0.00000282070914181531,-0.00000761105866331491]],"price":800.0,"qty":1,"root":"ZoneSection0_6","span":0.95,"x":21.0,"yaw":3.14159274101257,"z":24.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"vacuum_cleaner","kg":6.0,"label":"VACUUM CLEANER","node":"ZoneSection0_7","opening":1.2,"poses":[[0.624998092651367,1.02409732341766,-0.300004959106445,-0.0000139606490847655,0.00000822772835817887,0.00000805072704679333],[-0.625005722045898,1.02410125732422,-0.300006866455078,-0.0000100897586889914,0.0000105881590570789,0.0000164293978741625]],"price":250.0,"qty":2,"root":"ZoneSection0_7","span":0.95,"x":29.0,"yaw":3.14159274101257,"z":24.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"can","kg":1.0,"label":"CAN","node":"ZoneSection1_0","opening":1.2,"poses":[[-0.311986923217773,0.799249589443207,-0.299066543579102,0.00135573325678706,0.000037137811887078,-0.00406781723722816],[-0.937076568603516,0.799245893955231,-0.302648544311523,-0.00267584295943379,-0.0000616562319919467,-0.00378591963090003]],"price":5.0,"qty":2,"root":"ZoneSection1_0","span":0.95,"x":-29.0,"yaw":3.14159274101257,"z":30.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"milk","kg":1.5,"label":"MILK","node":"ZoneSection1_1","opening":0.41,"poses":[[-0.312496185302734,0.774102568626404,-0.299999237060547,0.0000176248595380457,0.0000162244141392875,1.57079291343689],[-0.937496185302734,0.774101495742798,-0.299999237060547,0.0000256734692811733,0.00000749135278965696,1.57080209255219]],"price":15.0,"qty":2,"root":"ZoneSection1_1","span":0.95,"x":-21.0,"yaw":3.14159274101257,"z":30.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"glass_drink","kg":1.2,"label":"GLASSDRINK","node":"ZoneSection1_2","opening":0.51,"poses":[[-0.936588287353516,0.865187048912048,-0.299814224243164,-0.000568498042412102,0.000158327675308101,0.00197586114518344]],"price":25.0,"qty":1,"root":"ZoneSection1_2","span":0.95,"x":-13.0,"yaw":3.14159274101257,"z":30.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"cereal","kg":0.8,"label":"CEREAL","node":"ZoneSection1_3","opening":0.41,"poses":[[-0.312502861022949,0.799096941947937,-0.299991607666016,0.0000148032377182972,0.00000185393844276405,1.57080245018005],[-0.937502384185791,0.799095630645752,-0.299991607666016,0.0000197368080989691,-0.000000651826496778085,1.57080936431885]],"price":18.0,"qty":2,"root":"ZoneSection1_3","span":0.95,"x":-6.0,"yaw":3.14159274101257,"z":30.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"cooking_oil","kg":2.0,"label":"COOKING OIL","node":"ZoneSection1_4","opening":0.61,"poses":[[-0.312507629394531,0.849103093147278,-0.299995422363281,-0.00000877989441505633,0.00000137958102186531,0.0000334504620695952],[-0.937499046325684,0.849100112915039,-0.299983978271484,0.0000211827318707947,-0.000000180086345835662,0.000000797479174252658]],"price":35.0,"qty":2,"root":"ZoneSection1_4","span":0.95,"x":6.0,"yaw":3.14159274101257,"z":30.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"detergent","kg":2.5,"label":"DETERGENT","node":"ZoneSection1_5","opening":1.2,"poses":[[-0.00000762939453125,0.899098336696625,-0.30000114440918,-0.00000769141206546919,-0.0000360644262400456,0.0000273746773018502],[-0.833339691162109,0.899102032184601,-0.300003051757813,-0.0000123048275781912,-0.0000253903162956703,0.0000264016016444657]],"price":30.0,"qty":2,"root":"ZoneSection1_5","span":0.95,"x":13.0,"yaw":3.14159274101257,"z":30.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"toilet_paper","kg":1.8,"label":"TOILET PAPER","node":"ZoneSection1_6","opening":1.2,"poses":[[0.624994277954102,0.874098598957062,-0.30000114440918,0.0000058530649766908,0.000000756665940571111,0.00000500912119605346],[-0.625005722045898,0.874098598957062,-0.30000114440918,0.00000641931819700403,0.00000111501447008777,0.00000457122951047495]],"price":22.0,"qty":2,"root":"ZoneSection1_6","span":0.95,"x":21.0,"yaw":3.14159274101257,"z":30.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"shampoo","kg":1.0,"label":"SHAMPOO","node":"ZoneSection1_7","opening":1.2,"poses":[[-0.312501907348633,0.824090182781219,-0.300004959106445,-0.0000253542530117556,0.00000519296236234368,-0.000011887947039213],[-0.937503814697266,0.82409656047821,-0.299997329711914,-0.0000290233419946162,0.0000321795632771682,0.0000512188562424853]],"price":25.0,"qty":2,"root":"ZoneSection1_7","span":0.95,"x":29.0,"yaw":3.14159274101257,"z":30.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"watermelon","kg":4.0,"label":"WATERMELON","node":"RearZone35","opening":1.2,"poses":[[0.0,0.929087996482849,-0.300000190734863,0.0,0.0,0.0],[-0.833333969116211,0.929087996482849,-0.300000190734863,0.0,0.0,0.0]],"price":50.0,"qty":2,"root":"RearZone35","span":0.95,"x":-29.0,"yaw":3.14159274101257,"z":6.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"instant_noodles","kg":0.4,"label":"INSTANT NOODLES","node":"RearZone36","opening":1.2,"poses":[[-0.312503814697266,0.739101946353912,-0.299991130828857,-0.00000211617725653923,0.000000437527319263609,0.00000855479720485164],[-0.937498092651367,0.739096105098724,-0.299997329711914,0.0000317602098220959,0.00000697511723046773,-0.0000113537817014731]],"price":6.0,"qty":2,"root":"RearZone36","span":0.95,"x":-21.0,"yaw":3.14159274101257,"z":6.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"bread","kg":0.5,"label":"BREAD","node":"RearZone37","opening":0.41,"poses":[[-0.3125,0.759103059768677,-0.300002098083496,0.0000197628087335033,0.0000126336199173238,-0.0000104841956272139],[-0.9375,0.759099304676056,-0.299996376037598,0.00000609669177720207,0.00000434239700553007,0.0000000742384216323444]],"price":10.0,"qty":2,"root":"RearZone37","span":0.95,"x":-29.0,"yaw":3.14159274101257,"z":12.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"can","kg":1.0,"label":"CAN","node":"RearZone38","opening":0.41,"poses":[[-0.311986923217773,0.799249649047852,-0.299064636230469,0.00135561567731202,0.0000371417118003592,-0.00406764401122928],[-0.937076568603516,0.799245953559875,-0.302657127380371,-0.00267570558935404,-0.0000613346855971031,-0.00378594524227083]],"price":5.0,"qty":2,"root":"RearZone38","span":0.95,"x":-21.0,"yaw":3.14159274101257,"z":12.0}
+RACK {"capacity":4,"clearance":1.2,"height":0.0,"id":"detergent","kg":2.5,"label":"DETERGENT","node":"RearZone39","opening":1.2,"poses":[[-0.0000095367431640625,0.899098038673401,-0.300004005432129,-0.00000827356143418001,-0.0000367846805602312,0.0000273447258223314],[-0.833343505859375,0.899103343486786,-0.300007343292236,-0.0000148233893924044,-0.0000225549447350204,0.0000256280181929469]],"price":30.0,"qty":2,"root":"RearZone39","span":0.95,"x":29.5,"yaw":3.14159274101257,"z":6.0}
+RACK {"capacity":2,"clearance":1.2,"height":0.0,"id":"tv","kg":10.0,"label":"TV","node":"RearZone40","opening":1.2,"poses":[[-0.625,1.02409076690674,-0.000003814697265625,-0.0000146083493746119,0.00000282070914181531,-0.00000761105866331491]],"price":800.0,"qty":1,"root":"RearZone40","span":0.95,"x":29.5,"yaw":3.14159274101257,"z":18.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.55,"id":"chips","kg":0.3,"label":"CHIPS","node":"ZoneSection0_1_instant_noodles","opening":0.31,"poses":[[0.9375,1.27909910678864,-0.45500373840332,-1.57079637050629,0.0000041456510189164,0.0],[0.3125,1.27909827232361,-0.45500373840332,-1.57079637050629,-0.0000211573769774986,0.0],[-0.3125,1.27909803390503,-0.45500373840332,-1.57079637050629,-0.0000206440909096273,0.0],[-0.9375,1.27909922599792,-0.45500373840332,-1.57079637050629,0.00000430933232564712,0.0]],"price":8.0,"qty":4,"root":"ZoneSection0_1","span":0.95,"x":-21.0,"yaw":-3.14159250259399,"z":24.0}
+RACK {"capacity":8,"clearance":0.5,"height":1.0,"id":"can","kg":1.0,"label":"CAN","node":"ZoneSection0_1_can","opening":0.5,"poses":[[0.312168121337891,1.79924929141998,-0.464984893798828,-0.00137071125209332,0.000276474544079974,0.00404559541493654],[-0.311908721923828,1.79925000667572,-0.463638305664063,0.00137080042622983,-0.000199024405446835,-0.00405049324035645],[-0.938877105712891,1.79927551746368,-0.467655181884766,0.000855047954246402,-0.00106484885327518,0.0041060708463192]],"price":5.0,"qty":3,"root":"ZoneSection0_1","span":0.95,"x":-21.0,"yaw":-3.14159250259399,"z":24.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.45,"id":"instant_noodles","kg":0.4,"label":"INSTANT NOODLES","node":"ZoneSection0_2_chips","opening":0.36,"poses":[[0.312502861022949,1.18909811973572,-0.479999542236328,0.0000417320079577621,-0.00000254722112913441,-0.0000351876296917908],[-0.312493324279785,1.18909549713135,-0.480001449584961,0.00000412855069953366,0.0000108936037577223,-0.0000227498694584938],[-0.937495231628418,1.18909478187561,-0.480001449584961,-0.00000190201114946831,-0.00000887692567630438,-0.0000275383154075826]],"price":6.0,"qty":3,"root":"ZoneSection0_2","span":0.95,"x":-13.0,"yaw":-3.14159250259399,"z":24.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.95,"id":"cooking_oil","kg":2.0,"label":"COOKING OIL","node":"ZoneSection0_2_can","opening":0.5,"poses":[[0.312498092651367,1.79909765720367,-0.479997634887695,0.0000168744791153586,0.00000519177137903171,0.0000146101892823935],[-0.312501907348633,1.79909563064575,-0.479995727539063,0.00000429249303124379,0.0000111875879156287,0.000017938831661013],[-0.937503814697266,1.79909920692444,-0.479988098144531,0.0000251795736403437,0.0000145966041600332,0.0000358365650754422]],"price":35.0,"qty":3,"root":"ZoneSection0_2","span":0.95,"x":-13.0,"yaw":-3.14159250259399,"z":24.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.55,"id":"can","kg":1.0,"label":"CAN","node":"ZoneSection0_3_cereal","opening":0.46,"poses":[[0.313436031341553,1.34925866127014,-0.467399597167969,0.00102194200735539,-0.000086881329480093,-0.00417321687564254],[-0.314136028289795,1.34925878047943,-0.467077255249023,-0.00221614143811166,0.0000911336101125926,-0.00367710366845131],[-0.938869953155518,1.34927546977997,-0.467655181884766,0.000855180434882641,-0.00106526270974427,0.00410617049783468]],"price":5.0,"qty":3,"root":"ZoneSection0_3","span":0.95,"x":-6.0,"yaw":-3.14159250259399,"z":24.0}
+RACK {"capacity":8,"clearance":0.5,"height":1.15,"id":"chips","kg":0.3,"label":"CHIPS","node":"ZoneSection0_3_chips","opening":0.5,"poses":[[0.312499523162842,1.94909834861755,-0.499998092651367,-0.0000194942913367413,-0.0000221738573600305,-0.00000199709484149935],[-0.312499046325684,1.94909858703613,-0.50001335144043,-0.000110467961349059,0.0000194990370800952,-0.000014984010704211],[-0.937504768371582,1.94910204410553,-0.500009536743164,-0.0000650118890916929,-0.0000101648647614638,-0.00000132428931465256]],"price":8.0,"qty":3,"root":"ZoneSection0_3","span":0.95,"x":-6.0,"yaw":-3.14159250259399,"z":24.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.55,"id":"bread","kg":0.5,"label":"BREAD","node":"ZoneSection1_1_instant_noodles","opening":0.26,"poses":[[-0.3125,1.30910050868988,-0.485004425048828,0.00000777121567807626,0.0000062793319557386,-0.00000361131378667778],[-0.9375,1.30909848213196,-0.485004425048828,-0.0000038105279145384,0.0000119521109809284,0.00000102510114174947]],"price":10.0,"qty":2,"root":"ZoneSection1_1","span":0.95,"x":-21.0,"yaw":-3.14159250259399,"z":30.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.95,"id":"cereal","kg":0.8,"label":"CEREAL","node":"ZoneSection1_1_chips","opening":0.5,"poses":[[0.312494277954102,1.79909837245941,-0.499982833862305,0.0000494778796564788,0.0000178593818418449,0.0000368828696082346],[-0.3125,1.79909420013428,-0.500009536743164,-0.0000391888934245799,-0.0000103699749161024,0.00000176298453880008],[-0.9375,1.7990984916687,-0.5,-0.0000112082616396947,0.0000124798662000103,0.00000974515569396317]],"price":18.0,"qty":3,"root":"ZoneSection1_1","span":0.95,"x":-21.0,"yaw":-3.14159250259399,"z":30.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.65,"id":"chips","kg":0.3,"label":"CHIPS","node":"ZoneSection1_2_juice","opening":0.5,"poses":[[0.937498092651367,1.4491024017334,-0.500009536743164,-0.000047593297495041,-0.0000136743801704142,-0.00000676482704875525],[0.3125,1.44909858703613,-0.499998092651367,-0.0000196673445316264,-0.0000224012692342512,-0.00000344615841640916],[-0.312499046325684,1.44910264015198,-0.500007629394531,-0.0000413601737818681,-0.00000391892763218493,-0.0000102053199952934],[-0.937500953674316,1.44910204410553,-0.500009536743164,-0.0000650118890916929,-0.0000101648647614638,-0.00000132428931465256]],"price":8.0,"qty":4,"root":"ZoneSection1_2","span":0.95,"x":-13.0,"yaw":-3.14159250259399,"z":30.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.55,"id":"juice","kg":1.5,"label":"JUICE","node":"ZoneSection1_3_milk","opening":0.5,"poses":[[0.312499046325684,1.38909804821014,-0.484994888305664,-0.00000808155073173111,0.0000128935480461223,0.0000151730300785857],[-0.312503337860107,1.38910055160522,-0.48499870300293,0.00000171618137301266,-0.0000172289019246819,0.0000105491890280973],[-0.937508583068848,1.38909983634949,-0.484991073608398,0.0000070397127274191,0.0000120704044093145,0.0000444566103396937]],"price":20.0,"qty":3,"root":"ZoneSection1_3","span":0.95,"x":-6.0,"yaw":-3.14159250259399,"z":30.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.75,"id":"instant_noodles","kg":0.4,"label":"INSTANT NOODLES","node":"ZoneSection1_4_shampoo","opening":0.5,"poses":[[0.312501430511475,1.48909652233124,-0.479999542236328,0.0000374693736375775,0.0000126286968225031,-0.0000208120764000341],[-0.312493801116943,1.48909544944763,-0.480001449584961,0.00000428542125519016,0.0000107678542917711,-0.0000224807481572498],[-0.937495708465576,1.48909473419189,-0.480003356933594,-0.0000017809979908634,-0.00000873143289936706,-0.0000275092606898397]],"price":6.0,"qty":3,"root":"ZoneSection1_4","span":0.95,"x":6.0,"yaw":-3.14159250259399,"z":30.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.55,"id":"chips","kg":0.3,"label":"CHIPS","node":"RearZone38_instant_noodles","opening":0.26,"poses":[[0.3125,1.27909827232361,-0.455005645751953,-1.57079637050629,-0.0000211573769774986,0.0],[-0.3125,1.27909803390503,-0.455005645751953,-1.57079637050629,-0.0000206441545742564,0.0],[-0.9375,1.27909922599792,-0.455008506774902,-1.57079637050629,0.00000430933232564712,0.0]],"price":8.0,"qty":3,"root":"RearZone38","span":0.95,"x":-21.0,"yaw":-3.14159250259399,"z":12.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.95,"id":"cereal","kg":0.8,"label":"CEREAL","node":"RearZone38_chips","opening":0.5,"poses":[[0.312494277954102,1.79909837245941,-0.499988555908203,0.0000493861589347944,0.00001779718331818,0.0000369718072761316],[-0.3125,1.79909443855286,-0.500007629394531,-0.0000288556184386835,0.00000900280792848207,-0.000000534002197127847],[-0.9375,1.7990984916687,-0.499998092651367,-0.0000112992875074269,0.0000126209679365275,0.00000975232615019195]],"price":18.0,"qty":3,"root":"RearZone38","span":0.95,"x":-21.0,"yaw":-3.14159250259399,"z":12.0}
+RACK {"capacity":8,"clearance":0.5,"height":0.55,"id":"milk","kg":1.5,"label":"MILK","node":"RearZone37_cereal","opening":0.5,"poses":[[0.312494277954102,1.43910014629364,-0.480002403259277,-0.0000202578394237207,0.00000330781085722265,0.0000399125310650561],[-0.312507629394531,1.43910050392151,-0.479998588562012,-0.00000710251879354473,-0.000000355614304226037,0.0000467046083940659],[-0.937501907348633,1.43909788131714,-0.480008125305176,-0.0000323641288559884,0.0000133566563818022,0.000031894651328912]],"price":15.0,"qty":3,"root":"RearZone37","span":0.95,"x":-29.0,"yaw":-3.14159250259399,"z":12.0}
+RACK {"capacity":6,"clearance":0.5,"height":0.55,"id":"detergent","kg":2.5,"label":"DETERGENT","node":"ShampooShelf_cooking_oil","opening":0.5,"poses":[[-0.00000762939453125,1.44910132884979,-0.455008506774902,-0.0000307695190713275,-0.0000170351067936281,0.0000349018555425573],[-0.833343505859375,1.44910287857056,-0.455008506774902,-0.0000312009651679546,-0.0000316739242407493,0.0000393486079701688]],"price":30.0,"qty":2,"root":"ShampooShelf","span":0.95,"x":23.0,"yaw":-3.14159250259399,"z":12.0}
+DELIVERY arrived #1 Delivered=6
+FIRST ["can",5.0,1.0,3.3,27.0]
+FIRST ["watermelon",50.0,4.0,6.0,15.4285714285714]
+FIRST ["tv",800.0,10.0,51.0,8.30769230769231]
+FIRST ["can",5.0,1.0,3.3,27.0]
+FIRST ["watermelon",50.0,4.0,6.0,15.4285714285714]
+FIRST ["microwave",300.0,7.0,21.0,10.8]
+PASS: six physical products on delivery 1
+PASS: active shipment can
+PASS: active shipment watermelon
+PASS: active shipment tv
+PASS: active shipment can
+PASS: active shipment watermelon
+PASS: active shipment microwave
+DELIVERY departed { "Delivered": 6, "Unloaded": 0, "Left Behind": 6 }
+DELIVERY arrived #2 Delivered=6
+PASS: six physical products on delivery 2
+PASS: active shipment can
+PASS: active shipment bread
+PASS: active shipment milk
+PASS: active shipment can
+PASS: active shipment bread
+PASS: active shipment milk
+DELIVERY departed { "Delivered": 6, "Unloaded": 0, "Left Behind": 6 }
+DELIVERY arrived #3 Delivered=6
+PASS: six physical products on delivery 3
+PASS: active shipment glass_drink
+PASS: active shipment detergent
+PASS: active shipment watermelon
+PASS: active shipment glass_drink
+PASS: active shipment detergent
+PASS: active shipment watermelon
+DELIVERY departed { "Delivered": 6, "Unloaded": 0, "Left Behind": 6 }
+DELIVERY arrived #4 Delivered=6
+PASS: six physical products on delivery 4
+PASS: active shipment frying_pan
+PASS: active shipment microwave
+PASS: active shipment tv
+PASS: active shipment frying_pan
+PASS: active shipment microwave
+PASS: active shipment tv
+DELIVERY departed { "Delivered": 6, "Unloaded": 0, "Left Behind": 6 }
+DELIVERY arrived #5 Delivered=6
+PASS: six physical products on delivery 5
+PASS: active shipment chips
+PASS: active shipment instant_noodles
+PASS: active shipment cereal
+PASS: active shipment chips
+PASS: active shipment instant_noodles
+PASS: active shipment cereal
+DELIVERY departed { "Delivered": 6, "Unloaded": 0, "Left Behind": 6 }
+DELIVERY arrived #6 Delivered=6
+PASS: six physical products on delivery 6
+PASS: active shipment juice
+PASS: active shipment cooking_oil
+PASS: active shipment shampoo
+PASS: active shipment juice
+PASS: active shipment cooking_oil
+PASS: active shipment shampoo
+DELIVERY departed { "Delivered": 6, "Unloaded": 0, "Left Behind": 6 }
+DELIVERY arrived #7 Delivered=6
+PASS: six physical products on delivery 7
+PASS: active shipment toilet_paper
+PASS: active shipment rice_bag
+PASS: active shipment vacuum_cleaner
+PASS: active shipment toilet_paper
+PASS: active shipment rice_bag
+PASS: active shipment vacuum_cleaner
+DELIVERY departed { "Delivered": 6, "Unloaded": 0, "Left Behind": 6 }
+PASS: first manifest and six subsequent shipments
+PASS: one pair can
+PASS: one pair bread
+PASS: one pair milk
+PASS: one pair glass_drink
+PASS: one pair detergent
+PASS: one pair watermelon
+PASS: one pair frying_pan
+PASS: one pair microwave
+PASS: one pair tv
+PASS: one pair chips
+PASS: one pair instant_noodles
+PASS: one pair cereal
+PASS: one pair juice
+PASS: one pair cooking_oil
+PASS: one pair shampoo
+PASS: one pair toilet_paper
+PASS: one pair rice_bag
+PASS: one pair vacuum_cleaner
+AUTO STOCK COMPLETE: 187 products
+PASS: one full restock
+AUTO STOCK COMPLETE: 0 products
+PASS: repeat cannot overfill
+FULL CanShelf 8 8
+PASS: full CanShelf
+FULL WatermelonShelf 5 5
+PASS: full WatermelonShelf
+FULL ApplianceShelf 3 3
+PASS: full ApplianceShelf
+FULL BreadShelf 8 8
+PASS: full BreadShelf
+FULL MilkShelf 8 8
+PASS: full MilkShelf
+FULL GlassDrinkShelf 8 8
+PASS: full GlassDrinkShelf
+FULL DetergentShelf 8 8
+PASS: full DetergentShelf
+FULL FryingPanShelf 4 4
+PASS: full FryingPanShelf
+FULL MicrowaveShelf 3 3
+PASS: full MicrowaveShelf
+FULL TVShelf 2 2
+PASS: full TVShelf
+FULL ChipsShelf 8 8
+PASS: full ChipsShelf
+FULL InstantNoodlesShelf 8 8
+PASS: full InstantNoodlesShelf
+FULL CerealShelf 8 8
+PASS: full CerealShelf
+FULL JuiceShelf 8 8
+PASS: full JuiceShelf
+FULL CookingOilShelf 8 8
+PASS: full CookingOilShelf
+FULL ShampooShelf 8 8
+PASS: full ShampooShelf
+FULL ToiletPaperShelf 4 4
+PASS: full ToiletPaperShelf
+FULL RiceBagShelf 4 4
+PASS: full RiceBagShelf
+FULL VacuumCleanerShelf 4 4
+PASS: full VacuumCleanerShelf
+FULL ZoneSection0_0 4 4
+PASS: full ZoneSection0_0
+FULL ZoneSection0_1 4 4
+PASS: full ZoneSection0_1
+FULL ZoneSection0_2 4 4
+PASS: full ZoneSection0_2
+FULL ZoneSection0_3 4 4
+PASS: full ZoneSection0_3
+FULL ZoneSection0_4 4 4
+PASS: full ZoneSection0_4
+FULL ZoneSection0_5 3 3
+PASS: full ZoneSection0_5
+FULL ZoneSection0_6 2 2
+PASS: full ZoneSection0_6
+FULL ZoneSection0_7 4 4
+PASS: full ZoneSection0_7
+FULL ZoneSection1_0 4 4
+PASS: full ZoneSection1_0
+FULL ZoneSection1_1 4 4
+PASS: full ZoneSection1_1
+FULL ZoneSection1_2 4 4
+PASS: full ZoneSection1_2
+FULL ZoneSection1_3 4 4
+PASS: full ZoneSection1_3
+FULL ZoneSection1_4 4 4
+PASS: full ZoneSection1_4
+FULL ZoneSection1_5 4 4
+PASS: full ZoneSection1_5
+FULL ZoneSection1_6 4 4
+PASS: full ZoneSection1_6
+FULL ZoneSection1_7 4 4
+PASS: full ZoneSection1_7
+FULL RearZone35 4 4
+PASS: full RearZone35
+FULL RearZone36 4 4
+PASS: full RearZone36
+FULL RearZone37 4 4
+PASS: full RearZone37
+FULL RearZone38 4 4
+PASS: full RearZone38
+FULL RearZone39 4 4
+PASS: full RearZone39
+FULL RearZone40 2 2
+PASS: full RearZone40
+FULL ZoneSection0_1_instant_noodles 8 8
+PASS: full ZoneSection0_1_instant_noodles
+FULL ZoneSection0_1_can 8 8
+PASS: full ZoneSection0_1_can
+FULL ZoneSection0_2_chips 8 8
+PASS: full ZoneSection0_2_chips
+FULL ZoneSection0_2_can 8 8
+PASS: full ZoneSection0_2_can
+FULL ZoneSection0_3_cereal 8 8
+PASS: full ZoneSection0_3_cereal
+FULL ZoneSection0_3_chips 8 8
+PASS: full ZoneSection0_3_chips
+FULL ZoneSection1_1_instant_noodles 8 8
+PASS: full ZoneSection1_1_instant_noodles
+FULL ZoneSection1_1_chips 8 8
+PASS: full ZoneSection1_1_chips
+FULL ZoneSection1_2_juice 8 8
+PASS: full ZoneSection1_2_juice
+FULL ZoneSection1_3_milk 8 8
+PASS: full ZoneSection1_3_milk
+FULL ZoneSection1_4_shampoo 8 8
+PASS: full ZoneSection1_4_shampoo
+FULL RearZone38_instant_noodles 8 8
+PASS: full RearZone38_instant_noodles
+FULL RearZone38_chips 8 8
+PASS: full RearZone38_chips
+FULL RearZone37_cereal 8 8
+PASS: full RearZone37_cereal
+FULL ShampooShelf_cooking_oil 6 6
+PASS: full ShampooShelf_cooking_oil
+layout completed failures: 0
+HEADLESS TEST completed

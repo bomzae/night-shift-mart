@@ -1,5 +1,11 @@
 # NIGHT SHIFT MART — 아트 방향 검토
 
+## 상품 시안 C · Prompt 14.19 고정 진열
+
+14.18.4 QA를 통과한 18종 모델·UV·물리 규격을 유지한다. [매장 배치도](artifacts/prompt14_19/images/layout.png)와 [진열 대조표](artifacts/prompt14_19/qa/shelves.csv)에 37개 매대와 56개 진열 구역의 현재 상품을 기록했다. 영문 표식과 매대 색은 해당 단의 실제 상품 정의를 따른다. 원본 노드명과 현재 상품 ID는 다를 수 있다.
+
+좁은 단에서는 포장의 기존 면을 활용한다. S09·S17 우유와 S18 시리얼은 옆으로, S07·S08 중단 감자칩은 넓은 면을 위로 놓는다. S13 식용유와 S31 세제는 세운다. S22에는 진공청소기 1개, 첫 배송에는 TV와 전자레인지가 1개씩 들어간다. 호환용 가전은 명시적으로 불러올 때만 예전 기본 도형을 유지한다. [실제 교체 비교](artifacts/prompt14_19/images/delivery.png)
+
 ## 상품 시안 C · Prompt 14.17 레트로 가전
 
 사용자가 14.16의 생활·주방용품 4종을 승인했다. 앞선 15종을 보존하고 활성 상품의 마지막 3종을 실물 형태로 적용했다. [세 가전](artifacts/prompt14_17/blender/appliances.png) · [네 방향](artifacts/prompt14_17/comparison/turnaround.png) · [18종 같은 축척](artifacts/prompt14_17/blender/all_products.png) · [Main 교체 전후](artifacts/prompt14_17/comparison/before_after.png)
@@ -351,7 +357,7 @@ Blender에서 `normal_customer.blend`를 열고 타임라인을 재생하면 Idl
 | toilet_paper / Toilet Paper | .65×.45×.40 / 1.8 / Box | C안 · 심지가 보이는 흰 롤 두 개, 민트색 포장과 흰 깃털 |
 | rice_bag / Rice Bag | .55×.30×.40 / 5 / Box | C안 · 양옆이 접힌 크림색 포대, 밥그릇과 벼 이삭 |
 | vacuum_cleaner / Vacuum Cleaner | .60×.75×.50 / 6 / Box | C안 · 코랄색 몸체, 크림색 바퀴 중심부, 아치형 손잡이와 바닥 흡입구 |
-| appliance / Appliance (legacy) | .70×.60×.50 / 8 / Box | 호환용 주황색 기본 도형. 활성 목록에서 제외되지만 기존 ApplianceShelf 초기 재고에 1개가 표시된다. |
+| appliance / Appliance (legacy) | .70×.60×.50 / 8 / Box | 호환 데이터 전용 주황색 기본 도형. 14.19부터 신규 게임의 진열과 배송에서 제외한다. |
 
 면·시리얼·주스·샴푸는 명도와 주색, 큰 그림을 달리해 진열 거리에서도 구분한다. 음식이라고 모두 작은 물건은 아니다(수박4kg). 질량을 색만으로 암시하지 않고 부피, 두께, 재질, 들고 움직일 때의 기존 반응을 함께 사용한다. TV·전자레인지의 무게 차이와 뒤쪽 충돌 시 전면 낙하가 메시 교체 후에도 보이는지 확인한다.
 

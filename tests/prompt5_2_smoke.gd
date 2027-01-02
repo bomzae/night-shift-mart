@@ -3,7 +3,7 @@ extends "res://tests/prompt4_smoke.gd"
 func stage_pickup(buyer: BasicCustomer, type: StringName) -> StockShelf:
 	# Focused transaction fixture: route integration is tested separately below.
 	buyer.set_physics_process(false)
-	var shelf: StockShelf = mart.get_node("Shelves/" + {&"can": "CanShelf", &"watermelon": "WatermelonShelf", &"appliance": "ApplianceShelf"}[type])
+	var shelf: StockShelf = mart.get_node("Shelves/" + ProductCatalog.find(type).shelf_name)
 	buyer.state = BasicCustomer.State.SHOP
 	buyer.shopping_shelf = shelf
 	return shelf

@@ -181,21 +181,19 @@ func pickup_from_shelf(customer: BasicCustomer, shelf: StockShelf, type: StringN
 	# Validate every reserved unit before committing this shelf's pickup. No awaits.
 	if customer.resolved or customer.state != BasicCustomer.State.SHOP or customer.shopping_shelf != shelf or customer.visited_types.has(type):
 		return false
-	for item in customer.picked_items:
-		if item.product_type == type:
-			return false
 	if not valid_goods(customer):
 		out_of_stock(customer)
 		return false
 	var selected: Array[GrabbableBody] = []
 	for body in customer.goods:
-		if body.product_type == type:
-			if not shelf.has_stock(body):
-				out_of_stock(customer)
-				return false
+		if body.product_type == type and shelf.has_stock(body):
 			selected.append(body)
-	if selected.is_empty() or selected.size() != customer.purchase_types.count(type):
-		out_of_stock(customer)
+	if selected.is_empty():
+		# A replacement reservation can move to another rack en route.
+		customer.release_shopping_points()
+		customer.shopping_point_index = -1
+		customer.waypoints.clear()
+		customer.state = BasicCustomer.State.STORE
 		return false
 	for body in selected:
 		customer.picked_items.append({"product_type": body.product_type, "price": body.price, "source_id": body.get_instance_id()})

@@ -1,0 +1,220 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PASS: ZoneSection0_2 rice_bag back=false starter Grab
+PASS: ZoneSection0_2 rice_bag back=false extraction
+INSERT ZoneSection0_2 rice_bag back=false valid=true extracted=0.89074897766113 reason=valid local=(0.624997, 0.80491, 0.459116) goal=(0.624997, 0.805011, 0.450001) rot=(-0.000611, -179.999, 0.001839)
+PASS: ZoneSection0_2 rice_bag back=false valid preview
+REST ZoneSection0_2 rice_bag back=false (0.624999, 0.797065, 0.454401) stock=true v=(-0.000055, 0.000001, 0.000011) w=(0.000061, 0.000153, 0.000242) rot=(0.000019, -179.9994, 0.000662)
+PASS: ZoneSection0_2 rice_bag back=false settled depth
+PASS: ZoneSection0_2 rice_bag back=true starter Grab
+PASS: ZoneSection0_2 rice_bag back=true extraction
+INSERT ZoneSection0_2 rice_bag back=true valid=true extracted=0.86470413208008 reason=valid local=(0.624999, 0.804974, -0.37196) goal=(0.624999, 0.805006, -0.379999) rot=(-0.000046, -179.9986, -0.001205)
+PASS: ZoneSection0_2 rice_bag back=true valid preview
+REST ZoneSection0_2 rice_bag back=true (0.625, 0.797089, -0.376118) stock=true v=(0.000029, 0.000023, -0.000035) w=(-0.000037, 0.000102, -0.000036) rot=(-0.000512, -179.998, -0.001753)
+PASS: ZoneSection0_2 rice_bag back=true settled depth
+AUTO STOCK COMPLETE: 131 products
+PASS: ZoneSection1_1 milk back=false starter Grab
+PASS: ZoneSection1_1 milk back=false extraction
+INSERT ZoneSection1_1 milk back=false valid=true extracted=1.02500343322754 reason=valid local=(-0.312475, 0.801505, 0.534164) goal=(-0.312496, 0.801668, 0.525) rot=(0.011741, 179.9883, 89.6073)
+PASS: ZoneSection1_1 milk back=false valid preview
+REST ZoneSection1_1 milk back=false (-0.316429, 0.769262, 0.52581) stock=true v=(0.000022, 0.000016, 0.000036) w=(0.000033, -0.000166, -0.000004) rot=(0.001055, 179.8546, 91.02084)
+PASS: ZoneSection1_1 milk back=false settled depth
+PASS: ZoneSection1_1 milk back=true starter Grab
+PASS: ZoneSection1_1 milk back=true extraction
+INSERT ZoneSection1_1 milk back=true valid=true extracted=1.02499580383301 reason=valid local=(-0.316433, 0.804045, -0.388235) goal=(-0.316429, 0.804124, -0.379999) rot=(0.002119, 179.8539, 90.98782)
+PASS: ZoneSection1_1 milk back=true valid preview
+REST ZoneSection1_1 milk back=true (-0.312443, 0.769703, -0.380745) stock=true v=(0.000062, 0.000011, 0.000027) w=(0.000355, -0.000068, 0.000043) rot=(0.017165, 179.713, 89.10152)
+PASS: ZoneSection1_1 milk back=true settled depth
+AUTO STOCK COMPLETE: 131 products
+PASS: ZoneSection0_3 milk back=false starter Grab
+PASS: ZoneSection0_3 milk back=false extraction
+INSERT ZoneSection0_3 milk back=false valid=true extracted=1.02500343322754 reason=valid local=(-0.312518, 0.801504, 0.534164) goal=(-0.312497, 0.801667, 0.525) rot=(-0.011609, -179.9882, 89.6073)
+PASS: ZoneSection0_3 milk back=false valid preview
+REST ZoneSection0_3 milk back=false (-0.316342, 0.767798, 0.530464) stock=true v=(-0.000059, 0.000003, 0.000019) w=(0.00037, 0.000136, 0.000048) rot=(0.484563, 179.6328, 90.41728)
+PASS: ZoneSection0_3 milk back=false settled depth
+PASS: ZoneSection0_3 milk back=true starter Grab
+PASS: ZoneSection0_3 milk back=true extraction
+INSERT ZoneSection0_3 milk back=true valid=true extracted=1.02499580383301 reason=valid local=(-0.316343, 0.802694, -0.389582) goal=(-0.316342, 0.802791, -0.379999) rot=(0.482356, 179.6336, 90.41702)
+PASS: ZoneSection0_3 milk back=true valid preview
+REST ZoneSection0_3 milk back=true (-0.313738, 0.764999, -0.384073) stock=true v=(0.000026, -0.000035, -0.00004) w=(-0.000069, 0.00009, 0.000027) rot=(-0.000071, -179.7972, 89.99997)
+PASS: ZoneSection0_3 milk back=true settled depth
+AUTO STOCK COMPLETE: 131 products
+PASS: ZoneSection0_2_can cooking_oil back=false starter Grab
+PASS: ZoneSection0_2_can cooking_oil back=false extraction
+INSERT ZoneSection0_2_can cooking_oil back=false valid=true extracted=2.27915000915527 reason=valid local=(0.312457, 1.824768, 0.027061) goal=(0.3125, 1.825, 0.018887) rot=(-0.0, -9.364372, -0.0)
+PASS: ZoneSection0_2_can cooking_oil back=false valid preview
+REST ZoneSection0_2_can cooking_oil back=false (0.312482, 1.798368, 0.020248) stock=true v=(0.000101, 0.000023, -0.000004) w=(0.000113, 0.000067, -0.000461) rot=(-0.001668, -9.378726, -0.001661)
+PASS: ZoneSection0_2_can cooking_oil back=false settled depth
+PASS: ZoneSection0_2_can cooking_oil back=true starter Grab
+PASS: ZoneSection0_2_can cooking_oil back=true extraction
+INSERT ZoneSection0_2_can cooking_oil back=true valid=true extracted=2.27915000915527 reason=valid local=(0.312477, 1.824979, -0.371492) goal=(0.312482, 1.825, -0.379999) rot=(0.0, -9.373268, 0.0)
+PASS: ZoneSection0_2_can cooking_oil back=true valid preview
+REST ZoneSection0_2_can cooking_oil back=true (0.312471, 1.798406, -0.378576) stock=true v=(0.000062, 0.000002, -0.000017) w=(0.000098, -0.00001, -0.000256) rot=(-0.002769, -9.383351, -0.002906)
+PASS: ZoneSection0_2_can cooking_oil back=true settled depth
+PASS: real dislodgement ZoneSection0_2_can
+AUTO STOCK COMPLETE: 131 products
+PASS: ShampooShelf_cooking_oil detergent back=false starter Grab
+PASS: ShampooShelf_cooking_oil detergent back=false extraction
+INSERT ShampooShelf_cooking_oil detergent back=false valid=true extracted=2.30474090576172 reason=valid local=(-0.000036, 1.464928, -0.002934) goal=(-0.00001, 1.465, -0.012239) rot=(0.0, -9.345428, 0.0)
+PASS: ShampooShelf_cooking_oil detergent back=false valid preview
+REST ShampooShelf_cooking_oil detergent back=false (-0.000021, 1.449074, -0.009222) stock=true v=(0.000007, 0.000066, 0.000062) w=(0.000147, -0.000036, -0.000025) rot=(0.000411, -9.354055, -0.000449)
+PASS: ShampooShelf_cooking_oil detergent back=false settled depth
+PASS: ShampooShelf_cooking_oil detergent back=true starter Grab
+PASS: ShampooShelf_cooking_oil detergent back=true extraction
+INSERT ShampooShelf_cooking_oil detergent back=true valid=true extracted=2.30474090576172 reason=valid local=(-0.000031, 1.464983, -0.371228) goal=(-0.000023, 1.465, -0.38) rot=(-0.0, -9.349125, 0.0)
+PASS: ShampooShelf_cooking_oil detergent back=true valid preview
+REST ShampooShelf_cooking_oil detergent back=true (-0.000011, 1.449089, -0.377158) stock=true v=(-0.000053, -0.000004, 0.000039) w=(0.000108, 0.000096, -0.000065) rot=(0.001179, -9.354585, 0.00106)
+PASS: ShampooShelf_cooking_oil detergent back=true settled depth
+PASS: real dislodgement ShampooShelf_cooking_oil
+AUTO STOCK COMPLETE: 131 products
+PASS: RearZone38_instant_noodles chips back=false starter Grab
+PASS: RearZone38_instant_noodles chips back=false extraction
+INSERT RearZone38_instant_noodles chips back=false valid=true extracted=2.23428821563721 reason=valid local=(0.312658, 1.306296, 0.005713) goal=(0.312498, 1.305846, 0.014162) rot=(-89.72732, -90.67428, -89.05227)
+PASS: RearZone38_instant_noodles chips back=false valid preview
+REST RearZone38_instant_noodles chips back=false (0.311939, 1.278062, 0.012745) stock=true v=(0.000007, 0.00001, 0.000049) w=(-0.00014, -0.000068, 0.000217) rot=(-89.85598, 91.47184, 88.79929)
+PASS: RearZone38_instant_noodles chips back=false settled depth
+PASS: RearZone38_instant_noodles chips back=true starter Grab
+PASS: RearZone38_instant_noodles chips back=true extraction
+INSERT RearZone38_instant_noodles chips back=true valid=true extracted=2.23428821563721 reason=valid local=(0.312054, 1.306105, -0.388556) goal=(0.311937, 1.305844, -0.38) rot=(-89.72732, -90.67458, -89.05263)
+PASS: RearZone38_instant_noodles chips back=true valid preview
+REST RearZone38_instant_noodles chips back=true (0.311365, 1.278026, -0.381433) stock=true v=(0.000008, 0.000007, 0.000049) w=(-0.000142, -0.000066, 0.000204) rot=(-89.85598, 91.47285, 88.798)
+PASS: RearZone38_instant_noodles chips back=true settled depth
+AUTO STOCK COMPLETE: 131 products
+PASS: ZoneSection0_1_instant_noodles chips back=false starter Grab
+PASS: ZoneSection0_1_instant_noodles chips back=false extraction
+INSERT ZoneSection0_1_instant_noodles chips back=false valid=true extracted=2.23428916931152 reason=valid local=(0.93766, 1.306296, 0.005713) goal=(0.9375, 1.305846, 0.014162) rot=(-89.72732, -90.67428, -89.05227)
+PASS: ZoneSection0_1_instant_noodles chips back=false valid preview
+REST ZoneSection0_1_instant_noodles chips back=false (0.936941, 1.278063, 0.012747) stock=true v=(0.000006, 0.000013, 0.000048) w=(-0.00013, -0.000071, 0.000229) rot=(-89.85598, 91.45979, 88.81135)
+PASS: ZoneSection0_1_instant_noodles chips back=false settled depth
+PASS: ZoneSection0_1_instant_noodles chips back=true starter Grab
+PASS: ZoneSection0_1_instant_noodles chips back=true extraction
+INSERT ZoneSection0_1_instant_noodles chips back=true valid=true extracted=2.23428916931152 reason=valid local=(0.937057, 1.306105, -0.388554) goal=(0.936941, 1.305844, -0.379999) rot=(-89.72732, -90.67458, -89.05263)
+PASS: ZoneSection0_1_instant_noodles chips back=true valid preview
+REST ZoneSection0_1_instant_noodles chips back=true (0.936369, 1.278027, -0.381435) stock=true v=(0.000007, 0.00001, 0.000049) w=(-0.000136, -0.000067, 0.000214) rot=(-89.85598, 91.46531, 88.80554)
+PASS: ZoneSection0_1_instant_noodles chips back=true settled depth
+AUTO STOCK COMPLETE: 131 products
+PASS: ZoneSection1_3 cereal back=false starter Grab
+PASS: ZoneSection1_3 cereal back=false extraction
+INSERT ZoneSection1_3 cereal back=false valid=true extracted=2.42245674133301 reason=valid local=(-0.312384, 0.824907, 0.558914) goal=(-0.312503, 0.825493, 0.549999) rot=(-0.276595, 179.7234, -89.99649)
+PASS: ZoneSection1_3 cereal back=false valid preview
+REST ZoneSection1_3 cereal back=false (-0.312483, 0.798792, 0.551485) stock=true v=(-0.00001, -0.000022, -0.00002) w=(-0.000189, 0.000295, 0.000132) rot=(-0.271867, 179.7257, -89.99693)
+PASS: ZoneSection1_3 cereal back=false settled depth
+PASS: ZoneSection1_3 cereal back=true starter Grab
+PASS: ZoneSection1_3 cereal back=true extraction
+INSERT ZoneSection1_3 cereal back=true valid=true extracted=2.42245674133301 reason=valid local=(-0.312479, 0.825463, -0.389711) goal=(-0.312483, 0.825488, -0.379999) rot=(-0.271631, 179.7283, -89.99559)
+PASS: ZoneSection1_3 cereal back=true valid preview
+REST ZoneSection1_3 cereal back=true (-0.312488, 0.79889, -0.381626) stock=true v=(0.00001, 0.000005, 0.000051) w=(0.000242, 0.000069, -0.000039) rot=(-0.273567, 179.7294, -89.99577)
+PASS: ZoneSection1_3 cereal back=true settled depth
+AUTO STOCK COMPLETE: 131 products
+PASS: ZoneSection0_1 juice back=false starter Grab
+PASS: ZoneSection0_1 juice back=false extraction
+INSERT ZoneSection0_1 juice back=false valid=true extracted=2.44245338439941 reason=valid local=(-0.312469, 0.855049, 0.535723) goal=(-0.312496, 0.855, 0.527056) rot=(-0.0, -9.374997, -0.0)
+PASS: ZoneSection0_1 juice back=false valid preview
+REST ZoneSection0_1 juice back=false (-0.312479, 0.839128, 0.529869) stock=true v=(-0.000015, 0.000023, -0.00001) w=(-0.000081, 0.000121, -0.000221) rot=(0.000034, -9.390659, 0.002959)
+PASS: ZoneSection0_1 juice back=false settled depth
+PASS: ZoneSection0_1 juice back=true starter Grab
+PASS: ZoneSection0_1 juice back=true extraction
+INSERT ZoneSection0_1 juice back=true valid=true extracted=1.22483444213867 reason=valid local=(-0.312479, 0.854982, -0.388338) goal=(-0.312479, 0.855006, -0.379999) rot=(-0.001163, -9.389264, 0.001849)
+PASS: ZoneSection0_1 juice back=true valid preview
+REST ZoneSection0_1 juice back=true (-0.312483, 0.839097, -0.382706) stock=true v=(0.000029, -0.000017, 0.000022) w=(-0.000069, 0.000222, -0.000215) rot=(-0.001172, -9.38977, 0.000814)
+PASS: ZoneSection0_1 juice back=true settled depth
+AUTO STOCK COMPLETE: 131 products
+PASS: RearZone37_cereal milk back=false starter Grab
+PASS: RearZone37_cereal milk back=false extraction
+INSERT RearZone37_cereal milk back=false valid=true extracted=2.27984619140625 reason=valid local=(0.312359, 1.464641, 0.029981) goal=(0.312492, 1.465, 0.021264) rot=(0.0, -9.399137, 0.0)
+PASS: RearZone37_cereal milk back=false valid preview
+REST RearZone37_cereal milk back=false (0.312468, 1.438345, 0.022707) stock=true v=(-0.000077, 0.000028, 0.000034) w=(0.000211, 0.000091, 0.0003) rot=(0.002082, -9.414698, -0.001268)
+PASS: RearZone37_cereal milk back=false settled depth
+PASS: RearZone37_cereal milk back=true starter Grab
+PASS: RearZone37_cereal milk back=true extraction
+INSERT RearZone37_cereal milk back=true valid=true extracted=2.27984619140625 reason=valid local=(0.312447, 1.464953, -0.371563) goal=(0.312466, 1.465, -0.380001) rot=(-0.0, -9.41011, 0.0)
+PASS: RearZone37_cereal milk back=true valid preview
+REST RearZone37_cereal milk back=true (0.312466, 1.438398, -0.37859) stock=true v=(-0.000003, 0.000036, -0.00003) w=(-0.000076, 0.000165, 0.000122) rot=(-0.00121, -9.419086, -0.000423)
+PASS: RearZone37_cereal milk back=true settled depth
+AUTO STOCK COMPLETE: 131 products
+PASS: ZoneSection0_0 rice_bag back=false starter Grab
+PASS: ZoneSection0_0 rice_bag back=false extraction
+INSERT ZoneSection0_0 rice_bag back=false valid=true extracted=0.89074897766113 reason=valid local=(0.000034, 0.824953, 0.426235) goal=(0.0, 0.825011, 0.417486) rot=(0.000424, 10.68365, -0.001961)
+PASS: ZoneSection0_0 rice_bag back=false valid preview
+REST ZoneSection0_0 rice_bag back=false (0.000004, 0.798407, 0.41894) stock=true v=(0.000003, -0.000028, 0.000035) w=(0.000142, -0.000025, 0.00002) rot=(0.000617, 10.70004, -0.001689)
+PASS: ZoneSection0_0 rice_bag back=false settled depth
+PASS: ZoneSection0_0 rice_bag back=true starter Grab
+PASS: ZoneSection0_0 rice_bag back=true extraction
+INSERT ZoneSection0_0 rice_bag back=true valid=true extracted=0.88626670837402 reason=valid local=(0.000099, 0.838615, -0.244537) goal=(0.000004, 0.838517, -0.25) rot=(-1.667427, 44.6833, -1.630631)
+PASS: ZoneSection0_0 rice_bag back=true valid preview
+REST ZoneSection0_0 rice_bag back=true (0.000732, 0.794354, -0.257439) stock=true v=(-0.000028, -0.000039, -0.000032) w=(-0.000098, -0.000072, 0.00006) rot=(0.62683, 44.50194, 0.454373)
+PASS: ZoneSection0_0 rice_bag back=true settled depth
+AUTO STOCK COMPLETE: 131 products
+PASS: no bread PLACE at can shelf
+PASS: free drop does not register bread as a can
+AUTO STOCK COMPLETE: 131 products
+PASS: ShampooShelf shampoo back=false falls out before recovery
+PASS: ShampooShelf shampoo back=false starter Grab
+PASS: ShampooShelf shampoo back=false extraction
+INSERT ShampooShelf shampoo back=false valid=true extracted=3.23540592193604 reason=valid local=(0.31241, 0.850482, 0.557065) goal=(0.312506, 0.851011, 0.547393) rot=(-0.032561, -11.09969, -0.551193)
+PASS: ShampooShelf shampoo back=false valid preview
+REST ShampooShelf shampoo back=false (0.313133, 0.823959, 0.549147) stock=true v=(0.000041, -0.000083, 0.000068) w=(-0.00008, 0.0, 0.000032) rot=(-0.039973, -11.14535, -0.340933)
+PASS: ShampooShelf shampoo back=false settled depth
+PASS: ShampooShelf shampoo back=true falls out before recovery
+PASS: ShampooShelf shampoo back=true starter Grab
+PASS: ShampooShelf shampoo back=true extraction
+INSERT ShampooShelf shampoo back=true valid=true extracted=5.01668787002563 reason=valid local=(0.31312, 0.851294, -0.388335) goal=(0.313131, 0.851372, -0.38) rot=(0.787798, -10.48634, 0.007559)
+PASS: ShampooShelf shampoo back=true valid preview
+REST ShampooShelf shampoo back=true (0.312031, 0.820987, -0.379397) stock=true v=(0.0, 0.000069, 0.000001) w=(-0.000076, 0.000122, 0.000049) rot=(0.088394, -10.50951, -0.222567)
+PASS: ShampooShelf shampoo back=true settled depth
+PASS: physical carry shampoo
+PASS: launch and damage shampoo
+AUTO STOCK COMPLETE: 131 products
+PASS: ToiletPaperShelf toilet_paper back=false falls out before recovery
+PASS: ToiletPaperShelf toilet_paper back=false starter Grab
+PASS: ToiletPaperShelf toilet_paper back=false extraction
+INSERT ToiletPaperShelf toilet_paper back=false valid=true extracted=4.17740345001221 reason=valid local=(0.624985, 0.89995, 0.423956) goal=(0.624998, 0.900023, 0.41506) rot=(0.000866, -9.308285, -0.003564)
+PASS: ToiletPaperShelf toilet_paper back=false valid preview
+REST ToiletPaperShelf toilet_paper back=false (0.624996, 0.873422, 0.416548) stock=true v=(0.000047, 0.000008, -0.00003) w=(0.000025, 0.000063, 0.000026) rot=(0.000654, -9.327706, -0.00507)
+PASS: ToiletPaperShelf toilet_paper back=false settled depth
+PASS: ToiletPaperShelf toilet_paper back=true falls out before recovery
+PASS: ToiletPaperShelf toilet_paper back=true starter Grab
+PASS: ToiletPaperShelf toilet_paper back=true extraction
+INSERT ToiletPaperShelf toilet_paper back=true valid=true extracted=4.89196872711182 reason=valid local=(0.625141, 0.900092, -0.38011) goal=(0.624996, 0.900111, -0.379999) rot=(-0.016819, 1.385872, 0.009278)
+PASS: ToiletPaperShelf toilet_paper back=true valid preview
+REST ToiletPaperShelf toilet_paper back=true (0.625023, 0.873513, -0.380016) stock=true v=(0.000031, -0.000057, -0.000048) w=(-0.000051, -0.000114, 0.000066) rot=(-0.017067, 1.804121, 0.00946)
+PASS: ToiletPaperShelf toilet_paper back=true settled depth
+PASS: physical carry toilet_paper
+PASS: launch and damage toilet_paper
+AUTO STOCK COMPLETE: 131 products
+PASS: ZoneSection0_0 rice_bag back=false falls out before recovery
+PASS: ZoneSection0_0 rice_bag back=false starter Grab
+PASS: ZoneSection0_0 rice_bag back=false extraction
+INSERT ZoneSection0_0 rice_bag back=false valid=true extracted=4.12571334838867 reason=valid local=(0.625036, 0.824898, 0.431538) goal=(0.62501, 0.825009, 0.423183) rot=(-0.000138, 9.300993, 0.001772)
+PASS: ZoneSection0_0 rice_bag back=false valid preview
+REST ZoneSection0_0 rice_bag back=false (0.625015, 0.798396, 0.424583) stock=true v=(-0.000045, -0.000016, 0.000031) w=(-0.000129, -0.000073, 0.000177) rot=(0.000556, 9.321094, 0.001774)
+PASS: ZoneSection0_0 rice_bag back=false settled depth
+PASS: ZoneSection0_0 rice_bag back=true falls out before recovery
+PASS: ZoneSection0_0 rice_bag back=true starter Grab
+PASS: ZoneSection0_0 rice_bag back=true extraction
+INSERT ZoneSection0_0 rice_bag back=true valid=true extracted=4.84983253479004 reason=valid local=(0.625229, 0.825035, -0.369572) goal=(0.625015, 0.825108, -0.368803) rot=(-0.019542, -7.957277, 0.008289)
+PASS: ZoneSection0_0 rice_bag back=true valid preview
+REST ZoneSection0_0 rice_bag back=true (0.625051, 0.7985, -0.368912) stock=true v=(0.000047, -0.000001, -0.000038) w=(0.00003, 0.00006, -0.000017) rot=(-0.024139, -7.498044, 0.009799)
+PASS: ZoneSection0_0 rice_bag back=true settled depth
+PASS: physical carry rice_bag
+PASS: launch and damage rice_bag
+AUTO STOCK COMPLETE: 131 products
+PASS: VacuumCleanerShelf vacuum_cleaner back=false falls out before recovery
+PASS: VacuumCleanerShelf vacuum_cleaner back=false starter Grab
+PASS: VacuumCleanerShelf vacuum_cleaner back=false extraction
+INSERT VacuumCleanerShelf vacuum_cleaner back=false valid=true extracted=4.19004011154175 reason=valid local=(0.624985, 1.049959, 0.378195) goal=(0.624998, 1.05, 0.368661) rot=(0.0, -9.557018, -0.0)
+PASS: VacuumCleanerShelf vacuum_cleaner back=false valid preview
+REST VacuumCleanerShelf vacuum_cleaner back=false (0.624994, 1.023398, 0.370262) stock=true v=(-0.000048, -0.000011, -0.000037) w=(-0.000017, 0.000151, 0.000138) rot=(-0.000512, -9.570924, 0.00004)
+PASS: VacuumCleanerShelf vacuum_cleaner back=false settled depth
+PASS: VacuumCleanerShelf vacuum_cleaner back=true falls out before recovery
+PASS: VacuumCleanerShelf vacuum_cleaner back=true starter Grab
+PASS: VacuumCleanerShelf vacuum_cleaner back=true extraction
+INSERT VacuumCleanerShelf vacuum_cleaner back=true valid=true extracted=4.86108255386353 reason=valid local=(0.625244, 1.049954, -0.320985) goal=(0.624992, 1.050004, -0.319517) rot=(0.000093, -7.168651, 0.000642)
+PASS: VacuumCleanerShelf vacuum_cleaner back=true valid preview
+REST VacuumCleanerShelf vacuum_cleaner back=true (0.625038, 1.023402, -0.31974) stock=true v=(0.000024, -0.00001, -0.000009) w=(0.000036, 0.000044, 0.000092) rot=(-0.00007, -6.726783, 0.001383)
+PASS: VacuumCleanerShelf vacuum_cleaner back=true settled depth
+PASS: physical carry vacuum_cleaner
+PASS: launch and damage vacuum_cleaner
+returns completed failures: 0
+HEADLESS TEST completed

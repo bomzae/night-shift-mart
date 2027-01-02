@@ -1,0 +1,77 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray can
+DIRECT can grip=true depth=1.78847169876099 operator=(0.310651, 0.00043, 2.633332)
+PASS: clear of deck can
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray bread
+DIRECT bread grip=true depth=1.86036968231201 operator=(0.312499, 0.00043, 2.633336)
+PASS: clear of deck bread
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray milk
+DIRECT milk grip=true depth=1.85466480255127 operator=(0.312506, 0.00043, 2.633336)
+PASS: clear of deck milk
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray glass_drink
+DIRECT glass_drink grip=true depth=1.92779445648193 operator=(-0.311069, 0.00043, 2.510005)
+PASS: clear of deck glass_drink
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray detergent
+DIRECT detergent grip=true depth=1.87782049179077 operator=(-0.00001, 0.00043, 2.509999)
+PASS: clear of deck detergent
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray watermelon
+DIRECT watermelon grip=true depth=1.74862289428711 operator=(0.0, 0.00043, 2.509999)
+PASS: clear of deck watermelon
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray frying_pan
+DIRECT frying_pan grip=true depth=1.78934955596924 operator=(0.624997, 0.00043, 2.510005)
+PASS: clear of deck frying_pan
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray microwave
+DIRECT microwave grip=true depth=1.80337238311768 operator=(-0.833327, 0.00043, 2.510005)
+PASS: clear of deck microwave
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray tv
+DIRECT tv grip=true depth=1.90037441253662 operator=(-0.625002, 0.00043, 2.510005)
+PASS: clear of deck tv
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray chips
+PASS: aim still inside top-tier opening
+DIRECT chips grip=true depth=1.96457481384277 operator=(0.312501, 0.00043, 2.51)
+PASS: clear of deck chips
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray instant_noodles
+DIRECT instant_noodles grip=true depth=1.90373134613037 operator=(0.312495, 0.00043, 2.51)
+PASS: clear of deck instant_noodles
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray cereal
+DIRECT cereal grip=true depth=1.92824554443359 operator=(0.312495, 0.00043, 2.510005)
+PASS: clear of deck cereal
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray juice
+DIRECT juice grip=true depth=1.90856170654297 operator=(0.3125, 0.00043, 2.510005)
+PASS: clear of deck juice
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray cooking_oil
+DIRECT cooking_oil grip=true depth=1.90344047546387 operator=(0.312498, 0.00043, 2.509999)
+PASS: clear of deck cooking_oil
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray shampoo
+DIRECT shampoo grip=true depth=1.88147640228271 operator=(0.312506, 0.00043, 2.633336)
+PASS: clear of deck shampoo
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray toilet_paper
+DIRECT toilet_paper grip=true depth=1.82856941223145 operator=(0.624994, 0.00043, 2.510004)
+PASS: clear of deck toilet_paper
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray rice_bag
+DIRECT rice_bag grip=true depth=1.82917404174805 operator=(0.62499, 0.00043, 2.510004)
+PASS: clear of deck rice_bag
+AUTO STOCK COMPLETE: 131 products
+PASS: real shelf ray vacuum_cleaner
+DIRECT vacuum_cleaner grip=true depth=1.77673816680908 operator=(0.625, 0.00043, 2.510005)
+PASS: clear of deck vacuum_cleaner
+walk back completed failures: 0
+HEADLESS TEST completed

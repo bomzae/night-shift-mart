@@ -1,0 +1,57 @@
+﻿rack,tier,node,x_m,z_m,yaw_deg,tier_height_m,opening_or_aim_zone_m,before_id,before_units,before_capacity,csv_id,csv_units,after_id,after_units,after_capacity,sign,starter_pose,result
+S01,1,RearZone35,-29.0,6.0,180,0.0,1.2,watermelon,2,4,watermelon,2,watermelon,2,4,WATERMELON,upright,match
+S02,1,RearZone37,-29.0,12.0,180,0.0,0.41,bread,2,4,bread,2,bread,2,4,BREAD,upright,match
+S02,2,RearZone37_cereal,-29.0,12.0,180,0.55,0.5,cereal,3,8,milk,3,milk,3,8,MILK,upright,match
+S03,1,ZoneSection0_0,-29.0,24.0,180,0.0,1.2,rice_bag,2,4,rice_bag,2,rice_bag,2,4,RICE BAG,upright,match
+S04,1,ZoneSection1_0,-29.0,30.0,180,0.0,1.2,cereal,2,4,can,2,can,2,4,CAN,upright,match
+S05,1,RiceBagShelf,-23.0,18.0,180,0.0,1.2,rice_bag,2,4,instant_noodles,3,instant_noodles,3,4,INSTANT NOODLES,upright,match
+S06,1,RearZone36,-21.0,6.0,180,0.0,1.2,milk,2,4,instant_noodles,2,instant_noodles,2,4,INSTANT NOODLES,upright,match
+S07,1,RearZone38,-21.0,12.0,180,0.0,0.41,can,2,4,can,2,can,2,4,CAN,upright,match
+S07,2,RearZone38_instant_noodles,-21.0,12.0,180,0.55,0.26,instant_noodles,3,8,chips,3,chips,3,8,CHIPS,flat,match
+S07,3,RearZone38_chips,-21.0,12.0,180,0.95,0.5,chips,3,8,cereal,3,cereal,3,8,CEREAL,upright,match
+S08,1,ZoneSection0_1,-21.0,24.0,180,0.0,0.41,chips,2,4,juice,2,juice,2,4,JUICE,upright,match
+S08,2,ZoneSection0_1_instant_noodles,-21.0,24.0,180,0.55,0.31,instant_noodles,3,8,chips,4,chips,4,8,CHIPS,flat,match
+S08,3,ZoneSection0_1_can,-21.0,24.0,180,1.0,0.5,can,3,8,can,3,can,3,8,CAN,upright,match
+S09,1,ZoneSection1_1,-21.0,30.0,180,0.0,0.41,can,2,4,milk,2,milk,2,4,MILK,side,match
+S09,2,ZoneSection1_1_instant_noodles,-21.0,30.0,180,0.55,0.26,instant_noodles,3,8,bread,2,bread,2,8,BREAD,upright,match
+S09,3,ZoneSection1_1_chips,-21.0,30.0,180,0.95,0.5,chips,3,8,cereal,3,cereal,3,8,CEREAL,upright,match
+S10,1,BreadShelf,-14.0,3.0,90,0.0,0.5,bread,3,8,bread,3,bread,3,8,BREAD,upright,match
+S10,2,CerealShelf,-14.0,3.0,90,0.65,0.5,cereal,3,8,cereal,3,cereal,3,8,CEREAL,upright,match
+S11,1,MilkShelf,-14.0,9.3,90,0.0,0.5,milk,3,8,milk,3,milk,3,8,MILK,upright,match
+S11,2,JuiceShelf,-14.0,9.3,90,0.65,0.5,juice,3,8,juice,3,juice,3,8,JUICE,upright,match
+S12,1,GlassDrinkShelf,-14.0,15.6,90,0.0,1.2,glass_drink,3,8,glass_drink,2,glass_drink,2,8,GLASSDRINK,upright,match
+S13,1,ZoneSection0_2,-13.0,24.0,180,0.0,0.31,instant_noodles,2,4,rice_bag,2,rice_bag,2,4,RICE BAG,upright,match
+S13,2,ZoneSection0_2_chips,-13.0,24.0,180,0.45,0.36,chips,3,8,instant_noodles,3,instant_noodles,3,8,INSTANT NOODLES,upright,match
+S13,3,ZoneSection0_2_can,-13.0,24.0,180,0.95,0.5,can,3,8,cooking_oil,3,cooking_oil,3,8,COOKING OIL,upright,match
+S14,1,ZoneSection1_2,-13.0,30.0,180,0.0,0.51,milk,2,4,glass_drink,1,glass_drink,1,4,GLASSDRINK,upright,match
+S14,2,ZoneSection1_2_juice,-13.0,30.0,180,0.65,0.5,juice,3,8,chips,4,chips,4,8,CHIPS,upright,match
+S15,1,CanShelf,-7.0,6.0,180,0.0,0.41,can,3,8,can,3,can,3,8,CAN,upright,match
+S15,2,InstantNoodlesShelf,-7.0,6.0,180,0.55,0.26,instant_noodles,3,8,instant_noodles,3,instant_noodles,3,8,INSTANT NOODLES,upright,match
+S15,3,ChipsShelf,-7.0,6.0,180,0.95,0.5,chips,3,8,chips,3,chips,3,8,CHIPS,upright,match
+S16,1,FryingPanShelf,-7.0,12.0,180,0.0,1.2,frying_pan,2,4,frying_pan,2,frying_pan,2,4,FRYINGPAN,upright,match
+S17,1,ZoneSection0_3,-6.0,24.0,180,0.0,0.41,bread,2,4,milk,2,milk,2,4,MILK,side,match
+S17,2,ZoneSection0_3_cereal,-6.0,24.0,180,0.55,0.46,cereal,3,8,can,3,can,3,8,CAN,upright,match
+S17,3,ZoneSection0_3_chips,-6.0,24.0,180,1.15,0.5,chips,3,8,chips,3,chips,3,8,CHIPS,upright,match
+S18,1,ZoneSection1_3,-6.0,30.0,180,0.0,0.41,juice,2,4,cereal,2,cereal,2,4,CEREAL,side,match
+S18,2,ZoneSection1_3_milk,-6.0,30.0,180,0.55,0.5,milk,3,8,juice,3,juice,3,8,JUICE,upright,match
+S19,1,ZoneSection0_4,6.0,24.0,180,0.0,1.2,frying_pan,2,4,frying_pan,2,frying_pan,2,4,FRYINGPAN,upright,match
+S20,1,ZoneSection1_4,6.0,30.0,180,0.0,0.61,detergent,2,4,cooking_oil,2,cooking_oil,2,4,COOKING OIL,upright,match
+S20,2,ZoneSection1_4_shampoo,6.0,30.0,180,0.75,0.5,shampoo,3,8,instant_noodles,3,instant_noodles,3,8,INSTANT NOODLES,upright,match
+S21,1,WatermelonShelf,7.0,6.0,180,0.0,1.2,watermelon,2,5,watermelon,2,watermelon,2,5,WATERMELON,upright,match
+S22,1,ApplianceShelf,7.0,12.0,180,0.0,1.2,appliance,1,3,appliance,1,vacuum_cleaner,1,3,VACUUM CLEANER,upright,S22 replacement
+S23,1,ZoneSection0_5,13.0,24.0,180,0.0,1.2,microwave,1,3,microwave,1,microwave,1,3,MICROWAVE,upright,match
+S24,1,ZoneSection1_5,13.0,30.0,180,0.0,1.2,shampoo,2,4,detergent,2,detergent,2,4,DETERGENT,upright,match
+S25,1,DetergentShelf,14.0,3.0,270,0.0,1.2,detergent,2,6,shampoo,3,shampoo,3,8,SHAMPOO,upright,match
+S26,1,MicrowaveShelf,14.0,9.3,270,0.0,1.2,microwave,1,3,microwave,1,microwave,1,3,MICROWAVE,upright,match
+S27,1,TVShelf,14.0,15.6,270,0.0,1.2,tv,1,2,tv,1,tv,1,2,TV,upright,match
+S28,1,ZoneSection0_6,21.0,24.0,180,0.0,1.2,tv,1,2,tv,1,tv,1,2,TV,upright,match
+S29,1,ZoneSection1_6,21.0,30.0,180,0.0,1.2,toilet_paper,2,4,toilet_paper,2,toilet_paper,2,4,TOILET PAPER,upright,match
+S30,1,CookingOilShelf,23.0,6.0,180,0.0,1.2,cooking_oil,3,8,cooking_oil,3,cooking_oil,3,8,COOKING OIL,upright,match
+S31,1,ShampooShelf,23.0,12.0,180,0.0,0.41,shampoo,3,8,shampoo,3,shampoo,3,8,SHAMPOO,upright,match
+S31,2,ShampooShelf_cooking_oil,23.0,12.0,180,0.55,0.5,cooking_oil,3,8,detergent,2,detergent,2,6,DETERGENT,upright,match
+S32,1,ToiletPaperShelf,23.0,18.0,180,0.0,1.2,toilet_paper,2,4,toilet_paper,2,toilet_paper,2,4,TOILET PAPER,upright,match
+S33,1,ZoneSection0_7,29.0,24.0,180,0.0,1.2,vacuum_cleaner,2,4,vacuum_cleaner,2,vacuum_cleaner,2,4,VACUUM CLEANER,upright,match
+S34,1,ZoneSection1_7,29.0,30.0,180,0.0,1.2,cooking_oil,2,4,shampoo,2,shampoo,2,4,SHAMPOO,upright,match
+S35,1,RearZone39,29.5,6.0,180,0.0,1.2,detergent,2,4,detergent,2,detergent,2,4,DETERGENT,upright,match
+S36,1,VacuumCleanerShelf,29.5,12.0,180,0.0,1.2,vacuum_cleaner,2,4,vacuum_cleaner,2,vacuum_cleaner,2,4,VACUUM CLEANER,upright,match
+S37,1,RearZone40,29.5,18.0,180,0.0,1.2,tv,1,2,tv,1,tv,1,2,TV,upright,match

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIGHT SHIFT MART · 14.19 매장 배치 검증</title>
+<style>
+@font-face{font-family:Mart;src:url(../../assets/fonts/Pretendard-Medium.otf)}
+@font-face{font-family:Mart;font-weight:700;src:url(../../assets/fonts/Pretendard-Bold.otf)}
+*{box-sizing:border-box}
+body{margin:auto;color:#132b39;background:#eff4f4;font:17px/1.56 Mart,Malgun Gothic,sans-serif;word-break:keep-all}
+main,header div{width:min(1230px,94%);margin:auto}
+header{background:#132b39;color:#fff;padding:40px 0 30px}
+small{color:#88eddd;font-weight:700;letter-spacing:.09em}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(28px,3vw,48px);margin:.25em 0}
+h2{margin-top:2.2em;margin-bottom:.25em}
+h3,figcaption{font-weight:700;margin:12px 0}
+a{color:#036d64;text-underline-offset:4px}
+nav{display:flex;gap:12px 24px;flex-wrap:wrap;margin-top:20px}
+nav a{color:#a1eee0}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(390px,100%),1fr));gap:22px;margin:12px 0}
+img,video{width:100%;height:auto;display:block;border-radius:5px}
+figure{margin-top:12px}
+footer{margin:45px 0;padding:23px 0;border-top:1px solid #a4bfc5}
+table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #d0dce1;padding:10px 14px}
+thead{background:#132b39;color:white}
+tbody tr:nth-child(odd){background:white}
+tbody tr:hover{background:#def4ed}
+.scroller{overflow:auto;margin-top:17px}
+b{color:#006e65}
+button{background:white;color:#132b39;font:inherit;border:1px solid #88a2ab;border-radius:5px;padding:7px 20px;cursor:pointer}
+button[aria-pressed=true]{background:#006e65;color:white}
+#map{aspect-ratio:2400/1510;overflow:hidden;display:block;margin:12px 0}
+#map.new img{transform:translateY(-50.328947%)}
+</style>
+<header><div><small>NIGHT SHIFT MART　　 /　　 14.19</small>
+<h1>매장 배치와 첫 배송</h1>
+<p>37개 매대의 56개 구역을 모두 채웠습니다. 초기 재고는 131개로 유지했고, 8.1m 이내의 53쌍에서 중복 12건을 해소했습니다.</p>
+<nav><a href="#plan">배치도</a><a href="#tour">매장 순회</a><a href="#dispatch">가전 교체</a><a href="#stock">상품별 재고</a><a href="#checks">검사 자료</a></nav>
+</div></header>
+<main>
+<section id="plan"><h2>어디가 달라졌나</h2>
+<p>같은 매대의 여러 단을 한 묶음으로 보고 상품 순서를 무시해 비교했습니다. 다단 매대 13개의 고유 조합은 6개에서 13개로 늘었습니다.</p>
+<figure><button aria-pressed="false" onclick="showMap(false)">변경 전</button> <button aria-pressed="true" onclick="showMap(true)">변경 후</button>　<a href="images/layout.png">전체 배치도 원본</a>
+<a id="map" class="new" href="images/layout.png"><img alt="Main의 변경 전후 상품 배치도" src="images/layout.png"></a>
+<a href="images/before_main.png">주석 없는 변경 전 화면</a>　<a href="images/after_main.png">주석 없는 변경 후 화면</a></figure></section>
+<section id="tour"><h2>같은 경로를 두 시점으로 보기</h2>
+<p>Main의 카메라 시야각 75도와 보행 속도 5m/s를 유지했습니다. 초기 진열을 보존하기 위해 촬영 중 자동 고객 생성과 예정 이벤트를 중지했습니다. 두 영상은 각각 100.4초입니다.</p>
+<div class="pair"><figure><figcaption>직원 1인칭</figcaption><video playsinline controls muted preload="metadata" poster="video/walk.jpg" src="video/walk.mp4"></video><a href="video/walk.mp4">영상 열기</a>　<a href="video/walk_frames.jpg">구간별 화면 보기</a></figure>
+<figure><figcaption>상부 관찰 시점</figcaption><video playsinline controls muted preload="metadata" poster="video/above.jpg" src="video/above.mp4"></video><a href="video/above.mp4">영상 열기</a>　<a href="video/above_frames.jpg">구간별 화면 보기</a></figure></div>
+<button onclick="playAt(0)">처음부터 함께 재생</button> <button onclick="playAt(36)">병음료</button> <button onclick="playAt(60)">가전</button> <button onclick="playAt(69)">생활용품</button> <button onclick="vids.forEach(v=>v.pause())">일시 정지</button>
+<div class="pair"><figure><figcaption>식품　/　S13 · S09 · S17 · S14</figcaption><a href="images/food.png"><img src="images/food.png" alt="식품 진열 전후"></a></figure>
+<figure><figcaption>생활용품과 가전　/　S31 · S25 · S22</figcaption><a href="images/home.png"><img src="images/home.png" alt="생활용품과 가전 진열 전후"></a>
+<p>우유는 41cm 높이의 S09와 S17 하단에 옆으로 눕혔습니다. S13 쌀은 31cm 개구부에 높이 30cm로 들어갑니다. 수평으로 빼낸 뒤 같은 선반 안쪽과 S03에 돌려놓는 과정을 검사했습니다.</p></figure></div></section>
+<section id="dispatch"><h2>호환용 가전 3개가 바뀐 자리</h2>
+<p>진열 상품의 합계 가치는 $250 줄고, 첫 배송의 합계 가치는 $100 늘었습니다. 두 물량을 합치면 $8,156에서 $8,006으로, 총질량은 262.8kg에서 261.8kg으로 변했습니다. 실제 매출과 손실은 기존 규칙대로 거래와 사고에 따라 결정됩니다.</p>
+<figure><a href="images/delivery.png"><img src="images/delivery.png" alt="S22와 배송 팔레트 비교"></a></figure></section>
+<section id="stock"><h2>상품별 초기 수량과 최대 수용량</h2>
+<p>앞 숫자는 변경 전, 뒤 숫자는 변경 후입니다. 남은 자리는 판매·낙하 없이 첫 배송과 정기 배송 6회분을 모두 진열한다고 가정한 값입니다. <b>TV는 6개로 정원이 찹니다.</b></p>
+<div class="scroller"><table><thead><tr><th>상품</th><th>초기 수량</th><th>최대 수량</th><th>남은 자리</th><th>현재 위치　 매대-단 (수량/정원)</th></tr></thead><tbody><tr><td>빵</td><td>7 → 7</td><td>16 → 20</td><td>11</td><td>S02-1 (2/4) / S09-2 (2/8) / S10-1 (3/8)</td></tr><tr><td>캔</td><td>13 → 13</td><td>32 → 32</td><td>15</td><td>S04-1 (2/4) / S07-1 (2/4) / S08-3 (3/8) / S15-1 (3/8) / S17-2 (3/8)</td></tr><tr><td>시리얼</td><td>11 → 11</td><td>28 → 28</td><td>15</td><td>S07-3 (3/8) / S09-3 (3/8) / S10-2 (3/8) / S18-1 (2/4)</td></tr><tr><td>감자칩</td><td>17 → 17</td><td>44 → 40</td><td>21</td><td>S07-2 (3/8) / S08-2 (4/8) / S14-2 (4/8) / S15-3 (3/8) / S17-3 (3/8)</td></tr><tr><td>식용유</td><td>8 → 8</td><td>20 → 20</td><td>10</td><td>S13-3 (3/8) / S20-1 (2/4) / S30-1 (3/8)</td></tr><tr><td>세제</td><td>6 → 6</td><td>14 → 14</td><td>6</td><td>S24-1 (2/4) / S31-2 (2/6) / S35-1 (2/4)</td></tr><tr><td>프라이팬</td><td>4 → 4</td><td>8 → 8</td><td>2</td><td>S16-1 (2/4) / S19-1 (2/4)</td></tr><tr><td>병음료</td><td>3 → 3</td><td>8 → 12</td><td>7</td><td>S12-1 (2/8) / S14-1 (1/4)</td></tr><tr><td>즉석면</td><td>14 → 14</td><td>36 → 32</td><td>16</td><td>S05-1 (3/4) / S06-1 (2/4) / S13-2 (3/8) / S15-2 (3/8) / S20-2 (3/8)</td></tr><tr><td>주스</td><td>8 → 8</td><td>20 → 20</td><td>10</td><td>S08-1 (2/4) / S11-2 (3/8) / S18-2 (3/8)</td></tr><tr><td>전자레인지</td><td>2 → 2</td><td>6 → 6</td><td>1</td><td>S23-1 (1/3) / S26-1 (1/3)</td></tr><tr><td>우유</td><td>10 → 10</td><td>24 → 24</td><td>12</td><td>S02-2 (3/8) / S09-1 (2/4) / S11-1 (3/8) / S17-1 (2/4)</td></tr><tr><td>쌀</td><td>4 → 4</td><td>8 → 8</td><td>2</td><td>S03-1 (2/4) / S13-1 (2/4)</td></tr><tr><td>샴푸</td><td>8 → 8</td><td>20 → 20</td><td>10</td><td>S25-1 (3/8) / S31-1 (3/8) / S34-1 (2/4)</td></tr><tr><td>화장지</td><td>4 → 4</td><td>8 → 8</td><td>2</td><td>S29-1 (2/4) / S32-1 (2/4)</td></tr><tr><td>TV</td><td>3 → 3</td><td>6 → 6</td><td>0</td><td>S27-1 (1/2) / S28-1 (1/2) / S37-1 (1/2)</td></tr><tr><td>진공청소기</td><td>4 → 5</td><td>8 → 11</td><td>4</td><td>S22-1 (1/3) / S33-1 (2/4) / S36-1 (2/4)</td></tr><tr><td>수박</td><td>4 → 4</td><td>9 → 9</td><td>1</td><td>S01-1 (2/4) / S21-1 (2/5)</td></tr><tr><td>가전제품(호환)</td><td>1 → 0</td><td>3 → 0</td><td>—</td><td>신규 게임에서 제외</td></tr></tbody></table></div>
+</section><footer id="checks"><h3>검사 자료</h3>
+<p>관련 검사 99개 통과 · 6,377 PASS · 실제 Main 600틱 · 직접 인출 18종 · 물리 재진열 58건</p>
+<p><a href="qa/shelf-plan-14-19.csv">원본 CSV</a>　<a href="qa/shelves.csv">56개 구역</a>　<a href="qa/products.csv">상품별 집계</a>　<a href="qa/adjacency.csv">인접 53쌍</a>　<a href="qa/first_delivery.csv">첫 배송</a>　<a href="qa/restock.csv">재진열</a>　<a href="qa/regression.csv">회귀 검사</a></p></footer></main>
+<script>
+const vids=[...document.querySelectorAll('video')];
+function playAt(t){vids.forEach(v=>{v.currentTime=t;v.play()})}
+function showMap(after){document.getElementById('map').classList.toggle('new',after);document.querySelectorAll('#plan button').forEach((b,i)=>b.setAttribute('aria-pressed',String(!!i===after)))}
+</script>
+</html>
