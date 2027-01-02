@@ -28,7 +28,7 @@ func run_checks() -> void:
 	var zones := {"left": 0, "center": 0, "right": 0}
 	for shelf: StockShelf in mart.get_node("Shelves").get_children():
 		capacity += shelf.max_stock
-		var goal := mini(shelf.max_stock, maxi(1, roundi(shelf.max_stock * mart.initial_fill_ratio)))
+		var goal := shelf.starter_count # Exact independent CSV match in prompt14_19_layout.
 		check(shelf.stock_count == goal, "partial settled starter tier " + shelf.name)
 		settled += shelf.stock_count
 		var zone := "left" if shelf.position.x < -10 else ("right" if shelf.position.x > 10 else "center")

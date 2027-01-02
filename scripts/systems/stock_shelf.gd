@@ -3,6 +3,7 @@ extends Node3D
 
 @export var accepted_type: StringName = &"can"
 @export var max_stock: int = 8
+var starter_count: int = -1
 @export var shelf_color: Color = Color.CORNFLOWER_BLUE
 @export var settle_time: float = 0.4
 @export var max_stock_speed: float = 0.35
@@ -131,6 +132,28 @@ func slot_position(slot: Vector3) -> Vector3:
 	slot.y += tier_height
 	return slot
 
+# Use the thin side of a carton or the flat face of a pouch under low decks.
+func display_basis(data: ProductDefinition, room: float) -> Basis:
+	if data.shape_kind == 0 and data.size.y > room - .0299:
+		if data.size.x < room - .03:
+			return Basis(Vector3.BACK, PI*.5)
+		if data.size.z < room - .03:
+			return Basis(Vector3.RIGHT, -PI*.5)
+	return Basis.IDENTITY
+
+func stock_transform(data: ProductDefinition, slot: Vector3) -> Transform3D:
+	var room := opening_clearance()
+	var covered := room < tier_clearance
+	var pose := display_basis(data,room) if covered else Basis.IDENTITY
+	var extents := (pose * data.size).abs()
+	var point := slot_position(slot)
+	# The inside of Back is at -0.64, even on a recessed deck.
+	if tier_height > 0:
+		point.z = maxf(point.z, -.605 + extents.z*.5)
+	var lift := minf(.015, (room - extents.y)*.5) if covered else .015
+	point.y = .65 + tier_height + extents.y*.5 + lift
+	return global_transform * Transform3D(pose,point)
+
 func opening_clearance() -> float:
 	var clearance := tier_clearance
 	for other in get_tree().get_nodes_in_group("stock_shelves"):
@@ -174,25 +197,40 @@ func placement_point(origin: Vector3, direction: Vector3, body: GrabbableBody, r
 	placement_reason = "size_or_occupied"
 	var upright := Basis.from_euler(Vector3(0,body.global_rotation.y,0))
 	var aim_bounds:=placement_bounds(body,upright)
-	var aim_height:=floor_y-aim_bounds.position.y+0.025
+	var room := opening_clearance()
+	# Uppermost tiers have an aim zone, but no lid over the last 3 cm.
+	if tier_height > 0 and is_equal_approx(room,tier_clearance):
+		room += .03
+	var lift := .025
+	var clearance := .03
+	var matching := body.product_type == accepted_type and body.definition != null
+	var pose := display_basis(body.definition,room) if matching else Basis.IDENTITY
+	if matching and pose == Basis.IDENTITY and room - aim_bounds.size.y >= .0099 and room - aim_bounds.size.y < .0301:
+		# A 300 mm sack fits a 310 mm opening. Center its lift within the
+		# free space without moving the sight plane used for depth aiming.
+		lift = (room - aim_bounds.size.y)*.5
+		clearance = lift
+	var aim_height:=floor_y-aim_bounds.position.y+.025
 	var orientations: Array[Basis]=[body.global_basis,upright]
-	if body.global_basis.y.dot(Vector3.UP)<0.999 and aim_bounds.size.y<opening_clearance()-0.03 and aim_bounds.size.z<(0.9 if tier_height>0 else 1.4)-0.08 and aim_bounds.size.x<2.5:
-		orientations=[upright] # Stable restocking when it fits; preserve valid sideways goods otherwise.
-	# Free carry rights recovered cartons. If the matching rack only fits
-	# them on their side, restore that pose with the normal physical turn.
-	# Retain the original sight plane and all size, occupancy and path checks.
-	elif body.product_type == accepted_type and aim_bounds.size.y > opening_clearance() - .03 \
-			and absf(body.global_basis.y.y) > .04:
-		var roll := -PI*.5 if body.global_basis.y.dot(global_basis.x) > 0 else PI*.5
-		orientations = [global_basis * Basis(Vector3.BACK,roll)]
+	if pose != Basis.IDENTITY:
+		if pose.y.x < 0 and body.global_basis.y.dot(global_basis.x) > 0:
+			pose = Basis(Vector3.BACK,-PI*.5)
+		var aligned := global_basis * pose
+		# The damped rigid body approaches a rotation asymptotically. Inside
+		# one degree, check all bounds and paths using its exact current pose.
+		if aligned.get_rotation_quaternion().angle_to(body.global_basis.get_rotation_quaternion()) < deg_to_rad(1.0):
+			aligned = body.global_basis
+		orientations = [aligned]
+	elif body.global_basis.y.dot(Vector3.UP)<0.999 and aim_bounds.size.y<room-clearance and aim_bounds.size.z<(0.9 if tier_height>0 else 1.4)-0.08 and aim_bounds.size.x<2.5:
+		orientations=[upright]
 	for orientation: Basis in orientations:
 		var bounds:=placement_bounds(body,orientation)
-		if bounds.size==Vector3.ZERO or bounds.size.y>opening_clearance()-0.03 or bounds.size.z>(0.9 if tier_height>0 else 1.4)-0.08 or bounds.size.x>2.5: continue
+		if bounds.size==Vector3.ZERO or bounds.size.y>room-clearance or bounds.size.z>(0.9 if tier_height>0 else 1.4)-0.08 or bounds.size.x>2.5: continue
 		# The opening chooses the tier; intersect the sight ray with the product's
 		# resting center plane to choose depth inside that tier.
 		var local_origin := to_local(origin)
 		var local_direction := global_basis.inverse()*direction
-		var center_y := floor_y-bounds.position.y+0.025
+		var center_y := floor_y-bounds.position.y+lift
 		var aimed := entry
 		if absf(local_direction.y)>0.001:
 			var t := (aim_height-local_origin.y)/local_direction.y
@@ -212,7 +250,7 @@ func placement_point(origin: Vector3, direction: Vector3, body: GrabbableBody, r
 				query.shape = child.shape
 				query.transform = Transform3D(orientation,world_point)*child.transform
 				query.exclude = ignored
-				query.margin = 0.005
+				query.margin = minf(.005,lift*.5)
 				if not space.intersect_shape(query,1).is_empty():
 					clear = false
 					break

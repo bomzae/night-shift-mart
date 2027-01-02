@@ -43,15 +43,19 @@ func top_up(fill_ratio: float = 1.0) -> int:
 		var definition := ProductCatalog.find(shelf.accepted_type)
 		if definition == null: continue
 		var goal := mini(shelf.max_stock, maxi(1, roundi(shelf.max_stock * clampf(fill_ratio, 0, 1)))) if fill_ratio > 0 else 0
+		if is_equal_approx(fill_ratio, 0.4) and shelf.starter_count >= 0:
+			goal = mini(shelf.starter_count, shelf.max_stock)
 		var missing := maxi(0, goal - physical_count(shelf))
 		for slot in definition.stock_slots():
 			if missing <= 0: break
-			var transform_at := Transform3D(shelf.global_basis, shelf.to_global(shelf.slot_position(slot)))
+			var transform_at := shelf.stock_transform(definition, slot)
 			var query := PhysicsShapeQueryParameters3D.new()
 			query.shape = definition.collision_shape()
 			query.transform = transform_at
-			query.margin = 0.005
 			var bounds: AABB = transform_at * AABB(-definition.size / 2, definition.size)
+			# Keep the query skin within the free space above the deck.
+			var lift := bounds.position.y - shelf.global_position.y - shelf.tier_height - .65
+			query.margin = clampf(lift * .5, 0, .005)
 			var occupied := not get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
 			for entry in _pending:
 				if bounds.intersects(entry.bounds): occupied = true

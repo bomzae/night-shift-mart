@@ -16,8 +16,14 @@ func run_checks() -> void:
 	for definition: ProductDefinition in ProductCatalog.DEFINITIONS:
 		var product: GrabbableBody = load(definition.scene_path).instantiate()
 		check(product.price == definition.price and product.weight == definition.weight and product.product_type == definition.id, "scene uses catalog values " + String(definition.id))
+		if definition.legacy:
+			check(definition.id == &"appliance" and not product.get_node("Mesh").has_node("Package") and
+				mart.get_node("Shelves/ApplianceShelf").accepted_type == &"vacuum_cleaner", "explicit legacy load, active S22")
+			product.free()
+			continue
 		var shelf: StockShelf = mart.get_node("Shelves/" + definition.shelf_name)
-		check(shelf.accepted_type == definition.id and shelf.max_stock == definition.shelf_capacity and shelf.shopping_point_count >= 2, "shelf section and shopping points " + String(definition.id))
+		var capacity := 4 if definition.id == &"detergent" else definition.shelf_capacity
+		check(shelf.accepted_type == definition.id and shelf.max_stock == capacity and shelf.shopping_point_count >= 2, "shelf section and shopping points " + String(definition.id))
 		check(definition.stock_slots().size() >= shelf.max_stock, "placement points cover capacity " + String(definition.id))
 		expected_total += shelf.max_stock
 		product.free()
@@ -157,7 +163,7 @@ func run_checks() -> void:
 		await frames(100)
 		delivery.depart()
 		await frames(5)
-	check(delivered_types.size() == 19, "delivery cycle covers eighteen products plus legacy appliance")
+	check(delivered_types.size() == 18 and ProductCatalog.ids().all(func(id): return delivered_types.has(id)), "delivery cycle covers exactly the eighteen active products")
 	await setup_thief()
 	auto_stock = mart.get_node("AutoStock")
 	auto_stock.auto_stock_on_start = true

@@ -25,17 +25,17 @@ func run_checks() -> void:
 	for body in goods:
 		types[body.product_type] = body
 		check(body.mass == body.weight and body.price > 0 and not body.freeze, "delivered product price/weight/physics: " + body.display_name)
-	check(types.size() == 3, "three reusable product types")
+	check(types.size() == 4 and types.has(&"tv") and not types.has(&"appliance"), "four active first-shipment types")
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("res://.godot/p3_loading.png")
 	await frames(2) # Return from render callback before arranging physics fixtures.
 	var cart: ShoppingCart = mart.get_node("Cart")
 	await place(types[&"can"], cart.to_global(Vector3(-0.3, 0.95, 0)))
-	await place(types[&"appliance"], cart.to_global(Vector3(0.3, 1.05, 0)))
+	await place(types[&"microwave"], cart.to_global(Vector3(0.3, 1.05, 0)))
 	await frames(90)
 	cart.refresh_load()
-	print("LOAD count=", cart.cargo.size(), " weight=", cart.loaded_weight, " can=", cart.to_local(types[&"can"].global_position), " appliance=", cart.to_local(types[&"appliance"].global_position))
-	check(cart.cargo.size() == 2 and is_equal_approx(cart.loaded_weight, 9), "new product shapes load physically; cart sums 9kg")
+	print("LOAD count=", cart.cargo.size(), " weight=", cart.loaded_weight, " can=", cart.to_local(types[&"can"].global_position), " microwave=", cart.to_local(types[&"microwave"].global_position))
+	check(cart.cargo.size() == 2 and is_equal_approx(cart.loaded_weight, 8), "new product shapes load physically; cart sums 8kg")
 	player.set_physics_process(false)
 	player.global_position = cart.global_position + Vector3(0, 0.01, -2.3)
 	interaction.camera.look_at(cart.get_node("HandleArea").global_position)
@@ -69,7 +69,7 @@ func run_checks() -> void:
 	player.set_physics_process(false)
 	player.global_position = Vector3(-3, 0.01, 2)
 	for type in types:
-		var shelf_name: String = {&"can": "CanShelf", &"watermelon": "WatermelonShelf", &"appliance": "ApplianceShelf"}[type]
+		var shelf_name: String = ProductCatalog.find(type).shelf_name
 		var shelf: StockShelf = mart.get_node("Shelves/" + shelf_name)
 		await place(types[type], shelf.to_global(Vector3(0, 0.65 + types[type].definition.size.y / 2 + 0.015 + shelf.tier_height, 0)))
 	await frames(180)
@@ -112,7 +112,7 @@ func run_checks() -> void:
 	interaction.drop_held()
 	check(not delivery.truck_present, "truck departure hides truck and releases its collision")
 	check(delivery.last_result["Left Behind"] > 0 and delivery.last_result["Unloaded"] > 0, "departure logs unloaded and left-behind goods")
-	check(is_instance_valid(types[&"appliance"]), "unloaded stocked body survives truck departure")
+	check(is_instance_valid(types[&"microwave"]), "unloaded stocked body survives truck departure")
 	check(delivery.last_result["Delivered"] == delivery.last_result["Unloaded"] + delivery.last_result["Left Behind"], "shipment counts reconcile")
 	# New short cycle exercises timed departure and repeat arrival through exports.
 	delivery.first_delivery_delay = 0.1

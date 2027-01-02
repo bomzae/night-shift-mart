@@ -19,9 +19,7 @@ func run_checks() -> void:
 		var grip: MeshInstance3D = item.get_node("Mesh")
 		var art := grip.get_node_or_null("Package") as MeshInstance3D
 		if key not in PRINTED:
-			var shelf: StockShelf = mart.get_node("Shelves/ApplianceShelf")
-			check(key == &"appliance" and item.definition.legacy and key not in ProductCatalog.ids() and
-				shelf.has_stock(item), "only the placed legacy shelf can show a primitive")
+			check(false, "unexpected non-catalog item in starter "+key)
 			legacy_count += 1
 			check(art == null and grip.layers == 1 and grip.material_override.albedo_color == item.tint, "unchanged "+key)
 			continue
@@ -69,7 +67,14 @@ func run_checks() -> void:
 			ink.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED and ink.roughness > .8, "one opaque matte atlas "+group)
 	var total := 0
 	for key in counts: total += counts[key]
-	check(legacy_count == 1 and total == 130, "130 printed starters and one legacy appliance")
+	check(legacy_count == 0 and total == 131, "all 131 starter products use printed models")
+	# Explicitly loading an old product must still give it a visible representation.
+	var old_product: GrabbableBody = load(ProductCatalog.find(&"appliance").scene_path).instantiate()
+	mart.get_node("Products").add_child(old_product)
+	var old_mesh := old_product.get_node("Mesh") as MeshInstance3D
+	check(old_product.definition.legacy and not old_mesh.has_node("Package") and old_mesh.layers==1 and
+		old_mesh.material_override.albedo_color==old_product.tint, "explicit appliance compatibility")
+	old_product.queue_free()
 	print("STARTER ", counts," active=",total," legacy=",legacy_count)
 	await check_gloves()
 	main.queue_free()

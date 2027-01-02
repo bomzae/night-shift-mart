@@ -26,7 +26,7 @@ func run_checks() -> void:
 		check(UiText.PRODUCTS.has(String(data.id)),"Korean aim name exists " + String(data.id))
 		check(data.display_name.is_valid_ascii_identifier() or data.display_name.contains(" "),"English world catalog name retained " + data.display_name)
 	var cereal_shelf: StockShelf = mart.get_node("Shelves/ZoneSection0_3_cereal")
-	check(cereal_shelf._label.text == "CEREAL", "world shelf category sign remains English")
+	check(cereal_shelf._label.text == "CAN" and mart.get_node("Shelves/CerealShelf")._label.text == "CEREAL", "world shelf category sign remains English")
 	var package_product: GrabbableBody = cereal_shelf.stocked_objects[0]
 	check(package_product.get_node("Label").text.contains(package_product.display_name), "physical package/product print remains English")
 	for data in [preload("res://data/weapons/bat.tres"),preload("res://data/weapons/sledgehammer.tres"),preload("res://data/weapons/broom.tres")]:

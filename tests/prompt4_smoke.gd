@@ -29,7 +29,7 @@ func setup_mart() -> void:
 func stock(type: String, at: Vector3 = Vector3.ZERO) -> GrabbableBody:
 	var body: GrabbableBody = load("res://scenes/interactables/products/" + type + ".tscn").instantiate()
 	mart.get_node("Products").add_child(body)
-	var shelf: StockShelf = mart.get_node("Shelves/" + {"can": "CanShelf", "watermelon": "WatermelonShelf", "appliance": "ApplianceShelf"}[type])
+	var shelf: StockShelf = mart.get_node("Shelves/" + {"can": "CanShelf", "watermelon": "WatermelonShelf", "vacuum_cleaner": "ApplianceShelf"}[type])
 	body.global_position = shelf.to_global(Vector3(at.x, 0.65 + body.definition.size.y / 2 + 0.015 + shelf.tier_height, at.z))
 	await frames(100)
 	check(shelf.has_stock(body), "prepare stable physical stock " + type)

@@ -610,6 +610,8 @@ func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 			if not region.is_empty() and region.distance<nearest:
 				nearest = region.distance
 				intended = shelf
+		if intended and intended.accepted_type != held_object.product_type:
+			intended = null # Allow physical Drop but do not offer PLACE for other products.
 		# Passing across a shelf at speed is not a request to insert the
 		# package. Resume normal aiming immediately as the look slows.
 		if _rapid_turn and (not carry_forward.is_zero_approx() or _pull_clear):
@@ -640,8 +642,9 @@ func _update_hold_target(delta: float = 1.0 / 60.0) -> void:
 				if (held_object.global_position - destination).slide(Vector3.UP).length() < .10:
 					_extraction = null
 					desired_hold_position = destination
-			if _extraction and intended == null:
-				destination.y = held_object.global_position.y if _extraction.tier_height>0 else destination.y
+			if _extraction and intended == null and (_extraction.tier_height > 0 or _extraction.opening_clearance() < _extraction.tier_clearance):
+				# Clear the lip horizontally before lowering a low-tier package.
+				destination.y = held_object.global_position.y
 		if intended and alignment.is_empty():
 			destination.y = maxf(destination.y,minf(camera.global_position.y,intended.global_position.y+intended.tier_height+.86))
 		if placement_shelf != null:

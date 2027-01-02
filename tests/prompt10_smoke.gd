@@ -15,14 +15,14 @@ func _record_spawn(node: Node) -> void:
 		spawn_frames.append(Engine.get_physics_frames())
 
 func supply() -> void:
-	for type in ["can", "watermelon", "appliance"]:
-		var shelf: StockShelf = mart.get_node("Shelves/" + {"can":"CanShelf", "watermelon":"WatermelonShelf", "appliance":"ApplianceShelf"}[type])
-		var count: int = {"can":8, "watermelon":4, "appliance":2}[type]
+	for type in ["can", "watermelon", "vacuum_cleaner"]:
+		var shelf: StockShelf = mart.get_node("Shelves/" + {"can":"CanShelf", "watermelon":"WatermelonShelf", "vacuum_cleaner":"ApplianceShelf"}[type])
+		var count: int = {"can":8, "watermelon":4, "vacuum_cleaner":2}[type]
 		for i in range(count):
 			var product: GrabbableBody = load("res://scenes/interactables/products/" + type + ".tscn").instantiate()
 			mart.get_node("Products").add_child(product)
-			var columns := 4 if type != "appliance" else 2
-			var x := (float(i % columns) - float(columns - 1) / 2) * (0.62 if type != "appliance" else 1.2)
+			var columns := 4 if type != "vacuum_cleaner" else 2
+			var x := (float(i % columns) - float(columns - 1) / 2) * (0.62 if type != "vacuum_cleaner" else 1.2)
 			product.global_position = shelf.to_global(Vector3(x, 0.665 + product.definition.size.y / 2, -0.3 + (i / columns) * 0.6))
 	await frames(150)
 	check(manager.available_goods().size() == 14, "prepare fourteen actual shelf products")

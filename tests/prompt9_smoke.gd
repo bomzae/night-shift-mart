@@ -40,13 +40,13 @@ func run_checks() -> void:
 	check(not is_instance_valid(thief) and thieves.stolen_goods_value == 0, "empty exit creates no loss")
 
 	await setup_thief()
-	var product := await stock("appliance")
+	var product := await stock("vacuum_cleaner")
 	product.price = 537
 	product.weight = 7.5
 	product.carry_radius = 0.57
 	product.flammable = false
 	var source_id := product.get_instance_id()
-	var reserved := manager.spawn_customer([&"appliance"])
+	var reserved := manager.spawn_customer([&"vacuum_cleaner"])
 	reserved.global_position = Vector3(5, 0.01, 7)
 	reserved.set_physics_process(false)
 	await frames(3)
@@ -80,7 +80,7 @@ func run_checks() -> void:
 	check(not is_instance_valid(interaction.held_object) and thief._mood.text == "✓" and not is_instance_valid(thief._mesh.grasp) and not thief.is_ancestor_of(product), "capture is resolution not character carry")
 	check(not thief.capture(player) and thieves.thieves_caught == 1 and thieves.stolen_goods_value == 0, "capture cannot duplicate reward or loss")
 	var recovered := thieves.last_recovered
-	check(is_instance_valid(recovered) and recovered.product_type == &"appliance" and recovered.price == 537 and recovered.weight == 7.5, "recovery preserves original product data")
+	check(is_instance_valid(recovered) and recovered.product_type == &"vacuum_cleaner" and recovered.price == 537 and recovered.weight == 7.5, "recovery preserves original product data")
 	check(is_equal_approx(recovered.carry_radius, 0.57) and not recovered.flammable and recovered.mass == 7.5, "recovery preserves exported grabbable settings")
 	check(recovered.get_instance_id() == source_id and recovered.is_in_group("grabbable") and recovered.can_process() and not recovered.get_meta("stolen", false), "recovery is the identical interactable physical instance")
 	thief.set_physics_process(true)

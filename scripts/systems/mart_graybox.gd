@@ -34,17 +34,6 @@ func _ready() -> void:
 	Graybox.box($StoreFloor, "CheckoutReserved", Vector3(3, 0.025, 2), Vector3(11, 0.015, 34), Color(0.55, 0.5, 0.25), false)
 	Graybox.box($Entrance, "DoorMarker", Vector3(6, 0.03, 0.3), Vector3(0, -1.23, 0), Color(0.25, 0.5, 0.55), false)
 	Graybox.sign($Entrance, "ENTRANCE", Vector3(0, 1.8, -0.1))
-	for definition: ProductDefinition in ProductCatalog.DEFINITIONS:
-		if $Shelves.has_node(definition.shelf_name): continue
-		var shelf: StockShelf = preload("res://scenes/interactables/stock_shelf.tscn").instantiate()
-		shelf.name = definition.shelf_name
-		shelf.accepted_type = definition.id
-		shelf.max_stock = definition.shelf_capacity
-		shelf.shelf_color = definition.tint
-		shelf.shopping_point_span = 0.8
-		shelf.position = definition.shelf_position
-		shelf.rotation_degrees.y = definition.shelf_yaw
-		$Shelves.add_child(shelf)
 	_build_supermarket_sections()
 	var auto_stock := AutoStock.new()
 	auto_stock.name = "AutoStock"
@@ -88,70 +77,102 @@ func _ready() -> void:
 	day.shift_duration_seconds = shift_duration_seconds
 	add_child(day)
 
+# Physical node paths remain stable even when a rack changes product.
+func _floor_section(key: String, id: StringName, count: int, limit: int, x: float, z: float, yaw := 180.0, span := .95) -> void:
+	var shelf := StockShelf.new()
+	var data := ProductCatalog.find(id)
+	shelf.name = key
+	shelf.accepted_type = id
+	shelf.starter_count = count
+	shelf.max_stock = limit
+	shelf.shelf_color = data.tint
+	shelf.position = Vector3(x, 0, z)
+	shelf.rotation_degrees.y = yaw
+	shelf.shopping_point_span = span
+	shelf.use_catalog_tier = key == data.shelf_name
+	$Shelves.add_child(shelf)
+
+func _upper_section(key: String, id: StringName, count: int, base_key: String, height: float, clearance := .5) -> void:
+	var base: StockShelf = $Shelves.get_node(base_key)
+	var data := ProductCatalog.find(id)
+	var tier := StockShelf.new()
+	tier.name = key
+	tier.accepted_type = id
+	tier.starter_count = count
+	tier.max_stock = data.shelf_capacity
+	tier.shelf_color = data.tint
+	if key == data.shelf_name: tier.shopping_point_span = .8
+	tier.use_catalog_tier = false
+	tier.tier_height = height
+	tier.tier_clearance = clearance
+	tier.transform = base.transform
+	tier.point_owner = base
+	$Shelves.add_child(tier)
+
 func _build_supermarket_sections() -> void:
-	# Adjacent product sections share a rack and its floor-level shopping reservations.
-	for definition: ProductDefinition in ProductCatalog.DEFINITIONS:
-		if definition.rack_base_name.is_empty(): continue
-		var section: StockShelf = $Shelves.get_node(definition.shelf_name)
-		var base: StockShelf = $Shelves.get_node(definition.rack_base_name)
-		section.position = base.position
-		section.rotation = base.rotation
-		section.point_owner = base
-	# Repeated stock sections put useful products throughout the enlarged floor.
-	var rows := [24.0, 30.0]
-	var section_types := [[&"rice_bag", &"chips", &"instant_noodles", &"bread", &"frying_pan", &"microwave", &"tv", &"vacuum_cleaner"], [&"cereal", &"can", &"milk", &"juice", &"detergent", &"shampoo", &"toilet_paper", &"cooking_oil"]]
-	for row in range(rows.size()):
-		for column in range(8):
-			var definition: ProductDefinition = ProductCatalog.find(section_types[row][column])
-			var shelf := StockShelf.new()
-			shelf.name = "ZoneSection%d_%d" % [row, column]
-			shelf.use_catalog_tier = false
-			shelf.accepted_type = definition.id
-			shelf.max_stock = mini(4, definition.shelf_capacity)
-			shelf.shelf_color = definition.tint
-			shelf.position = Vector3([-29, -21, -13, -6, 6, 13, 21, 29][column], 0, rows[row])
-			shelf.rotation_degrees.y = 180
-			$Shelves.add_child(shelf)
-	for spec in [[&"watermelon", -29, 6], [&"milk", -21, 6], [&"bread", -29, 12], [&"can", -21, 12], [&"detergent", 29.5, 6], [&"tv", 29.5, 18]]:
-		var definition := ProductCatalog.find(spec[0])
-		var shelf := StockShelf.new()
-		shelf.name = "RearZone" + str($Shelves.get_child_count())
-		shelf.use_catalog_tier = false
-		shelf.accepted_type = definition.id
-		shelf.max_stock = mini(4, definition.shelf_capacity)
-		shelf.shelf_color = definition.tint
-		shelf.position = Vector3(spec[1], 0, spec[2])
-		shelf.rotation_degrees.y = 180
-		$Shelves.add_child(shelf)
-	# Grow upward within existing islands; no loss of cross-aisle clearance.
-	var rack_specs := {
-		"ZoneSection0_1": [[&"instant_noodles", 0.55], [&"can", 1.0]],
-		"ZoneSection0_2": [[&"chips", 0.45], [&"can", 0.95]],
-		"ZoneSection0_3": [[&"cereal", 0.55], [&"chips", 1.15]],
-		"ZoneSection1_1": [[&"instant_noodles", 0.55], [&"chips", 0.95]],
-		"ZoneSection1_2": [[&"juice", 0.65]],
-		"ZoneSection1_3": [[&"milk", 0.55]],
-		"ZoneSection1_4": [[&"shampoo", 0.75]],
-		"RearZone38": [[&"instant_noodles", 0.55], [&"chips", 0.95]],
-		"RearZone37": [[&"cereal", 0.55]],
-		"ShampooShelf": [[&"cooking_oil", 0.55]]
-	}
-	for base_name in rack_specs:
-		var base: StockShelf = $Shelves.get_node(base_name)
-		for spec in rack_specs[base_name]:
-			var definition := ProductCatalog.find(spec[0])
-			var tier := StockShelf.new()
-			tier.name = base_name + "_" + String(definition.id)
-			tier.use_catalog_tier = false
-			tier.accepted_type = definition.id
-			tier.max_stock = definition.shelf_capacity
-			tier.tier_height = spec[1]
-			tier.tier_clearance = 0.5
-			tier.shelf_color = definition.tint
-			tier.position = base.position
-			tier.rotation = base.rotation
-			tier.point_owner = base
-			$Shelves.add_child(tier)
+	# Same creation and shopping order as the original islands. Counts belong
+	# to Day 1, independent of each product's full refill capacity.
+	$Shelves/CanShelf.starter_count = 3 # S15
+	$Shelves/WatermelonShelf.starter_count = 2 # S21
+	$Shelves/ApplianceShelf.starter_count = 1 # S22
+	_floor_section("BreadShelf", &"bread", 3, 8, -14, 3, 90, .8) # S10
+	_floor_section("MilkShelf", &"milk", 3, 8, -14, 9.3, 90, .8) # S11
+	_floor_section("GlassDrinkShelf", &"glass_drink", 2, 8, -14, 15.6, 90, .8) # S12
+	_floor_section("DetergentShelf", &"shampoo", 3, 8, 14, 3, -90, .8) # S25
+	_floor_section("FryingPanShelf", &"frying_pan", 2, 4, -7, 12, 180, .8) # S16
+	_floor_section("MicrowaveShelf", &"microwave", 1, 3, 14, 9.3, -90, .8) # S26
+	_floor_section("TVShelf", &"tv", 1, 2, 14, 15.6, -90, .8) # S27
+	_upper_section("ChipsShelf", &"chips", 3, "CanShelf", 0.95) # S15
+	_upper_section("InstantNoodlesShelf", &"instant_noodles", 3, "CanShelf", 0.55, .35) # S15
+	_upper_section("CerealShelf", &"cereal", 3, "BreadShelf", 0.65) # S10
+	_upper_section("JuiceShelf", &"juice", 3, "MilkShelf", 0.65) # S11
+	_floor_section("CookingOilShelf", &"cooking_oil", 3, 8, 23, 6, 180, .8) # S30
+	_floor_section("ShampooShelf", &"shampoo", 3, 8, 23, 12, 180, .8) # S31
+	_floor_section("ToiletPaperShelf", &"toilet_paper", 2, 4, 23, 18, 180, .8) # S32
+	_floor_section("RiceBagShelf", &"instant_noodles", 3, 4, -23, 18, 180, .8) # S05
+	_floor_section("VacuumCleanerShelf", &"vacuum_cleaner", 2, 4, 29.5, 12, 180, .8) # S36
+
+	_floor_section("ZoneSection0_0", &"rice_bag", 2, 4, -29, 24) # S03
+	_floor_section("ZoneSection0_1", &"juice", 2, 4, -21, 24) # S08
+	_floor_section("ZoneSection0_2", &"rice_bag", 2, 4, -13, 24) # S13
+	_floor_section("ZoneSection0_3", &"milk", 2, 4, -6, 24) # S17
+	_floor_section("ZoneSection0_4", &"frying_pan", 2, 4, 6, 24) # S19
+	_floor_section("ZoneSection0_5", &"microwave", 1, 3, 13, 24) # S23
+	_floor_section("ZoneSection0_6", &"tv", 1, 2, 21, 24) # S28
+	_floor_section("ZoneSection0_7", &"vacuum_cleaner", 2, 4, 29, 24) # S33
+
+	_floor_section("ZoneSection1_0", &"can", 2, 4, -29, 30) # S04
+	_floor_section("ZoneSection1_1", &"milk", 2, 4, -21, 30) # S09
+	_floor_section("ZoneSection1_2", &"glass_drink", 1, 4, -13, 30) # S14
+	_floor_section("ZoneSection1_3", &"cereal", 2, 4, -6, 30) # S18
+	_floor_section("ZoneSection1_4", &"cooking_oil", 2, 4, 6, 30) # S20
+	_floor_section("ZoneSection1_5", &"detergent", 2, 4, 13, 30) # S24
+	_floor_section("ZoneSection1_6", &"toilet_paper", 2, 4, 21, 30) # S29
+	_floor_section("ZoneSection1_7", &"shampoo", 2, 4, 29, 30) # S34
+
+	_floor_section("RearZone35", &"watermelon", 2, 4, -29, 6) # S01
+	_floor_section("RearZone36", &"instant_noodles", 2, 4, -21, 6) # S06
+	_floor_section("RearZone37", &"bread", 2, 4, -29, 12) # S02
+	_floor_section("RearZone38", &"can", 2, 4, -21, 12) # S07
+	_floor_section("RearZone39", &"detergent", 2, 4, 29.5, 6) # S35
+	_floor_section("RearZone40", &"tv", 1, 2, 29.5, 18) # S37
+
+	_upper_section("ZoneSection0_1_instant_noodles", &"chips", 4, "ZoneSection0_1", 0.55) # S08
+	_upper_section("ZoneSection0_1_can", &"can", 3, "ZoneSection0_1", 1) # S08
+	_upper_section("ZoneSection0_2_chips", &"instant_noodles", 3, "ZoneSection0_2", 0.45) # S13
+	_upper_section("ZoneSection0_2_can", &"cooking_oil", 3, "ZoneSection0_2", 0.95) # S13
+	_upper_section("ZoneSection0_3_cereal", &"can", 3, "ZoneSection0_3", 0.55) # S17
+	_upper_section("ZoneSection0_3_chips", &"chips", 3, "ZoneSection0_3", 1.15) # S17
+	_upper_section("ZoneSection1_1_instant_noodles", &"bread", 2, "ZoneSection1_1", 0.55) # S09
+	_upper_section("ZoneSection1_1_chips", &"cereal", 3, "ZoneSection1_1", 0.95) # S09
+	_upper_section("ZoneSection1_2_juice", &"chips", 4, "ZoneSection1_2", 0.65) # S14
+	_upper_section("ZoneSection1_3_milk", &"juice", 3, "ZoneSection1_3", 0.55) # S18
+	_upper_section("ZoneSection1_4_shampoo", &"instant_noodles", 3, "ZoneSection1_4", 0.75) # S20
+	_upper_section("RearZone38_instant_noodles", &"chips", 3, "RearZone38", 0.55) # S07
+	_upper_section("RearZone38_chips", &"cereal", 3, "RearZone38", 0.95) # S07
+	_upper_section("RearZone37_cereal", &"milk", 3, "RearZone37", 0.55) # S02
+	_upper_section("ShampooShelf_cooking_oil", &"detergent", 2, "ShampooShelf", 0.55) # S31
+
 	for entry in [["PRODUCE", 7, 3], ["DRINKS / DAIRY", -14, 9], ["SNACKS / PANTRY", -23, 24], ["HOUSEHOLD", 23, 15], ["COOKWARE", -7, 12], ["ELECTRONICS", 23, 25], ["CHECKOUT", 11, 33]]:
 		Graybox.sign(self, entry[0], Vector3(entry[1], 3.4, entry[2]), Color.GOLD)
 		Graybox.box(self, "ZoneStripe", Vector3(5, 0.015, 0.3), Vector3(entry[1], 0.01, entry[2] - 2), Color(0.5, 0.45, 0.25), false)

@@ -38,12 +38,12 @@ func run_checks() -> void:
 	mart.get_node("Delivery").set_physics_process(false)
 	player.set_physics_process(false)
 	Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
-	var cereal: StockShelf=mart.get_node("Shelves/ZoneSection0_3_cereal")
+	var middle: StockShelf=mart.get_node("Shelves/ZoneSection0_3_cereal") # S17 middle now carries cans.
 	var noodles: StockShelf=mart.get_node("Shelves/InstantNoodlesShelf")
-	check(cereal.stock_count>0 and noodles.stock_count>0,"actual Day 1 starter stock exists before I")
-	var old: GrabbableBody=cereal.stocked_objects[0]
+	check(middle.stock_count>0 and noodles.stock_count>0,"actual Day 1 starter stock exists before I")
+	var old: GrabbableBody=middle.stocked_objects[0]
 	var starter_definition:=old.definition
-	await return_item(cereal,old,"STARTER CEREAL")
+	await return_item(middle,old,"STARTER CAN")
 	await return_item(noodles,noodles.stocked_objects[0],"STARTER NOODLES")
 	old.queue_free()
 	await frames(3)
@@ -52,15 +52,17 @@ func run_checks() -> void:
 	await press("debug_auto_stock")
 	await frames(100)
 	var fresh: GrabbableBody
-	for body in cereal.stocked_objects:
-		if not ids.has(body.get_instance_id()): fresh=body; break
-	check(fresh!=null,"I produces fresh same-definition cereal through real input")
+	for body in middle.stocked_objects:
+		if not ids.has(body.get_instance_id()) and absf(middle.to_local(body.position).x - .3125)<.08 and middle.to_local(body.position).z>-.1:
+			fresh=body
+			break
+	check(fresh!=null,"I produces fresh same-definition can through real input")
 	if fresh!=null:
 		check(fresh.definition==starter_definition and fresh.scale==Vector3.ONE and fresh.get_meta_list().is_empty(),"starter and I goods share data/scale with no tier metadata")
-		await return_item(cereal,fresh,"I CEREAL",3)
+		await return_item(middle,fresh,"I CAN",3)
 		Input.action_press("crouch")
 		player.update_stance()
-		await return_item(cereal,fresh,"CROUCHED CEREAL")
+		await return_item(middle,fresh,"CROUCHED CAN")
 		Input.action_release("crouch")
 		player.update_stance()
 		var at:=fresh.global_transform
@@ -70,17 +72,17 @@ func run_checks() -> void:
 		mart.get_node("Products").add_child(identical)
 		identical.global_transform=at
 		await frames(100)
-		await return_item(cereal,identical,"IDENTICAL NEW CEREAL")
+		await return_item(middle,identical,"IDENTICAL NEW CAN")
 		interaction.camera.look_at(identical.global_position)
 		interaction.toggle_grab()
-		interaction.camera.look_at(cereal.to_global(Vector3(0.3125,1.6,4)))
+		interaction.camera.look_at(middle.to_global(Vector3(0.3125,1.6,4)))
 		await frames(90)
-		var blocker:=Graybox.box(mart,"OccupiedMiddle",Vector3(2.6,0.43,0.88),cereal.to_global(Vector3(0,1.43,-0.25)),Color.GRAY)
-		blocker.global_basis=cereal.global_basis
-		interaction.camera.look_at(cereal.to_global(Vector3(0.3125,1.4,0.2)))
+		var blocker:=Graybox.box(mart,"OccupiedMiddle",Vector3(2.6,0.43,0.88),middle.to_global(Vector3(0,1.43,-0.25)),Color.GRAY)
+		blocker.global_basis=middle.global_basis
+		interaction.camera.look_at(middle.to_global(Vector3(0.3125,1.4,0.2)))
 		await frames(60)
-		check(interaction.placement_intent==cereal and interaction.placement_shelf==null,"occupied middle keeps intent and never falls back to lower tier")
-		check(cereal.to_local(identical.global_position).y>1.2,"unavailable placement does not pull product to bottom shelf")
+		check(interaction.placement_intent==middle and interaction.placement_shelf==null,"occupied middle keeps intent and never falls back to lower tier")
+		check(middle.to_local(identical.global_position).y>1.2,"unavailable placement does not pull product to bottom shelf")
 		interaction.drop_held(true)
 		check(identical.holder==null,"free physical Drop remains allowed when placement invalid")
 		blocker.queue_free()

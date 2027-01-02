@@ -6,7 +6,14 @@ extends Node3D
 @export var truck_wait_time: float = 60.0
 @export var max_active_products: int = 400
 @export var use_catalog_rotation: bool = true
-@export var product_scenes: Array[PackedScene] = [preload("res://scenes/interactables/products/can.tscn"), preload("res://scenes/interactables/products/watermelon.tscn"), preload("res://scenes/interactables/products/appliance.tscn")]
+@export var product_scenes: Array[PackedScene] = [
+	preload("res://scenes/interactables/products/can.tscn"),
+	preload("res://scenes/interactables/products/watermelon.tscn"),
+	preload("res://scenes/interactables/products/tv.tscn"),
+	preload("res://scenes/interactables/products/can.tscn"),
+	preload("res://scenes/interactables/products/watermelon.tscn"),
+	preload("res://scenes/interactables/products/microwave.tscn")
+]
 var truck_present: bool = false
 var delivered: int = 0
 var unloaded: int = 0
@@ -108,8 +115,8 @@ func arrive() -> void:
 	_set_truck(true)
 	_timer = maxf(0.1, truck_wait_time)
 	var batch := product_scenes.duplicate()
-	# First shipment preserves the original three-product fixture. Later loads
-	# rotate three catalog types, two units each, on the same six pallet positions.
+	# A six-entry manifest supplies both rows. Three-entry loads repeat the
+	# first row, including legacy Inspector overrides and the catalog rotation.
 	if use_catalog_rotation and delivery_number > 1:
 		batch.clear()
 		var catalog := ProductCatalog.ids()
@@ -124,7 +131,8 @@ func arrive() -> void:
 			# Old physical goods may obstruct the pallet: skip instead of overlapping.
 			var query := PhysicsShapeQueryParameters3D.new()
 			var bounds := BoxShape3D.new()
-			var body := batch[column].instantiate() as GrabbableBody
+			var slot := row * 3 + column
+			var body := batch[slot if slot < batch.size() else column].instantiate() as GrabbableBody
 			bounds.size = body.definition.size + Vector3.ONE * 0.02 if body.definition != null else Vector3(0.75, 0.65, 0.75)
 			query.shape = bounds
 			query.transform.origin = point
